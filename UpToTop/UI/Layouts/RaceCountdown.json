@@ -1,0 +1,133 @@
+[
+  {
+    "asset": "UI/Parts/Pill",
+    "x": 15,
+    "y": 17,
+    "width": 78,
+    "height": 28,
+    "bind": null
+  },
+  {
+    "asset": "Collectibles/Coin",
+    "x": 14,
+    "y": 15,
+    "width": 30,
+    "height": 30,
+    "bind": null
+  },
+  {
+    "text": "1250",
+    "center": [
+      62,
+      30
+    ],
+    "scale": 1,
+    "bind": "coins"
+  },
+  {
+    "asset": "UI/Parts/Pill",
+    "x": 108,
+    "y": 17,
+    "width": 78,
+    "height": 28,
+    "bind": null
+  },
+  {
+    "text": "01:28",
+    "center": [
+      147,
+      30
+    ],
+    "scale": 2,
+    "bind": "timer"
+  },
+  {
+    "asset": "UI/Icons/Pause",
+    "x": 222,
+    "y": 14,
+    "width": 32,
+    "height": 32,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/Track",
+    "x": 243,
+    "y": 95,
+    "width": 12,
+    "height": 288,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/ProgressFill",
+    "x": 246,
+    "y": 240,
+    "width": 6,
+    "height": 138,
+    "bind": "height"
+  },
+  {
+    "asset": "UI/Parts/Handle",
+    "x": 239,
+    "y": 230,
+    "width": 20,
+    "height": 20,
+    "bind": "position"
+  },
+  {
+    "asset": "UI/Icons/Flag",
+    "x": 230,
+    "y": 66,
+    "width": 32,
+    "height": 32,
+    "bind": null
+  },
+  {
+    "text": "2/6",
+    "center": [
+      34,
+      70
+    ],
+    "scale": 2,
+    "bind": "rank"
+  },
+  {
+    "asset": "UI/Parts/Slot",
+    "x": 16,
+    "y": 410,
+    "width": 44,
+    "height": 44,
+    "bind": null
+  },
+  {
+    "asset": "PowerUps/SuperSpring",
+    "x": 18,
+    "y": 411,
+    "width": 40,
+    "height": 40,
+    "bind": "slot0"
+  },
+  {
+    "asset": "UI/Parts/Slot",
+    "x": 66,
+    "y": 410,
+    "width": 44,
+    "height": 44,
+    "bind": null
+  },
+  {
+    "asset": "PowerUps/LightningBoost",
+    "x": 68,
+    "y": 411,
+    "width": 40,
+    "height": 40,
+    "bind": "slot1"
+  },
+  {
+    "asset": "UI/Countdown/3",
+    "x": 104,
+    "y": 176,
+    "width": 63,
+    "height": 77,
+    "bind": "countdown"
+  }
+]

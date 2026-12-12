@@ -1,0 +1,95 @@
+[
+  {
+    "asset": "UI/Parts/Panel",
+    "x": 16,
+    "y": 73,
+    "width": 238,
+    "height": 340,
+    "bind": null
+  },
+  {
+    "asset": "UI/Icons/Close",
+    "x": 214,
+    "y": 78,
+    "width": 32,
+    "height": 32,
+    "bind": null
+  },
+  {
+    "text": "PAUSED",
+    "center": [
+      135,
+      119
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Buttons/PrimaryNormal",
+    "x": 52,
+    "y": 152,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "RESUME",
+    "center": [
+      135,
+      173
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Buttons/GoldNormal",
+    "x": 52,
+    "y": 214,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "RETRY",
+    "center": [
+      135,
+      235
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Buttons/SecondaryNormal",
+    "x": 52,
+    "y": 276,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "SETTINGS",
+    "center": [
+      135,
+      297
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Buttons/DangerNormal",
+    "x": 52,
+    "y": 338,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "HOME",
+    "center": [
+      135,
+      359
+    ],
+    "scale": 2,
+    "bind": null
+  }
+]

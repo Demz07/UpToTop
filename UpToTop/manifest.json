@@ -1,0 +1,6989 @@
+{
+ "Characters/OrangeSlime": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Idle": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 8,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Idle/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Idle/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Idle/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Idle/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Idle/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Idle/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Idle/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Idle/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Blink": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Blink/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Blink/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Blink/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Blink/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Blink/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Blink/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Blink/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Blink/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Anticipation": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 24,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Anticipation/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Anticipation/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Anticipation/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Anticipation/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Anticipation/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Anticipation/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Anticipation/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Anticipation/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Takeoff": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 30,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Takeoff/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Takeoff/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Takeoff/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Takeoff/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Takeoff/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Takeoff/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Takeoff/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Takeoff/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Rising": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Rising/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Rising/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Rising/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Rising/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Rising/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Rising/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Rising/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Rising/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Falling": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Falling/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Falling/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Falling/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Falling/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Falling/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Falling/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Falling/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Falling/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Landing": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 26,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Landing/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Landing/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Landing/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Landing/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Landing/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Landing/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Landing/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Landing/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/DoubleJump": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/DoubleJump/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/DoubleJump/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/DoubleJump/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/DoubleJump/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/DoubleJump/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/DoubleJump/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/DoubleJump/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/DoubleJump/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Collision": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Collision/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Collision/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Collision/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Collision/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Collision/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Collision/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Collision/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Collision/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Stunned": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Stunned/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Stunned/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Stunned/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Stunned/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Stunned/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Stunned/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Stunned/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Stunned/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/PowerUp": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/PowerUp/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/PowerUp/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/PowerUp/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/PowerUp/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/PowerUp/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/PowerUp/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/PowerUp/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/PowerUp/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Victory": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Victory/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Victory/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Victory/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Victory/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Victory/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Victory/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Victory/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Victory/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/OrangeSlime/Defeat": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/OrangeSlime/Defeat/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Defeat/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Defeat/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Defeat/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Defeat/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Defeat/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Defeat/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/OrangeSlime/Defeat/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Idle": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 8,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Idle/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Idle/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Idle/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Idle/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Idle/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Idle/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Idle/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Idle/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Blink": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Blink/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Blink/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Blink/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Blink/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Blink/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Blink/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Blink/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Blink/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Anticipation": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 24,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Anticipation/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Anticipation/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Anticipation/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Anticipation/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Anticipation/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Anticipation/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Anticipation/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Anticipation/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Takeoff": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 30,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Takeoff/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Takeoff/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Takeoff/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Takeoff/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Takeoff/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Takeoff/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Takeoff/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Takeoff/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Rising": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Rising/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Rising/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Rising/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Rising/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Rising/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Rising/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Rising/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Rising/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Falling": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Falling/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Falling/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Falling/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Falling/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Falling/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Falling/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Falling/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Falling/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Landing": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 26,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Landing/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Landing/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Landing/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Landing/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Landing/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Landing/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Landing/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Landing/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/DoubleJump": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/DoubleJump/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/DoubleJump/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/DoubleJump/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/DoubleJump/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/DoubleJump/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/DoubleJump/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/DoubleJump/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/DoubleJump/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Collision": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Collision/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Collision/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Collision/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Collision/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Collision/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Collision/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Collision/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Collision/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Stunned": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Stunned/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Stunned/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Stunned/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Stunned/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Stunned/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Stunned/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Stunned/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Stunned/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/PowerUp": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/PowerUp/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/PowerUp/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/PowerUp/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/PowerUp/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/PowerUp/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/PowerUp/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/PowerUp/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/PowerUp/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Victory": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Victory/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Victory/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Victory/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Victory/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Victory/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Victory/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Victory/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Victory/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/BluePenguin/Defeat": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/BluePenguin/Defeat/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Defeat/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Defeat/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Defeat/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Defeat/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Defeat/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Defeat/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/BluePenguin/Defeat/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Idle": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 8,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Idle/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Idle/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Idle/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Idle/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Idle/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Idle/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Idle/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Idle/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Blink": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Blink/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Blink/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Blink/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Blink/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Blink/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Blink/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Blink/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Blink/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Anticipation": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 24,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Anticipation/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Anticipation/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Anticipation/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Anticipation/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Anticipation/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Anticipation/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Anticipation/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Anticipation/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Takeoff": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 30,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Takeoff/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Takeoff/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Takeoff/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Takeoff/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Takeoff/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Takeoff/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Takeoff/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Takeoff/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Rising": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Rising/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Rising/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Rising/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Rising/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Rising/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Rising/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Rising/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Rising/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Falling": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Falling/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Falling/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Falling/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Falling/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Falling/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Falling/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Falling/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Falling/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Landing": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 26,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Landing/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Landing/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Landing/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Landing/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Landing/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Landing/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Landing/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Landing/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/DoubleJump": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/DoubleJump/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/DoubleJump/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/DoubleJump/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/DoubleJump/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/DoubleJump/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/DoubleJump/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/DoubleJump/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/DoubleJump/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Collision": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Collision/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Collision/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Collision/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Collision/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Collision/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Collision/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Collision/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Collision/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Stunned": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Stunned/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Stunned/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Stunned/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Stunned/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Stunned/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Stunned/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Stunned/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Stunned/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/PowerUp": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/PowerUp/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/PowerUp/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/PowerUp/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/PowerUp/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/PowerUp/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/PowerUp/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/PowerUp/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/PowerUp/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Victory": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Victory/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Victory/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Victory/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Victory/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Victory/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Victory/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Victory/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Victory/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PinkBunny/Defeat": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PinkBunny/Defeat/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Defeat/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Defeat/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Defeat/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Defeat/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Defeat/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Defeat/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PinkBunny/Defeat/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Idle": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 8,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Idle/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Idle/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Idle/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Idle/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Idle/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Idle/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Idle/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Idle/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Blink": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Blink/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Blink/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Blink/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Blink/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Blink/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Blink/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Blink/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Blink/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Anticipation": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 24,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Anticipation/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Anticipation/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Anticipation/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Anticipation/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Anticipation/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Anticipation/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Anticipation/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Anticipation/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Takeoff": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 30,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Takeoff/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Takeoff/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Takeoff/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Takeoff/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Takeoff/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Takeoff/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Takeoff/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Takeoff/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Rising": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Rising/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Rising/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Rising/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Rising/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Rising/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Rising/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Rising/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Rising/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Falling": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Falling/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Falling/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Falling/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Falling/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Falling/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Falling/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Falling/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Falling/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Landing": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 26,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Landing/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Landing/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Landing/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Landing/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Landing/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Landing/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Landing/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Landing/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/DoubleJump": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/DoubleJump/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/DoubleJump/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/DoubleJump/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/DoubleJump/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/DoubleJump/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/DoubleJump/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/DoubleJump/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/DoubleJump/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Collision": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Collision/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Collision/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Collision/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Collision/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Collision/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Collision/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Collision/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Collision/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Stunned": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Stunned/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Stunned/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Stunned/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Stunned/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Stunned/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Stunned/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Stunned/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Stunned/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/PowerUp": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/PowerUp/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/PowerUp/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/PowerUp/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/PowerUp/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/PowerUp/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/PowerUp/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/PowerUp/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/PowerUp/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Victory": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Victory/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Victory/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Victory/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Victory/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Victory/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Victory/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Victory/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Victory/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/GreenFrog/Defeat": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/GreenFrog/Defeat/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Defeat/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Defeat/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Defeat/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Defeat/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Defeat/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Defeat/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/GreenFrog/Defeat/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Idle": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 8,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Idle/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Idle/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Idle/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Idle/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Idle/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Idle/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Idle/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Idle/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Blink": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Blink/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Blink/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Blink/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Blink/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Blink/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Blink/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Blink/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Blink/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Anticipation": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 24,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Anticipation/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Anticipation/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Anticipation/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Anticipation/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Anticipation/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Anticipation/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Anticipation/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Anticipation/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Takeoff": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 30,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Takeoff/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Takeoff/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Takeoff/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Takeoff/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Takeoff/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Takeoff/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Takeoff/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Takeoff/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Rising": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Rising/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Rising/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Rising/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Rising/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Rising/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Rising/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Rising/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Rising/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Falling": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Falling/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Falling/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Falling/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Falling/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Falling/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Falling/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Falling/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Falling/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Landing": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 26,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Landing/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Landing/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Landing/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Landing/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Landing/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Landing/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Landing/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Landing/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/DoubleJump": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/DoubleJump/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/DoubleJump/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/DoubleJump/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/DoubleJump/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/DoubleJump/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/DoubleJump/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/DoubleJump/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/DoubleJump/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Collision": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Collision/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Collision/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Collision/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Collision/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Collision/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Collision/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Collision/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Collision/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Stunned": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Stunned/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Stunned/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Stunned/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Stunned/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Stunned/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Stunned/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Stunned/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Stunned/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/PowerUp": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/PowerUp/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/PowerUp/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/PowerUp/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/PowerUp/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/PowerUp/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/PowerUp/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/PowerUp/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/PowerUp/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Victory": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Victory/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Victory/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Victory/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Victory/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Victory/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Victory/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Victory/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Victory/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/PurpleGhost/Defeat": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/PurpleGhost/Defeat/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Defeat/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Defeat/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Defeat/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Defeat/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Defeat/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Defeat/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/PurpleGhost/Defeat/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Idle": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 8,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Idle/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Idle/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Idle/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Idle/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Idle/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Idle/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Idle/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Idle/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Blink": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Blink/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Blink/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Blink/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Blink/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Blink/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Blink/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Blink/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Blink/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Anticipation": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 24,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Anticipation/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Anticipation/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Anticipation/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Anticipation/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Anticipation/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Anticipation/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Anticipation/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Anticipation/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Takeoff": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 30,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Takeoff/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Takeoff/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Takeoff/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Takeoff/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Takeoff/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Takeoff/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Takeoff/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Takeoff/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Rising": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Rising/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Rising/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Rising/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Rising/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Rising/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Rising/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Rising/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Rising/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Falling": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Falling/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Falling/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Falling/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Falling/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Falling/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Falling/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Falling/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Falling/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Landing": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 26,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Landing/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Landing/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Landing/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Landing/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Landing/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Landing/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Landing/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Landing/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/DoubleJump": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/DoubleJump/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/DoubleJump/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/DoubleJump/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/DoubleJump/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/DoubleJump/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/DoubleJump/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/DoubleJump/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/DoubleJump/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Collision": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Collision/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Collision/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Collision/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Collision/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Collision/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Collision/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Collision/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Collision/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Stunned": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Stunned/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Stunned/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Stunned/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Stunned/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Stunned/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Stunned/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Stunned/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Stunned/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/PowerUp": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/PowerUp/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/PowerUp/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/PowerUp/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/PowerUp/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/PowerUp/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/PowerUp/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/PowerUp/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/PowerUp/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Victory": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Victory/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Victory/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Victory/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Victory/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Victory/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Victory/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Victory/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Victory/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Animations/YellowChick/Defeat": {
+  "size": [
+   512,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 8,
+  "fps": 10,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.8125
+  ]
+ },
+ "Characters/YellowChick/Defeat/00": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Defeat/01": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Defeat/02": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Defeat/03": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Defeat/04": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Defeat/05": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Defeat/06": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Characters/YellowChick/Defeat/07": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Environments/CloudyHills/Loops/Cloud": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 6,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Cloud": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Loops/Grass": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Grass": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Loops/Flower": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Flower": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Loops/Tree": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Tree": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Loops/Mushroom": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Mushroom": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Loops/Leaf": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Leaf": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Loops/Wind": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Wind": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Loops/Waterfall": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Waterfall": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Loops/Petal": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CloudyHills/Decor/Petal": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CloudyHills/Sky": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CloudyHills/Background": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CloudyHills/FarParallax": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CloudyHills/MiddleGround": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CloudyHills/Foreground": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CandyKingdom/Loops/Cloud": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 6,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CandyKingdom/Decor/Cloud": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CandyKingdom/Loops/Lollipop": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CandyKingdom/Decor/Lollipop": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CandyKingdom/Loops/Gumdrop": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CandyKingdom/Decor/Gumdrop": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CandyKingdom/Loops/Petal": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CandyKingdom/Decor/Petal": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CandyKingdom/Loops/Flower": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CandyKingdom/Decor/Flower": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CandyKingdom/Loops/Twinkle": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CandyKingdom/Decor/Twinkle": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CandyKingdom/Sky": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CandyKingdom/Background": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CandyKingdom/FarParallax": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CandyKingdom/MiddleGround": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CandyKingdom/Foreground": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/LavaPeaks/Loops/Lava": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/LavaPeaks/Decor/Lava": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/LavaPeaks/Loops/Ember": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/LavaPeaks/Decor/Ember": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/LavaPeaks/Loops/Crystal": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/LavaPeaks/Decor/Crystal": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/LavaPeaks/Loops/Particle": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/LavaPeaks/Decor/Particle": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/LavaPeaks/Sky": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/LavaPeaks/Background": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/LavaPeaks/FarParallax": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/LavaPeaks/MiddleGround": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/LavaPeaks/Foreground": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CosmicHeights/Loops/Planet": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 6,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CosmicHeights/Decor/Planet": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CosmicHeights/Loops/Asteroid": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 6,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CosmicHeights/Decor/Asteroid": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CosmicHeights/Loops/Twinkle": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CosmicHeights/Decor/Twinkle": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CosmicHeights/Loops/Crystal": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CosmicHeights/Decor/Crystal": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CosmicHeights/Loops/Particle": {
+  "size": [
+   1280,
+   80
+  ],
+  "frame": [
+   80,
+   80
+  ],
+  "count": 16,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Environments/CosmicHeights/Decor/Particle": {
+  "size": [
+   80,
+   80
+  ]
+ },
+ "Environments/CosmicHeights/Sky": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CosmicHeights/Background": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CosmicHeights/FarParallax": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CosmicHeights/MiddleGround": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Environments/CosmicHeights/Foreground": {
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "Tilesets/Platforms/Grass": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Grass/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Grass/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Grass/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Platforms/Stone": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Stone/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Stone/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Stone/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Platforms/Wood": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Wood/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Wood/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Wood/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Platforms/Cloud": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Cloud/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Cloud/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Cloud/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Platforms/Ice": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Ice/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Ice/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Ice/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Platforms/Candy": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Candy/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Candy/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Candy/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Platforms/Basalt": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Basalt/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Basalt/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Basalt/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Platforms/Cosmic": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Cosmic/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Cosmic/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Cosmic/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Platforms/Moving": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Moving/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Moving/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Moving/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Loops/Moving": {
+  "size": [
+   768,
+   48
+  ],
+  "frame": [
+   96,
+   48
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Tilesets/Platforms/Crumbling": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Crumbling/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Crumbling/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Crumbling/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Loops/Crumbling": {
+  "size": [
+   768,
+   48
+  ],
+  "frame": [
+   96,
+   48
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Tilesets/Platforms/Breakable": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Breakable/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Breakable/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Breakable/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Loops/Breakable": {
+  "size": [
+   768,
+   48
+  ],
+  "frame": [
+   96,
+   48
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Tilesets/Platforms/Disappearing": {
+  "size": [
+   96,
+   48
+  ]
+ },
+ "Tilesets/Modular/Disappearing/Left": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Disappearing/Repeat": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Modular/Disappearing/Right": {
+  "size": [
+   32,
+   48
+  ]
+ },
+ "Tilesets/Loops/Disappearing": {
+  "size": [
+   768,
+   48
+  ],
+  "frame": [
+   96,
+   48
+  ],
+  "count": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Tilesets/GrassIsland": {
+  "size": [
+   128,
+   80
+  ]
+ },
+ "Tilesets/Objects/Spring": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Tilesets/Loops/Spring": {
+  "size": [
+   1024,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 16,
+  "fps": 16,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Tilesets/Objects/RotatingSaw": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Tilesets/Loops/RotatingSaw": {
+  "size": [
+   1024,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 16,
+  "fps": 16,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Tilesets/Objects/Spikes": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Tilesets/Objects/Fireball": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Tilesets/Loops/Fireball": {
+  "size": [
+   1024,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 16,
+  "fps": 16,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Tilesets/Objects/Pendulum": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Tilesets/Loops/Pendulum": {
+  "size": [
+   1024,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 16,
+  "fps": 16,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Tilesets/Objects/Finish": {
+  "size": [
+   64,
+   64
+  ]
+ },
+ "Tilesets/Loops/Finish": {
+  "size": [
+   1024,
+   64
+  ],
+  "frame": [
+   64,
+   64
+  ],
+  "count": 16,
+  "fps": 16,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Collectibles/Coin": {
+  "size": [
+   48,
+   48
+  ]
+ },
+ "Collectibles/Loops/Coin": {
+  "size": [
+   576,
+   48
+  ],
+  "frame": [
+   48,
+   48
+  ],
+  "count": 12,
+  "fps": 13,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "Collectibles/Star": {
+  "size": [
+   48,
+   48
+  ]
+ },
+ "Collectibles/Loops/Star": {
+  "size": [
+   576,
+   48
+  ],
+  "frame": [
+   48,
+   48
+  ],
+  "count": 12,
+  "fps": 13,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "PowerUps/SuperSpring": {
+  "size": [
+   48,
+   48
+  ]
+ },
+ "PowerUps/Loops/SuperSpring": {
+  "size": [
+   576,
+   48
+  ],
+  "frame": [
+   48,
+   48
+  ],
+  "count": 12,
+  "fps": 13,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "PowerUps/LightningBoost": {
+  "size": [
+   48,
+   48
+  ]
+ },
+ "PowerUps/Loops/LightningBoost": {
+  "size": [
+   576,
+   48
+  ],
+  "frame": [
+   48,
+   48
+  ],
+  "count": 12,
+  "fps": 13,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "PowerUps/FeatherWings": {
+  "size": [
+   48,
+   48
+  ]
+ },
+ "PowerUps/Loops/FeatherWings": {
+  "size": [
+   576,
+   48
+  ],
+  "frame": [
+   48,
+   48
+  ],
+  "count": 12,
+  "fps": 13,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "PowerUps/CoinMagnet": {
+  "size": [
+   48,
+   48
+  ]
+ },
+ "PowerUps/Loops/CoinMagnet": {
+  "size": [
+   576,
+   48
+  ],
+  "frame": [
+   48,
+   48
+  ],
+  "count": 12,
+  "fps": 13,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "PowerUps/BubbleShield": {
+  "size": [
+   48,
+   48
+  ]
+ },
+ "PowerUps/Loops/BubbleShield": {
+  "size": [
+   576,
+   48
+  ],
+  "frame": [
+   48,
+   48
+  ],
+  "count": 12,
+  "fps": 13,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "PowerUps/RocketJump": {
+  "size": [
+   48,
+   48
+  ]
+ },
+ "PowerUps/Loops/RocketJump": {
+  "size": [
+   576,
+   48
+  ],
+  "frame": [
+   48,
+   48
+  ],
+  "count": 12,
+  "fps": 13,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/JumpBurst": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/LandingDust": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/SpeedTrail": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/RocketFlame": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/ShieldActivation": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/CollisionSparks": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/CollectibleSparkles": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/Explosion": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/ScreenImpact": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "VFX/VictoryConfetti": {
+  "size": [
+   1152,
+   96
+  ],
+  "frame": [
+   96,
+   96
+  ],
+  "count": 12,
+  "fps": 20,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.5
+  ]
+ },
+ "UI/Font/Atlas": {
+  "size": [
+   261,
+   11
+  ]
+ },
+ "UI/Logo": {
+  "size": [
+   228,
+   44
+  ]
+ },
+ "UI/Parts/Panel": {
+  "size": [
+   238,
+   340
+  ]
+ },
+ "UI/Parts/Card": {
+  "size": [
+   64,
+   74
+  ]
+ },
+ "UI/Parts/Selected": {
+  "size": [
+   64,
+   74
+  ]
+ },
+ "UI/Parts/Row": {
+  "size": [
+   206,
+   36
+  ]
+ },
+ "UI/Parts/Pill": {
+  "size": [
+   78,
+   28
+  ]
+ },
+ "UI/Parts/Slot": {
+  "size": [
+   44,
+   44
+  ]
+ },
+ "UI/Parts/Track": {
+  "size": [
+   12,
+   288
+  ]
+ },
+ "UI/Parts/Handle": {
+  "size": [
+   20,
+   20
+  ]
+ },
+ "UI/Parts/ToggleOn": {
+  "size": [
+   46,
+   24
+  ]
+ },
+ "UI/Parts/ToggleOff": {
+  "size": [
+   46,
+   24
+  ]
+ },
+ "UI/Parts/ProgressFill": {
+  "size": [
+   6,
+   8
+  ]
+ },
+ "UI/Buttons/PrimaryNormal": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/PrimaryPressed": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/SecondaryNormal": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/SecondaryPressed": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/GoldNormal": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/GoldPressed": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/DangerNormal": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/DangerPressed": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/DisabledNormal": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Buttons/DisabledPressed": {
+  "size": [
+   166,
+   46
+  ]
+ },
+ "UI/Icons/Play": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Pause": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Back": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Next": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Close": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Settings": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Shop": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Home": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Lock": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Check": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Trophy": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Clock": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Gift": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Flag": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Music": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Sound": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Crown": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Icons/Retry": {
+  "size": [
+   32,
+   32
+  ]
+ },
+ "UI/Countdown/3": {
+  "size": [
+   63,
+   77
+  ]
+ },
+ "UI/Countdown/2": {
+  "size": [
+   63,
+   77
+  ]
+ },
+ "UI/Countdown/1": {
+  "size": [
+   63,
+   77
+  ]
+ },
+ "UI/Countdown/GO": {
+  "size": [
+   147,
+   77
+  ]
+ },
+ "UI/Labels/PLAY": {
+  "size": [
+   54,
+   22
+  ]
+ },
+ "UI/Labels/SHOP": {
+  "size": [
+   54,
+   22
+  ]
+ },
+ "UI/Labels/SETTINGS": {
+  "size": [
+   102,
+   22
+  ]
+ },
+ "UI/Labels/CHOOSE": {
+  "size": [
+   78,
+   22
+  ]
+ },
+ "UI/Labels/PAUSED": {
+  "size": [
+   78,
+   22
+  ]
+ },
+ "UI/Labels/VICTORY": {
+  "size": [
+   90,
+   22
+  ]
+ },
+ "UI/Labels/DEFEAT": {
+  "size": [
+   78,
+   22
+  ]
+ },
+ "UI/Labels/REWARDS": {
+  "size": [
+   90,
+   22
+  ]
+ },
+ "UI/Labels/RANKING": {
+  "size": [
+   90,
+   22
+  ]
+ },
+ "UI/Labels/RESUME": {
+  "size": [
+   78,
+   22
+  ]
+ },
+ "UI/Labels/RETRY": {
+  "size": [
+   66,
+   22
+  ]
+ },
+ "UI/Labels/HOME": {
+  "size": [
+   54,
+   22
+  ]
+ },
+ "UI/Labels/CLAIM": {
+  "size": [
+   66,
+   22
+  ]
+ },
+ "UI/Labels/BUY": {
+  "size": [
+   42,
+   22
+  ]
+ },
+ "UI/Labels/SELECT": {
+  "size": [
+   78,
+   22
+  ]
+ },
+ "UI/Labels/RACE": {
+  "size": [
+   54,
+   22
+  ]
+ },
+ "UI/Labels/NEXT": {
+  "size": [
+   54,
+   22
+  ]
+ }
+}

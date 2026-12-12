@@ -1,0 +1,102 @@
+[
+  {
+    "asset": "UI/Parts/Pill",
+    "x": 15,
+    "y": 17,
+    "width": 78,
+    "height": 28,
+    "bind": null
+  },
+  {
+    "asset": "Collectibles/Coin",
+    "x": 14,
+    "y": 15,
+    "width": 30,
+    "height": 30,
+    "bind": null
+  },
+  {
+    "text": "1250",
+    "center": [
+      62,
+      30
+    ],
+    "scale": 1,
+    "bind": "coins"
+  },
+  {
+    "asset": "UI/Icons/Settings",
+    "x": 221,
+    "y": 15,
+    "width": 32,
+    "height": 32,
+    "bind": null
+  },
+  {
+    "asset": "UI/Logo",
+    "x": 21,
+    "y": 94,
+    "width": 228,
+    "height": 44,
+    "bind": null
+  },
+  {
+    "asset": "Characters/OrangeSlime",
+    "x": 55,
+    "y": 127,
+    "width": 160,
+    "height": 160,
+    "bind": null
+  },
+  {
+    "asset": "UI/Buttons/PrimaryNormal",
+    "x": 52,
+    "y": 286,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "PLAY",
+    "center": [
+      135,
+      307
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Buttons/GoldNormal",
+    "x": 52,
+    "y": 342,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "SHOP",
+    "center": [
+      135,
+      363
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Buttons/SecondaryNormal",
+    "x": 52,
+    "y": 398,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "RANKING",
+    "center": [
+      135,
+      419
+    ],
+    "scale": 2,
+    "bind": null
+  }
+]

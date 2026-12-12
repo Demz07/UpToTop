@@ -1,0 +1,69 @@
+[
+  {
+    "asset": "UI/Parts/Panel",
+    "x": 16,
+    "y": 73,
+    "width": 238,
+    "height": 340,
+    "bind": null
+  },
+  {
+    "asset": "UI/Icons/Close",
+    "x": 214,
+    "y": 78,
+    "width": 32,
+    "height": 32,
+    "bind": null
+  },
+  {
+    "text": "VICTORY",
+    "center": [
+      135,
+      119
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "Characters/OrangeSlime/Victory/05",
+    "x": 71,
+    "y": 141,
+    "width": 128,
+    "height": 128,
+    "bind": "player"
+  },
+  {
+    "asset": "Collectibles/Coin",
+    "x": 78,
+    "y": 257,
+    "width": 48,
+    "height": 48,
+    "bind": null
+  },
+  {
+    "text": "+100",
+    "center": [
+      155,
+      281
+    ],
+    "scale": 2,
+    "bind": "reward"
+  },
+  {
+    "asset": "UI/Buttons/PrimaryNormal",
+    "x": 52,
+    "y": 328,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "NEXT",
+    "center": [
+      135,
+      349
+    ],
+    "scale": 2,
+    "bind": null
+  }
+]

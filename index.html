@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#171549">
+<title>Up to Top</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="270" height="480" aria-label="Up to Top game"></canvas>
+    <input id="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-label="Text input">
+    <div id="rotate-hint" role="status" aria-live="polite">Rotate to portrait</div>
+  </div>
+  <div id="a11y" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p style="color:#fff;text-align:center;padding:20px">Up to Top needs JavaScript enabled.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/microphone.js"></script>
+  <script src="js/textinput.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/powerups.js"></script>
+  <script src="js/platforms.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/opponents.js"></script>
+  <script src="js/vendor/supabase.min.js"></script>
+  <script src="js/net-config.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/rtc.js"></script>
+  <script src="js/remote.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

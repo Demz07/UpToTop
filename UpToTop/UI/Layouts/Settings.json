@@ -1,0 +1,119 @@
+[
+  {
+    "asset": "UI/Parts/Panel",
+    "x": 16,
+    "y": 73,
+    "width": 238,
+    "height": 340,
+    "bind": null
+  },
+  {
+    "asset": "UI/Icons/Close",
+    "x": 214,
+    "y": 78,
+    "width": 32,
+    "height": 32,
+    "bind": null
+  },
+  {
+    "text": "SETTINGS",
+    "center": [
+      135,
+      119
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 162,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "MUSIC",
+    "center": [
+      95,
+      180
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/ToggleOn",
+    "x": 181,
+    "y": 168,
+    "width": 46,
+    "height": 24,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 218,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "SOUND",
+    "center": [
+      95,
+      236
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/ToggleOn",
+    "x": 181,
+    "y": 224,
+    "width": 46,
+    "height": 24,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 274,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "VIBRATE",
+    "center": [
+      95,
+      292
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/ToggleOn",
+    "x": 181,
+    "y": 280,
+    "width": 46,
+    "height": 24,
+    "bind": null
+  },
+  {
+    "asset": "UI/Buttons/PrimaryNormal",
+    "x": 52,
+    "y": 339,
+    "width": 166,
+    "height": 46,
+    "bind": null
+  },
+  {
+    "text": "BACK",
+    "center": [
+      135,
+      360
+    ],
+    "scale": 2,
+    "bind": null
+  }
+]

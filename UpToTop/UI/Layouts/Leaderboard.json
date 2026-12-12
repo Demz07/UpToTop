@@ -1,0 +1,285 @@
+[
+  {
+    "asset": "UI/Parts/Panel",
+    "x": 16,
+    "y": 73,
+    "width": 238,
+    "height": 340,
+    "bind": null
+  },
+  {
+    "asset": "UI/Icons/Close",
+    "x": 214,
+    "y": 78,
+    "width": 32,
+    "height": 32,
+    "bind": null
+  },
+  {
+    "text": "RANKING",
+    "center": [
+      135,
+      119
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 144,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "1",
+    "center": [
+      49,
+      162
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "Characters/OrangeSlime",
+    "x": 60,
+    "y": 140,
+    "width": 43,
+    "height": 43,
+    "bind": null
+  },
+  {
+    "text": "ORANGESLIME",
+    "center": [
+      141,
+      162
+    ],
+    "scale": 1,
+    "bind": "name0"
+  },
+  {
+    "text": "01:20",
+    "center": [
+      211,
+      162
+    ],
+    "scale": 1,
+    "bind": "time0"
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 185,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "2",
+    "center": [
+      49,
+      203
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "Characters/BluePenguin",
+    "x": 60,
+    "y": 182,
+    "width": 43,
+    "height": 43,
+    "bind": null
+  },
+  {
+    "text": "BLUEPENGUIN",
+    "center": [
+      141,
+      203
+    ],
+    "scale": 1,
+    "bind": "name1"
+  },
+  {
+    "text": "01:21",
+    "center": [
+      211,
+      203
+    ],
+    "scale": 1,
+    "bind": "time1"
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 226,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "3",
+    "center": [
+      49,
+      244
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "Characters/PinkBunny",
+    "x": 60,
+    "y": 222,
+    "width": 43,
+    "height": 43,
+    "bind": null
+  },
+  {
+    "text": "PINKBUNNY",
+    "center": [
+      141,
+      244
+    ],
+    "scale": 1,
+    "bind": "name2"
+  },
+  {
+    "text": "01:22",
+    "center": [
+      211,
+      244
+    ],
+    "scale": 1,
+    "bind": "time2"
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 267,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "4",
+    "center": [
+      49,
+      285
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "Characters/GreenFrog",
+    "x": 60,
+    "y": 264,
+    "width": 43,
+    "height": 43,
+    "bind": null
+  },
+  {
+    "text": "GREENFROG",
+    "center": [
+      141,
+      285
+    ],
+    "scale": 1,
+    "bind": "name3"
+  },
+  {
+    "text": "01:23",
+    "center": [
+      211,
+      285
+    ],
+    "scale": 1,
+    "bind": "time3"
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 308,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "5",
+    "center": [
+      49,
+      326
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "Characters/PurpleGhost",
+    "x": 60,
+    "y": 304,
+    "width": 43,
+    "height": 43,
+    "bind": null
+  },
+  {
+    "text": "PURPLEGHOST",
+    "center": [
+      141,
+      326
+    ],
+    "scale": 1,
+    "bind": "name4"
+  },
+  {
+    "text": "01:24",
+    "center": [
+      211,
+      326
+    ],
+    "scale": 1,
+    "bind": "time4"
+  },
+  {
+    "asset": "UI/Parts/Row",
+    "x": 32,
+    "y": 349,
+    "width": 206,
+    "height": 36,
+    "bind": null
+  },
+  {
+    "text": "6",
+    "center": [
+      49,
+      367
+    ],
+    "scale": 2,
+    "bind": null
+  },
+  {
+    "asset": "Characters/YellowChick",
+    "x": 60,
+    "y": 346,
+    "width": 43,
+    "height": 43,
+    "bind": null
+  },
+  {
+    "text": "YELLOWCHICK",
+    "center": [
+      141,
+      367
+    ],
+    "scale": 1,
+    "bind": "name5"
+  },
+  {
+    "text": "01:25",
+    "center": [
+      211,
+      367
+    ],
+    "scale": 1,
+    "bind": "time5"
+  }
+]
