@@ -43,6 +43,7 @@ that differ substantially can cause the countdown to start at different times.
 
 After choosing a character in Play, choose a solo mode. The original race is
 still available. In **Lava Escape**, reach the top before the lava catches you.
+The rising lava moves quickly; a warning appears and sounds when it gets close.
 In **Coin Hunt**, collect 15 coins in 60 seconds; treasure chests count as three.
 In **Survival**, keep climbing for 45 seconds: islands crack on contact, vanish,
 and reappear after a short delay. Falling ends Lava Escape and Survival; Coin

@@ -596,3 +596,64 @@ test('solo modes create distinct levels, detect outcomes, and restore island col
   g.raceTime = 4.6; U.MiniModes.update(g, 0.1, false); assert.equal(U.Platforms.isSolid(island), true);
   g.raceTime = 45; U.MiniModes.update(g, 0.1, false); assert.equal(g.state, 'VICTORY');
 });
+
+test('lava rises faster, warns once per close encounter, and rewards climb milestones', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  load('js/minigames.js', context);
+  const sounds = [], effects = [], toasts = [], shakes = [];
+  U.Audio = { sfx: name => sounds.push(name) };
+  U.UI = { showToast: text => toasts.push(text) };
+  U.VFX = { update() {}, spawn: (...args) => effects.push(args) };
+  const g = { soloVariant: 'lava', raceTime: 0, input: {},
+    camera: { y: -432, shake: n => shakes.push(n) },
+    player: { x: 135, y: 0, maxClimb: 0, coins: 0, update() {}, setAnim() {} },
+    checkHazards() {}, updatePickups() {}, toDefeat() { this.state = 'DEFEAT'; },
+    toVictory() { this.state = 'VICTORY'; } };
+  U.MiniModes.start(g);
+  g.raceTime = 1; U.MiniModes.update(g, 1, false);
+  assert.equal(g.mini.lavaY, 132);
+  assert.deepEqual(sounds, ['lavaWarning']);
+  g.raceTime = 2; U.MiniModes.update(g, 1, false);
+  assert.equal(sounds.filter(s => s === 'lavaWarning').length, 1);
+  g.player.y = -500; g.player.maxClimb = 500;
+  U.MiniModes.update(g, 0, false);
+  assert.equal(g.mini.danger, false);
+  assert.deepEqual(toasts, ['HEIGHT 500!']);
+  assert.equal(effects[0][0], 'CollectibleSparkles');
+  assert.equal(shakes.length, 1);
+  U.MiniModes.update(g, 0, false);
+  assert.equal(toasts.length, 1);
+  g.player.y = 0; g.raceTime = 4; U.MiniModes.update(g, 0, false);
+  assert.equal(g.state, 'DEFEAT');
+  assert.equal(sounds.filter(s => s === 'lavaWarning').length, 2);
+  U.MiniModes.start(g);
+  assert.equal(g.mini.lavaY, 180);
+  assert.equal(g.mini.nextHeight, 500);
+});
+
+test('lava scenery animates all three volcano vents and clouds at a fixed camera', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  load('js/minigames.js', context);
+  U.Assets = { images: {
+    'lava_escape/distant_volcanoes': { id: 'volcanoes' },
+    'lava_escape/smoky_clouds': { id: 'clouds' },
+    'lava_escape/glowing_rocks': { id: 'rocks' }
+  } };
+  function render(time) {
+    const rects = [], images = [];
+    const ctx = { globalAlpha: 1, fillStyle: '', save() {}, restore() {},
+      fillRect(x, y, w, h) { rects.push([this.fillStyle, x, y, w, h]); },
+      drawImage(img, ...args) { images.push([img.id, ...args]); } };
+    assert.equal(U.MiniModes.drawBackground(ctx, { mini: { kind: 'lava' }, camera: { y: -432 }, raceTime: time }), true);
+    return { rects, images };
+  }
+  const first = render(0), later = render(1);
+  // Crater highlights match every volcano in each vertically repeated tile.
+  const vents = first.rects.filter(r => r[0] === '#ffd36b' && r[3] === 8 && r[4] === 3);
+  assert.deepEqual([...new Set(vents.map(r => r[1]))].sort((a, b) => a - b), [47, 172, 199]);
+  assert.notDeepEqual(first.rects, later.rects, 'sparks and smoke move');
+  assert.notDeepEqual(first.images.filter(i => i[0] === 'clouds'), later.images.filter(i => i[0] === 'clouds'));
+  assert.deepEqual(render(1), later, 'animation is deterministic and remains still while paused');
+});

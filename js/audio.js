@@ -104,6 +104,10 @@
           this._beep(180, 0.07, 'triangle', 0.22, 90);
           this._noise(0.06, 0.1, 700);
           break;
+        case 'lavaWarning':
+          this._beep(220, 0.15, 'triangle', 0.12, 145);
+          this._beep(220, 0.15, 'triangle', 0.12, 145, 0.2);
+          break;
         case 'coin':
           this._beep(900, 0.07, 'square', 0.16, 1250);
           this._beep(1320, 0.09, 'square', 0.14, 1600, 0.06);
