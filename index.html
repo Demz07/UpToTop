@@ -15,6 +15,19 @@
     <input id="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-label="Text input">
     <div id="rotate-hint" role="status" aria-live="polite">Rotate to portrait</div>
   </div>
+  <section id="connect-dialog" class="connect-overlay" role="dialog" aria-modal="true" aria-labelledby="connect-title" hidden>
+    <div class="connect-panel">
+      <h2 id="connect-title">Connect players</h2>
+      <p id="connect-instruction"></p>
+      <label for="connect-output">Your code (copy and send)</label>
+      <textarea id="connect-output" readonly spellcheck="false" aria-label="Your connection code"></textarea>
+      <button id="connect-copy" type="button">Copy my code</button>
+      <label for="connect-input">Friend's code (paste here)</label>
+      <textarea id="connect-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Friend's connection code"></textarea>
+      <p id="connect-status" role="status" aria-live="polite"></p>
+      <div class="connect-actions"><button id="connect-action" type="button">Connect</button><button id="connect-cancel" type="button">Cancel</button></div>
+    </div>
+  </section>
   <div id="a11y" class="visually-hidden" aria-live="polite"></div>
   <noscript><p style="color:#fff;text-align:center;padding:20px">Up to Top needs JavaScript enabled.</p></noscript>
 
@@ -30,8 +43,6 @@
   <script src="js/platforms.js"></script>
   <script src="js/player.js"></script>
   <script src="js/opponents.js"></script>
-  <script src="js/vendor/supabase.min.js"></script>
-  <script src="js/net-config.js"></script>
   <script src="js/net.js"></script>
   <script src="js/rtc.js"></script>
   <script src="js/remote.js"></script>

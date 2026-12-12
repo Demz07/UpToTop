@@ -69,6 +69,9 @@
       if (U.RTC) {
         U.RTC.onState = function (id, msg) { self.onRemoteState(id, msg); };
         U.RTC.onControl = function (id, msg) { self.onRemoteControl(id, msg); };
+        U.RTC.onPeer = function (id, state) {
+          if (state === 'failed') U.UI.showToast('PLAYER CONNECTION FAILED');
+        };
       }
       this.state = 'LOADING';
     },
@@ -260,11 +263,10 @@
       this.mpLobbies = [];
       const ok = await U.Net.init();
       if (!ok) {
-        this.mpStatus = 'SUPABASE SETUP REQUIRED';
+        this.mpStatus = 'WEBRTC UNAVAILABLE';
         return;
       }
-      this.mpStatus = 'ONLINE';
-      this.refreshMPLobbies();
+      this.mpStatus = 'TWO PLAYER DIRECT CONNECTION';
     },
 
     refreshMPLobbies: async function () {
@@ -285,50 +287,20 @@
       U.UI.showToast('NAME SAVED');
     },
 
-    createMPLobby: async function () {
-      if (!U.Net || !U.Net.configured()) {
-        U.UI.showToast('ONLINE SETUP REQUIRED');
-        return;
-      }
-      if (this.mpBusy) return;
-      this.mpBusy = true;
-      try {
-        await U.Net.createLobby();
-        this.state = 'MP_LOBBY';
-        this.mpRoster = U.Net.roster.slice();
-        this.fade = 0.35;
-      } catch (e) {
-        U.UI.showToast(String(e.message || 'CREATE FAILED').toUpperCase());
-      } finally {
-        this.mpBusy = false;
-      }
+    createMPLobby: function () {
+      if (!U.Net.createRoom()) return;
+      this.mode = 'mp';
+      this.state = 'MP_LOBBY';
+      this.mpRoster = U.Net.roster.slice();
+      this.fade = 0.35;
     },
 
-    joinMPLobby: async function (code) {
-      if (!U.Net || !U.Net.configured()) {
-        U.UI.showToast('ONLINE SETUP REQUIRED');
-        return;
-      }
-      if (this.mpBusy) return;
-      this.mpBusy = true;
-      try {
-        await U.Net.joinLobby(code);
-        this.state = 'MP_LOBBY';
-        this.mpRoster = U.Net.roster.slice();
-        this.fade = 0.35;
-      } catch (e) {
-        U.UI.showToast(String(e.message || 'JOIN FAILED').toUpperCase());
-      } finally {
-        this.mpBusy = false;
-      }
-    },
-
-    joinListedLobby: function (i) {
-      const lobby = this.mpLobbies[i];
-      if (lobby) this.joinMPLobby(lobby.code);
+    joinMPLobby: function () {
+      U.Net.openSetup(false);
     },
 
     startMPLobby: async function () {
+      if (this.state !== 'MP_LOBBY') return;
       if (!U.Net.lobby || U.Net.lobby.host_id !== U.Net.userId) {
         U.UI.showToast('ONLY THE HOST CAN START');
         return;
@@ -364,7 +336,10 @@
     },
 
     onMPMessage: function (type, data, from) {
+      if ((type === 'start' || type === 'results') &&
+          (!U.Net.lobby || from !== U.Net.lobby.host_id)) return;
       if (type === 'start') {
+        if (this.state !== 'MP_LOBBY' && this.state !== 'MP_RESULTS') return;
         this.startMultiplayerRace(data);
       } else if (type === 'stun') {
         const seconds = Number(data && data.seconds) || 2;
@@ -392,7 +367,7 @@
     onMPClosed: function () {
       this.leaveMultiplayer(false);
       this.state = 'MENU';
-      U.UI.showToast('HOST LEFT');
+      U.UI.showToast('PLAYER DISCONNECTED');
     },
 
     onRemoteState: function (id, msg) {
@@ -431,10 +406,10 @@
     },
 
     leaveMultiplayer: function (goMenu) {
+      if (U.Net) U.Net.leaveLobby();
       if (U.RTC) U.RTC.close();
       if (U.Voice) U.Voice.detachAll();
       if (U.Mic && U.Mic.voice) U.Mic.disable();
-      if (U.Net && U.Net.lobby) U.Net.leaveLobby();
       this.mode = 'solo';
       this.mp = null;
       this.mpRoster = [];
@@ -455,7 +430,7 @@
     },
 
     startMultiplayerRace: function (payload) {
-      if (!payload || !payload.seed) return;
+      if (!payload || !Number.isFinite(payload.seed)) return;
       this.mode = 'mp';
       this.mp = {
         code: U.Net.lobby ? U.Net.lobby.code : '',
@@ -506,7 +481,7 @@
         }
         this.mpRoster = roster;
         U.RTC.ensureMesh(roster);
-        U.RTC.setMicStream(U.Mic.getStream());
+        U.RTC.setMicStream(U.Mic.voice && U.Mic.enabled ? U.Mic.getStream() : null);
       } else {
         const others = U.CHARS.filter(function (c) { return c !== chosen; });
         const aiLanes = [50, 95, 180, 222, 250];
