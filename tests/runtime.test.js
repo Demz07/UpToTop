@@ -344,3 +344,22 @@ test('procedural pixel buttons draw a raised face and depress when pressed', () 
   assert.ok(draws.length >= 6);
   assert.equal(U.UI.pixelButton(10, 20, 98, 42, 'Gold', true, true), 3);
 });
+
+test('button shine is static and splash and favicon are published assets', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  load('js/ui.js', context);
+  let draws = [];
+  U.UI.ctx = { globalAlpha: 1, save() {}, restore() {}, fillRect: (...args) => draws.push(args) };
+  U.time = 0;
+  U.UI.pixelButton(10, 20, 166, 46, 'Gold', false);
+  const first = JSON.stringify(draws);
+  draws = []; U.time = 10;
+  U.UI.pixelButton(10, 20, 166, 46, 'Gold', false);
+  assert.equal(JSON.stringify(draws), first);
+  const html = fs.readFileSync('index.html', 'utf8');
+  assert.match(html, /rel="icon"[^>]*href="assets\/favicon\.png"/);
+  assert.match(html, /id="splash-art"[^>]*src="assets\/title\.png"/);
+  assert.ok(fs.statSync('assets/title.png').size > 0);
+  assert.ok(fs.statSync('assets/favicon.png').size > 0);
+});

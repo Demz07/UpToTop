@@ -7,9 +7,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#171549">
 <title>Up to Top</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/title.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <img id="splash-art" src="assets/title.png" alt="" hidden>
   <div id="stage">
     <canvas id="game" width="270" height="480" aria-label="Up to Top game"></canvas>
     <input id="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-label="Text input">
