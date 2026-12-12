@@ -988,28 +988,44 @@
 
     // ---- render ------------------------------------------------------------
     renderLoading: function (ctx) {
-      const splash = typeof document !== 'undefined' && document.getElementById('splash-art');
-      ctx.fillStyle = '#171549';
-      ctx.fillRect(0, 0, CFG.W, CFG.H);
-      if (splash && splash.complete && splash.naturalWidth) ctx.drawImage(splash, 0, 0, CFG.W, CFG.H);
+      const time = U.time || 0;
       ctx.save();
-      ctx.fillStyle = 'rgba(23, 17, 60, 0.5)';
+      ctx.fillStyle = '#91d5e4';
       ctx.fillRect(0, 0, CFG.W, CFG.H);
-      const logo = U.Assets && U.Assets.images['UI/Logo'];
-      if (logo) ctx.drawImage(logo, 21, 105, 228, 44);
+
+      // A scrolling, repeating pixel-cloud sky, drawn without waiting for assets.
+      ctx.fillStyle = '#c9eef0';
+      for (let i = 0; i < 6; i++) {
+        const x = Math.floor(((i * 83 + time * (8 + (i % 2) * 4)) % 360) - 45);
+        const y = 35 + (i % 3) * 92;
+        ctx.fillRect(x, y + 8, 40, 8);
+        ctx.fillRect(x + 8, y + 3, 24, 11);
+        ctx.fillRect(x + 14, y, 12, 6);
+      }
+      ctx.fillStyle = '#78bdd4';
+      for (let i = 0; i < 14; i++) {
+        const x = (i * 53 + 17) % CFG.W;
+        const y = Math.floor((i * 61 + time * 18) % CFG.H);
+        ctx.fillRect(x, y, 2, 2);
+      }
+      // The title floats while loading, even if the logo image is still loading.
+      const bob = Math.round(Math.sin(time * 3) * 4);
+      const earlyLogo = typeof document !== 'undefined' && document.getElementById('loading-logo');
+      const logo = earlyLogo && earlyLogo.complete && earlyLogo.naturalWidth ? earlyLogo : (U.Assets && U.Assets.images['UI/Logo']);
+      if (logo) ctx.drawImage(logo, 21, 125 + bob, 228, 44);
       else {
-        ctx.fillStyle = '#ffdc45';
+        ctx.fillStyle = '#302656';
         ctx.font = 'bold 26px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('UP TO TOP', 135, 141);
+        ctx.fillText('UP TO TOP', 135, 158 + bob);
       }
-      ctx.fillStyle = '#17113c';
+      ctx.fillStyle = '#302656';
       ctx.fillRect(36, 273, 198, 45);
-      ctx.fillStyle = '#46357a';
+      ctx.fillStyle = '#8d80b4';
       ctx.fillRect(39, 276, 192, 39);
-      ctx.fillStyle = '#17113c';
+      ctx.fillStyle = '#302656';
       ctx.fillRect(48, 286, 174, 12);
-      ctx.fillStyle = '#60e371';
+      ctx.fillStyle = '#a7e3bd';
       ctx.fillRect(50, 288, Math.round(170 * U.clamp(this.loadingProgress, 0, 1)), 8);
       ctx.fillStyle = '#fffdf1';
       ctx.font = 'bold 9px monospace';

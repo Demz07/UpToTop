@@ -139,13 +139,13 @@
     pixelButton: function (x, y, w, h, variant, pressed) {
       const ctx = this.ctx;
       const colors = {
-        Primary: ['#17113c', '#1741a0', '#347fe0', '#77c9ff'],
-        Secondary: ['#17113c', '#3b287e', '#6650b1', '#ad9bed'],
-        Gold: ['#332044', '#a9571c', '#f6ad29', '#fff18a'],
-        Danger: ['#301333', '#8d294d', '#db4962', '#ffadb4'],
-        Disabled: ['#201c3e', '#393253', '#655e7c', '#9b91ad'],
-        Card: ['#17113c', '#253675', '#3b5fae', '#82b6f1'],
-        Selected: ['#37204c', '#9b591e', '#e2a832', '#fff3a1']
+        Primary: ['#302656', '#5e79aa', '#91b8df', '#dbf4ff'],
+        Secondary: ['#302656', '#736392', '#b2a0d1', '#eee1ff'],
+        Gold: ['#493047', '#aa735e', '#f0bd8d', '#fff0ca'],
+        Danger: ['#493047', '#a3647b', '#e9aabe', '#ffe5e9'],
+        Disabled: ['#393249', '#756e84', '#aaa4b5', '#dfd9e3'],
+        Card: ['#302656', '#647da5', '#94b5d7', '#ddf2ff'],
+        Selected: ['#493047', '#a87260', '#edc396', '#fff1ce']
       };
       const c = colors[variant] || colors.Primary;
       const down = pressed ? 3 : 0;
@@ -231,7 +231,7 @@
       const ctx = this.ctx;
       ctx.save();
       for (let p = 0; p < 3; p++) {
-        ctx.fillStyle = p < level ? '#ffe86b' : '#26396e';
+        ctx.fillStyle = p < level ? '#fff0a0' : '#596187';
         ctx.fillRect(x + 38 + p * 9, y + 25 + down, 7, 4);
         if (p < level) { ctx.fillStyle = '#fff7c2'; ctx.fillRect(x + 39 + p * 9, y + 25 + down, 5, 1); }
       }
@@ -242,11 +242,7 @@
     // ---- screens -----------------------------------------------------------
     drawMainMenu: function (g) {
       const ctx = this.ctx;
-      const splash = typeof document !== 'undefined' && document.getElementById('splash-art');
-      if (splash && splash.complete && splash.naturalWidth) {
-        ctx.drawImage(splash, 0, 0, CFG.W, CFG.H);
-        this.dim(0.25);
-      } else this.backdrop('CloudyHills', 12);
+      this.backdrop('CloudyHills', 12);
       this.coinPill(g.save.coins);
       this.iconButton('m_settings', 238, 26, 'Settings', 28, function () { U.Audio.sfx('click'); g.openSettings('MENU'); });
 

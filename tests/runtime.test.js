@@ -345,7 +345,7 @@ test('procedural pixel buttons draw a raised face and depress when pressed', () 
   assert.equal(U.UI.pixelButton(10, 20, 98, 42, 'Gold', true, true), 3);
 });
 
-test('button shine is static and splash and favicon are published assets', () => {
+test('button shine is static and logo and favicon are published assets', () => {
   const context = { window: {}, console, Math, Uint8Array };
   const U = load('js/config.js', context);
   load('js/ui.js', context);
@@ -359,7 +359,32 @@ test('button shine is static and splash and favicon are published assets', () =>
   assert.equal(JSON.stringify(draws), first);
   const html = fs.readFileSync('index.html', 'utf8');
   assert.match(html, /rel="icon"[^>]*href="assets\/favicon\.png"/);
-  assert.match(html, /id="splash-art"[^>]*src="assets\/title\.png"/);
-  assert.ok(fs.statSync('assets/title.png').size > 0);
+  assert.match(html, /id="loading-logo"[^>]*src="UpToTop\/UI\/Logo\.png"/);
+  assert.ok(fs.statSync('UpToTop/UI/Logo.png').size > 0);
   assert.ok(fs.statSync('assets/favicon.png').size > 0);
+});
+
+test('loading title animates while main menu uses scrolling scenery', () => {
+  const logo = { complete: true, naturalWidth: 216 };
+  const context = { window: {}, console, Math, Uint8Array, document: { getElementById: () => logo } };
+  const U = load('js/config.js', context);
+  U.Assets = { images: {} };
+  load('js/game.js', context);
+  const images = [];
+  const ctx = { save() {}, restore() {}, fillRect() {}, fillText() {}, drawImage: (...args) => images.push(args) };
+  U.Game.loadingProgress = 0.5;
+  U.time = 0; U.Game.renderLoading(ctx);
+  const initialY = images.at(-1)[2];
+  U.time = Math.PI / 6; U.Game.renderLoading(ctx);
+  assert.notEqual(images.at(-1)[2], initialY);
+  load('js/ui.js', context);
+  const UI = U.UI;
+  let backdrop;
+  UI.ctx = ctx;
+  UI.backdrop = (name, speed) => { backdrop = { name, speed }; };
+  UI.coinPill = UI.iconButton = UI.center = UI.button = () => {};
+  U.drawRacerPreview = () => {};
+  UI.drawMainMenu({ save: { coins: 0 }, selectedIndex: 0 });
+  assert.equal(backdrop.name, 'CloudyHills');
+  assert.equal(backdrop.speed, 12);
 });
