@@ -541,7 +541,8 @@ test('name editor buttons reuse the game pixel renderer and react to hover and p
   assert.equal(draws.length, 3);
   assert.deepEqual(draws.map(args => args[4]), ['Danger', 'Gold', 'Secondary']);
   els['name-save'].handlers.pointerenter({ pointerType: 'mouse' });
-  assert.equal(draws.at(-1)[6], true);
+  assert.equal(draws.at(-1)[6], false);
+  assert.equal(draws.at(-1)[7], true, 'modal uses CSS shape glow instead of the clipped canvas glow');
   els['name-save'].handlers.pointerdown();
   assert.equal(draws.at(-1)[5], true);
   els['name-save'].handlers.pointerup();
