@@ -988,23 +988,33 @@
 
     // ---- render ------------------------------------------------------------
     renderLoading: function (ctx) {
+      const splash = typeof document !== 'undefined' && document.getElementById('splash-art');
       ctx.fillStyle = '#171549';
       ctx.fillRect(0, 0, CFG.W, CFG.H);
+      if (splash && splash.complete && splash.naturalWidth) ctx.drawImage(splash, 0, 0, CFG.W, CFG.H);
       ctx.save();
-      ctx.fillStyle = '#ffdc45';
-      ctx.font = 'bold 26px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('UP TO TOP', 135, 196);
-      ctx.fillStyle = '#281f50';
-      ctx.fillRect(45, 250, 180, 12);
+      ctx.fillStyle = 'rgba(23, 17, 60, 0.5)';
+      ctx.fillRect(0, 0, CFG.W, CFG.H);
+      const logo = U.Assets && U.Assets.images['UI/Logo'];
+      if (logo) ctx.drawImage(logo, 21, 105, 228, 44);
+      else {
+        ctx.fillStyle = '#ffdc45';
+        ctx.font = 'bold 26px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('UP TO TOP', 135, 141);
+      }
+      ctx.fillStyle = '#17113c';
+      ctx.fillRect(36, 273, 198, 45);
+      ctx.fillStyle = '#46357a';
+      ctx.fillRect(39, 276, 192, 39);
+      ctx.fillStyle = '#17113c';
+      ctx.fillRect(48, 286, 174, 12);
       ctx.fillStyle = '#60e371';
-      ctx.fillRect(45, 250, Math.round(180 * this.loadingProgress), 12);
-      ctx.strokeStyle = '#fffdf1';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(45, 250, 180, 12);
+      ctx.fillRect(50, 288, Math.round(170 * U.clamp(this.loadingProgress, 0, 1)), 8);
       ctx.fillStyle = '#fffdf1';
-      ctx.font = '10px monospace';
-      ctx.fillText('LOADING ' + Math.round(this.loadingProgress * 100) + '%', 135, 286);
+      ctx.font = 'bold 9px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('LOADING ' + Math.round(this.loadingProgress * 100) + '%', 135, 310);
       ctx.restore();
     },
 

@@ -136,7 +136,7 @@
     },
 
     // Pixel-art bevel built from rectangles, so it stays crisp at any scale.
-    pixelButton: function (x, y, w, h, variant, pressed, shimmer) {
+    pixelButton: function (x, y, w, h, variant, pressed) {
       const ctx = this.ctx;
       const colors = {
         Primary: ['#17113c', '#1741a0', '#347fe0', '#77c9ff'],
@@ -151,32 +151,35 @@
       const down = pressed ? 3 : 0;
       x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
       ctx.save();
-      // Stepped silhouette, dark outline, lower extrusion, face, top glint.
-      ctx.fillStyle = c[0];
-      ctx.fillRect(x + 3, y + 2, w - 6, h - 2);
-      ctx.fillRect(x, y + 5, w, h - 10);
-      ctx.fillStyle = c[1];
-      ctx.fillRect(x + 3, y + 6, w - 6, h - 9);
-      ctx.fillRect(x + 5, y + 4, w - 10, h - 4);
-      ctx.fillStyle = c[2];
-      ctx.fillRect(x + 3, y + 3 + down, w - 6, h - 10);
-      ctx.fillRect(x + 1, y + 6 + down, w - 2, h - 16);
-      ctx.fillStyle = c[3];
-      ctx.fillRect(x + 6, y + 4 + down, w - 12, 2);
-      ctx.fillRect(x + 3, y + 6 + down, 2, 5);
-      if (shimmer && !pressed) {
-        const phase = Math.floor((U.time || 0) * 8) % Math.max(1, w - 20);
-        ctx.globalAlpha = 0.65;
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(x + 8 + phase, y + 7, 3, 2);
+      // A stepped capsule silhouette: rounded pixel corners with a thick
+      // dark outline, lower extrusion and a fixed highlight on the face.
+      function capsule(px, py, pw, ph) {
+        const r = Math.min(12, Math.floor(ph / 3), Math.floor(pw / 4));
+        const step = Math.max(2, Math.floor(r / 3));
+        ctx.fillRect(px + r, py, pw - r * 2, ph);
+        ctx.fillRect(px + step * 2, py + step, pw - step * 4, ph - step * 2);
+        ctx.fillRect(px + step, py + step * 2, pw - step * 2, ph - step * 4);
+        ctx.fillRect(px, py + r, pw, ph - r * 2);
       }
+      ctx.fillStyle = c[0];
+      capsule(x, y + 1, w, h - 1);
+      ctx.fillStyle = c[1];
+      capsule(x + 2, y + 3, w - 4, h - 5);
+      ctx.fillStyle = c[2];
+      capsule(x + 2, y + 2 + down, w - 4, h - 9);
+      ctx.fillStyle = c[3];
+      ctx.fillRect(x + 15, y + 5 + down, w - 30, 2);
+      ctx.fillRect(x + 9, y + 7 + down, 7, 2);
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x + 18, y + 7 + down, Math.min(22, w - 36), 2);
       ctx.restore();
       return down;
     },
 
     button: function (cx, cy, variant, labelKey, id, fn) {
       const pressed = this.pressedId === id;
-      const down = this.pixelButton(cx - 83, cy - 23, 166, 46, variant, pressed, variant !== 'Disabled');
+      const down = this.pixelButton(cx - 83, cy - 23, 166, 46, variant, pressed);
       this.label(labelKey, cx, cy - 2 + down);
       if (fn) this.hit(id, cx - 83, cy - 23, 166, 46, fn);
     },
@@ -220,7 +223,7 @@
       const max = U.UPGRADES[name] ? U.UPGRADES[name].max : 0;
       const selected = g.shopIndex === i;
       const pressed = this.pressedId === 'shop_card' + i;
-      const down = this.pixelButton(x, y, 98, 42, selected ? 'Selected' : 'Card', pressed, selected);
+      const down = this.pixelButton(x, y, 98, 42, selected ? 'Selected' : 'Card', pressed);
       // A one-pixel idle bob gives the selected item life without moving its hitbox.
       const bob = selected && !pressed ? Math.floor((Math.sin((U.time || 0) * 4) + 1) / 1.1) : 0;
       if (def) this.center('PowerUps/' + def.icon, x + 19, y + 20 + down - bob, 30, 30);
@@ -239,7 +242,11 @@
     // ---- screens -----------------------------------------------------------
     drawMainMenu: function (g) {
       const ctx = this.ctx;
-      this.backdrop('CloudyHills', 12);
+      const splash = typeof document !== 'undefined' && document.getElementById('splash-art');
+      if (splash && splash.complete && splash.naturalWidth) {
+        ctx.drawImage(splash, 0, 0, CFG.W, CFG.H);
+        this.dim(0.25);
+      } else this.backdrop('CloudyHills', 12);
       this.coinPill(g.save.coins);
       this.iconButton('m_settings', 238, 26, 'Settings', 28, function () { U.Audio.sfx('click'); g.openSettings('MENU'); });
 
