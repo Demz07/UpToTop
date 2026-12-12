@@ -11,6 +11,7 @@
     finishTop: 0,
     seed: 0,
     time: 0,
+    _tileCache: {},
 
     reset: function () {
       this.list = [];
@@ -287,34 +288,56 @@
       let alpha = p.type === 'disappearing' ? Math.max(0.15, p.alpha) : 1;
       if (p.breaking) alpha *= U.clamp(p.breakT / 0.5, 0, 1);
 
-      // Use the animated full-platform strip for exact 3-tile animated platforms.
-      if (U.SPECIAL_MATS.indexOf(mat) !== -1 && p.tiles === 3) {
-        const info = U.stripInfo('Tilesets/Loops/' + mat);
-        if (info) {
-          const f = Math.floor(time * info.fps) % info.count;
-          U.drawStrip(ctx, 'Tilesets/Loops/' + mat, f, x, sy, 96, 48, alpha);
-          return;
+      // Animated strips are only valid at their native three-tile width.
+      // Breaking animations start on impact; disappearing platforms use the
+      // same opacity as their collision state rather than a second animation.
+      const key = 'Tilesets/Loops/' + mat;
+      const info = U.stripInfo(key);
+      if (p.w === 96 && info && U.Assets.images[key] &&
+          (mat === 'Moving' || ((mat === 'Crumbling' || mat === 'Breakable') && p.breaking))) {
+        let frame = Math.floor(time * info.fps) % info.count;
+        if (p.breaking) {
+          const duration = mat === 'Breakable' ? 0.55 : 0.7;
+          frame = Math.min(info.count - 1, Math.max(0, Math.floor((duration - p.breakT) / duration * info.count)));
         }
+        U.drawStrip(ctx, key, frame, x, sy, p.w, 48, alpha);
+        return;
       }
 
-      const L = 'Tilesets/Modular/' + mat + '/Left';
-      const Rp = 'Tilesets/Modular/' + mat + '/Repeat';
-      const Rt = 'Tilesets/Modular/' + mat + '/Right';
-      ctx.save();
-      ctx.globalAlpha *= alpha;
-      const img = U.Assets.images[L];
-      if (!img) { ctx.restore(); return; }
-      ctx.drawImage(img, x, sy, 32, 48);
-      const rep = U.Assets.images[Rp];
-      if (rep) {
-        // Animate moving tread by shifting repeat tiles.
-        const shift = (mat === 'Moving') ? (Math.floor(time * 16) % 32) : 0;
-        for (let tx = x + 32; tx < x + p.w - 32; tx += 32) {
-          ctx.drawImage(rep, tx + shift, sy, 32, 48);
+      // Compose at logical resolution and draw once. Scaling separate tiles
+      // onto the screen can expose seams at fractional canvas scale factors.
+      const cacheKey = mat + ':' + p.w;
+      let surface = this._tileCache[cacheKey];
+      if (!surface) {
+        const L = U.Assets.images['Tilesets/Modular/' + mat + '/Left'];
+        const R = U.Assets.images['Tilesets/Modular/' + mat + '/Right'];
+        const repeat = U.Assets.images['Tilesets/Modular/' + mat + '/Repeat'];
+        if (L && R && (p.w <= 64 || repeat)) {
+          surface = document.createElement('canvas');
+          surface.width = p.w;
+          surface.height = 48;
+          const tile = surface.getContext('2d');
+          tile.imageSmoothingEnabled = false;
+          tile.drawImage(L, 0, 0, 32, 48);
+          const end = p.w - 32;
+          for (let tx = 32; tx < end; tx += 32) {
+            const width = Math.min(32, end - tx);
+            tile.drawImage(repeat, 0, 0, width, 48, tx, 0, width, 48);
+          }
+          tile.drawImage(R, end, 0, 32, 48);
+          this._tileCache[cacheKey] = surface;
         }
       }
-      const right = U.Assets.images[Rt];
-      if (right) ctx.drawImage(right, x + p.w - 32, sy, 32, 48);
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      if (surface) {
+        ctx.drawImage(surface, x, sy);
+      } else {
+        // If an asset fails to load, keep the collidable platform visible.
+        const fallback = U.Assets.images['Tilesets/Platforms/' + mat];
+        if (fallback) ctx.drawImage(fallback, x, sy, p.w, 48);
+        else { ctx.fillStyle = '#7759a4'; ctx.fillRect(x, sy + 7, p.w, 18); }
+      }
       ctx.restore();
     },
 

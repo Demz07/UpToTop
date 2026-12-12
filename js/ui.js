@@ -135,10 +135,49 @@
       else this.text(key, cx, cy - 4, 2, 'center');
     },
 
+    // Pixel-art bevel built from rectangles, so it stays crisp at any scale.
+    pixelButton: function (x, y, w, h, variant, pressed, shimmer) {
+      const ctx = this.ctx;
+      const colors = {
+        Primary: ['#17113c', '#1741a0', '#347fe0', '#77c9ff'],
+        Secondary: ['#17113c', '#3b287e', '#6650b1', '#ad9bed'],
+        Gold: ['#332044', '#a9571c', '#f6ad29', '#fff18a'],
+        Danger: ['#301333', '#8d294d', '#db4962', '#ffadb4'],
+        Disabled: ['#201c3e', '#393253', '#655e7c', '#9b91ad'],
+        Card: ['#17113c', '#253675', '#3b5fae', '#82b6f1'],
+        Selected: ['#37204c', '#9b591e', '#e2a832', '#fff3a1']
+      };
+      const c = colors[variant] || colors.Primary;
+      const down = pressed ? 3 : 0;
+      x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+      ctx.save();
+      // Stepped silhouette, dark outline, lower extrusion, face, top glint.
+      ctx.fillStyle = c[0];
+      ctx.fillRect(x + 3, y + 2, w - 6, h - 2);
+      ctx.fillRect(x, y + 5, w, h - 10);
+      ctx.fillStyle = c[1];
+      ctx.fillRect(x + 3, y + 6, w - 6, h - 9);
+      ctx.fillRect(x + 5, y + 4, w - 10, h - 4);
+      ctx.fillStyle = c[2];
+      ctx.fillRect(x + 3, y + 3 + down, w - 6, h - 10);
+      ctx.fillRect(x + 1, y + 6 + down, w - 2, h - 16);
+      ctx.fillStyle = c[3];
+      ctx.fillRect(x + 6, y + 4 + down, w - 12, 2);
+      ctx.fillRect(x + 3, y + 6 + down, 2, 5);
+      if (shimmer && !pressed) {
+        const phase = Math.floor((U.time || 0) * 8) % Math.max(1, w - 20);
+        ctx.globalAlpha = 0.65;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x + 8 + phase, y + 7, 3, 2);
+      }
+      ctx.restore();
+      return down;
+    },
+
     button: function (cx, cy, variant, labelKey, id, fn) {
       const pressed = this.pressedId === id;
-      this.center('UI/Buttons/' + variant + (pressed ? 'Pressed' : 'Normal'), cx, cy, 166, 46);
-      this.label(labelKey, cx, cy - 1);
+      const down = this.pixelButton(cx - 83, cy - 23, 166, 46, variant, pressed, variant !== 'Disabled');
+      this.label(labelKey, cx, cy - 2 + down);
       if (fn) this.hit(id, cx - 83, cy - 23, 166, 46, fn);
     },
 
@@ -174,29 +213,27 @@
       if (isSel) this.center('UI/Icons/Check', cx - 22, cy - 26, 16, 16);
     },
 
-    powerupCard: function (g, i, cx, cy) {
+    powerupCard: function (g, i, x, y) {
       const name = U.POWERUP_LIST[i];
       const def = U.POWERUPS[name];
       const level = g.save.upgrades[name] || 0;
       const max = U.UPGRADES[name] ? U.UPGRADES[name].max : 0;
-      const isSel = g.shopIndex === i;
-
-      this.center('UI/Parts/' + (isSel ? 'Selected' : 'Card'), cx, cy, 74, 58);
-      if (def) this.center('PowerUps/' + def.icon, cx, cy - 8, 34, 34);
-      this.text(U.POWERUP_LABEL[name] || name, cx, cy + 15, 1, 'center');
-
-      const pips = 3;
-      const startX = cx - (pips * 8 - 2) / 2;
-      for (let p = 0; p < pips; p++) {
-        const ctx = this.ctx;
-        ctx.save();
-        ctx.globalAlpha = p < level ? 1 : 0.35;
-        ctx.fillStyle = p < level ? (def ? def.color : C.yellow) : C.white;
-        this.roundRect(startX + p * 8, cy + 24, 6, 3, 1.5);
-        ctx.fill();
-        ctx.restore();
+      const selected = g.shopIndex === i;
+      const pressed = this.pressedId === 'shop_card' + i;
+      const down = this.pixelButton(x, y, 98, 42, selected ? 'Selected' : 'Card', pressed, selected);
+      // A one-pixel idle bob gives the selected item life without moving its hitbox.
+      const bob = selected && !pressed ? Math.floor((Math.sin((U.time || 0) * 4) + 1) / 1.1) : 0;
+      if (def) this.center('PowerUps/' + def.icon, x + 19, y + 20 + down - bob, 30, 30);
+      this.text(U.POWERUP_LABEL[name] || name, x + 37, y + 9 + down, 0.75, 'left');
+      const ctx = this.ctx;
+      ctx.save();
+      for (let p = 0; p < 3; p++) {
+        ctx.fillStyle = p < level ? '#ffe86b' : '#26396e';
+        ctx.fillRect(x + 38 + p * 9, y + 25 + down, 7, 4);
+        if (p < level) { ctx.fillStyle = '#fff7c2'; ctx.fillRect(x + 39 + p * 9, y + 25 + down, 5, 1); }
       }
-      if (level >= max) this.center('UI/Icons/Check', cx + 27, cy - 20, 14, 14);
+      ctx.restore();
+      if (max && level >= max) this.center('UI/Icons/Check', x + 86, y + 29 + down, 12, 12);
     },
 
     // ---- screens -----------------------------------------------------------
@@ -245,27 +282,26 @@
       this.backdrop('CloudyHills', 10);
       this.coinPill(g.save.coins);
       this.panel(135, 244);
-      this.label('SHOP', 135, 116);
+      this.label('SHOP', 135, 108);
       this.iconButton('shop_close', 236, 96, 'Close', 24, function () { U.Audio.sfx('click'); g.goMenu(); });
 
+      // Four well-spaced rows. Labels, level pips and icons fit within each card.
       for (let i = 0; i < U.POWERUP_LIST.length; i++) {
-        const cx = i % 2 === 0 ? 86 : 184;
-        const cy = 150 + Math.floor(i / 2) * 52;
-        this.powerupCard(g, i, cx, cy);
+        const x = i % 2 === 0 ? 33 : 139;
+        const y = 130 + Math.floor(i / 2) * 48;
+        this.powerupCard(g, i, x, y);
         const idx = i;
-        this.hit('shop_card' + i, cx - 37, cy - 29, 74, 58, function () { g.selectShopCard(idx); });
+        this.hit('shop_card' + i, x, y, 98, 42, function () { g.selectShopCard(idx); });
       }
 
       const hi = g.shopIndex;
       const hiName = U.POWERUP_LIST[hi];
       const hiDef = U.UPGRADES[hiName];
       const level = g.save.upgrades[hiName] || 0;
-      let detail = 'MAX LEVEL';
-      if (hiDef && level < hiDef.max) detail = 'LEVEL ' + level + '  NEXT ' + hiDef.prices[level];
-      this.text(detail, 135, 364, 1, 'center', 0.9);
-
       const maxed = !hiDef || level >= hiDef.max;
-      this.button(135, 394, maxed ? 'Disabled' : 'Gold', maxed ? 'MAX' : 'BUY', 'shop_buy', function () {
+      const detail = maxed ? 'MAX LEVEL' : 'LEVEL ' + level + '   NEXT ' + hiDef.prices[level];
+      this.text(detail, 135, 336, 1, 'center', 0.95);
+      this.button(135, 384, maxed ? 'Disabled' : 'Gold', maxed ? 'MAX' : 'BUY', 'shop_buy', function () {
         g.buyUpgrade(hi);
       });
     },

@@ -35,7 +35,7 @@
     ['Spring', 'RotatingSaw', 'Spikes', 'Fireball', 'Pendulum', 'Finish'].forEach(function (n) {
       keys.push('Tilesets/Objects/' + n);
     });
-    ['Spring', 'RotatingSaw', 'Fireball', 'Pendulum', 'Finish'].forEach(function (n) {
+    U.PLATFORM_LOOPS.concat(['Spring', 'RotatingSaw', 'Fireball', 'Pendulum', 'Finish']).forEach(function (n) {
       keys.push('Tilesets/Loops/' + n);
     });
 
