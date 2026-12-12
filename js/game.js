@@ -293,7 +293,7 @@
         this.mpStatus = 'WEBRTC UNAVAILABLE';
         return;
       }
-      this.mpStatus = 'TWO PLAYER DIRECT CONNECTION';
+      this.mpStatus = 'DIRECT CONNECTION';
     },
 
     refreshMPLobbies: async function () {
@@ -493,6 +493,10 @@
 
       const player = new U.Racer(chosen, lanes[selfIdx] || 135);
       player.isPlayer = true;
+      if (isMP) {
+        const own = roster.find(function (p) { return p.user_id === U.Net.userId; });
+        player.name = own ? own.name : U.Net.playerName;
+      }
       this.player = player;
       this.opponents = [];
       this.racers = [player];
@@ -1098,6 +1102,12 @@
 
       const arr = this.racers.slice().sort(function (a, b) { return a.y - b.y; });
       for (let i = 0; i < arr.length; i++) arr[i].draw(ctx, cam.y);
+      if (this.mode === 'mp') {
+        for (let i = 0; i < arr.length; i++) {
+          const r = arr[i];
+          if (r.name) U.UI.drawPlayerName(ctx, r.name, r.x, r.y - cam.y - 64);
+        }
+      }
 
       U.VFX.draw(ctx, cam.y);
       ctx.restore();

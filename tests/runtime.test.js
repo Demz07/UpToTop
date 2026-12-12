@@ -457,3 +457,44 @@ test('a star extends an active coin streak but does not revive an expired streak
   U.Game.updatePickups();
   assert.equal(U.Game.comboUntil, 8);
 });
+
+test('name dialog supports save, cancel, close and keyboard without trapping the player', () => {
+  function element() { return { hidden: true, value: '', maxLength: 12, handlers: {}, addEventListener(type, fn) { this.handlers[type] = fn; }, focus() { this.focused = true; }, blur() {}, setSelectionRange() {} }; }
+  const els = {};
+  for (const id of ['text-input', 'name-dialog', 'name-form', 'name-cancel', 'name-close']) els[id] = element();
+  const context = { window: {}, document: { getElementById: id => els[id] }, setTimeout };
+  const U = load('js/textinput.js', context);
+  let saved, cancelled = 0;
+  U.TextInput.open({ value: 'racer', onDone: value => { saved = value; }, onCancel: () => { cancelled++; } });
+  assert.equal(els['name-dialog'].hidden, false);
+  assert.equal(els['text-input'].focused, true);
+  els['text-input'].value = 'alice!'; els['text-input'].handlers.input();
+  els['name-form'].handlers.submit({ preventDefault() {}, stopPropagation() {} });
+  assert.equal(saved, 'ALICE');
+  assert.equal(els['name-dialog'].hidden, true);
+  U.TextInput.open({ onCancel: () => { cancelled++; } });
+  els['name-close'].handlers.click();
+  assert.equal(cancelled, 1);
+  U.TextInput.open({ onCancel: () => { cancelled++; } });
+  els['name-form'].handlers.keydown({ key: 'Escape', preventDefault() {}, stopPropagation() {} });
+  assert.equal(cancelled, 2);
+  assert.equal(U.TextInput.active, false);
+});
+
+test('multiplayer nameplates clamp to screen and close buttons receive hover feedback', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context); load('js/ui.js', context);
+  const draws = [];
+  const ctx = { globalAlpha: 1, save() {}, restore() {}, fillRect: (...args) => draws.push(args) };
+  U.UI.ctx = ctx;
+  U.UI.text = (...args) => draws.push(args);
+  U.UI.center = () => {};
+  U.UI.drawPlayerName(ctx, 'PLAYER ONE', -20, 30);
+  assert.ok(draws[0][0] >= 0);
+  assert.equal(draws[1][0], 'PLAYER ONE');
+  draws.length = 0;
+  U.UI.hoverId = 'close';
+  U.UI.iconButton('close', 100, 100, 'Close', 24, () => {});
+  assert.ok(draws.length > 12, '3D highlight is drawn for hover');
+  assert.ok(U.UI.hits.some(h => h.id === 'close'));
+});

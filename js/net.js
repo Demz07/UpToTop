@@ -97,12 +97,14 @@
       title.textContent = host ? 'Invite a player' : 'Join a game';
       instruction.textContent = host ? '1. Send this offer to one player. 2. Paste their answer below and connect.' : '1. Paste the host’s offer below. 2. Create an answer and send it back to the host.';
       action.textContent = host ? 'Connect' : 'Create answer';
+      const closeButton = document.getElementById('connect-close');
       cancel.onclick = function () {
         if (host && self.roster.length) {
           self.generation++; U.RTC.closePeer(id); self.pendingId = null; self.dialog.hidden = true; self.dialog = null;
           U.Game.state = 'MP_LOBBY'; self.updateRoster(self.roster);
         } else self.leaveLobby();
       };
+      if (closeButton) closeButton.onclick = cancel.onclick;
       copy.onclick = async function () {
         output.focus(); output.select();
         try { await navigator.clipboard.writeText(output.value); message.textContent = 'Copied! Send this entire code to your friend.'; }
