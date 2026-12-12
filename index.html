@@ -29,17 +29,17 @@
     </form>
   </section>
   <section id="connect-dialog" class="connect-overlay" role="dialog" aria-modal="true" aria-labelledby="connect-title" hidden>
-    <div class="connect-panel">
-      <button id="connect-close" class="dialog-close" type="button" aria-label="Close connection dialog">×</button>
-      <h2 id="connect-title">Connect players</h2>
+    <div class="connect-panel connection-panel">
+      <button id="connect-close" class="dialog-close" type="button" aria-label="Close connection dialog"><canvas id="connect-close-art" width="38" height="38" aria-hidden="true"></canvas></button>
+      <h2 id="connect-title"><img id="connect-title-art" src="assets/connect-join.png" alt="Join a game"></h2>
       <p id="connect-instruction"></p>
-      <label for="connect-output">Your code (copy and send)</label>
+      <label id="connect-output-label" for="connect-output"><img src="assets/connect-your-code.png" alt="Your code (copy and send)"></label>
       <textarea id="connect-output" readonly spellcheck="false" aria-label="Your connection code"></textarea>
-      <button id="connect-copy" type="button">Copy my code</button>
-      <label for="connect-input">Friend's code (paste here)</label>
+      <button id="connect-copy" class="connect-pixel-button" type="button" aria-label="Copy my code"><canvas id="connect-copy-art" width="172" height="52" aria-hidden="true"></canvas></button>
+      <label for="connect-input"><img src="assets/connect-friend-code.png" alt="Friend’s code (paste here)"></label>
       <textarea id="connect-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Friend's connection code"></textarea>
       <p id="connect-status" role="status" aria-live="polite"></p>
-      <div class="connect-actions"><button id="connect-action" type="button">Connect</button><button id="connect-cancel" type="button">Cancel</button></div>
+      <div class="connect-actions"><button id="connect-action" class="connect-pixel-button" type="button" aria-label="Connect"><canvas id="connect-action-art" width="172" height="52" aria-hidden="true"></canvas></button><button id="connect-cancel" class="connect-pixel-button" type="button" aria-label="Cancel"><canvas id="connect-cancel-art" width="172" height="52" aria-hidden="true"></canvas></button></div>
     </div>
   </section>
   <div id="a11y" class="visually-hidden" aria-live="polite"></div>

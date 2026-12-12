@@ -680,3 +680,43 @@ test('lava clouds use complete sprite regions and wrap only outside the screen',
   assert.ok(before[0][5] >= 269, 'cloud exits at the right edge');
   assert.ok(after[0][5] + after[0][7] <= 2, 'cloud re-enters beyond the left edge');
 });
+
+test('connection modal uses shared pixel buttons and keeps join states accessible', async () => {
+  function element() {
+    return { hidden: false, value: '', textContent: '', disabled: false, attrs: {}, handlers: {},
+      addEventListener(type, fn) { this.handlers[type] = fn; },
+      setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; },
+      focus() {}, select() {} };
+  }
+  const els = {};
+  for (const id of ['connect-dialog','connect-title','connect-title-art','connect-instruction','connect-output-label',
+    'connect-output','connect-input','connect-action','connect-copy','connect-status','connect-cancel','connect-close']) els[id] = element();
+  for (const id of ['connect-action-art','connect-copy-art','connect-cancel-art','connect-close-art']) {
+    els[id] = { width: id === 'connect-close-art' ? 38 : 172, height: id === 'connect-close-art' ? 38 : 52,
+      getContext() { return { clearRect() {} }; } };
+  }
+  const context = { window: { RTCPeerConnection: function () {} }, document: { getElementById: id => els[id] },
+    navigator: {}, localStorage: { getItem() {}, setItem() {} }, Promise, Math, Date, setTimeout, clearTimeout, console };
+  const U = load('js/textinput.js', context); load('js/net.js', context);
+  const draws = [], labels = [];
+  U.Assets = { images: {} };
+  U.UI = { pixelButton: (...args) => { draws.push(args); return 0; }, center() {}, text: text => labels.push(text) };
+  U.CHARS = ['Slime']; U.Game = { selectedIndex: 0, state: 'MP_HOME' };
+  U.RTC = { peers: {}, closeAll() {}, close() {}, send() {}, create(id) { return this.peers[id] = { pc: {} }; }, ensureMesh() {} };
+  U.Net.openSetup(false);
+  assert.equal(els['connect-title-art'].alt, 'Join a game');
+  assert.equal(els['connect-output-label'].hidden, true);
+  assert.equal(els['connect-action'].attrs['aria-label'], 'Create answer');
+  assert.deepEqual(draws.map(args => args[4]), ['Danger', 'Mint', 'Gold', 'Secondary']);
+  assert.ok(labels.includes('CREATE ANSWER'));
+  els['connect-action'].handlers.pointerenter({ pointerType: 'mouse' });
+  assert.equal(draws.at(-1)[6], true);
+  els['connect-input'].value = 'bad code';
+  await els['connect-action'].onclick();
+  assert.match(els['connect-status'].textContent, /Invalid code/);
+  assert.equal(els['connect-action'].disabled, false);
+  let prevented = false;
+  els['connect-dialog'].handlers.keydown({ key: 'Escape', preventDefault() { prevented = true; }, stopPropagation() {} });
+  assert.equal(prevented, true);
+  assert.equal(els['connect-dialog'].hidden, true);
+});
