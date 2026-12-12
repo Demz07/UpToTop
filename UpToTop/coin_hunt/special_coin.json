@@ -1,0 +1,9 @@
+{
+  "image": "special_coin.png",
+  "frame_width": 48,
+  "frame_height": 48,
+  "frame_count": 12,
+  "fps": 12,
+  "loop": true,
+  "layout": "horizontal"
+}

@@ -1,0 +1,9 @@
+{
+  "image": "heat_warning.png",
+  "frame_width": 48,
+  "frame_height": 48,
+  "frame_count": 6,
+  "fps": 8,
+  "loop": true,
+  "layout": "horizontal"
+}

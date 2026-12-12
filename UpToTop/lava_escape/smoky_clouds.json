@@ -1,0 +1,10 @@
+{
+  "image": "smoky_clouds.png",
+  "frame_width": 270,
+  "frame_height": 480,
+  "frame_count": 1,
+  "fps": 0,
+  "loop": false,
+  "layout": "horizontal",
+  "layer": 1
+}

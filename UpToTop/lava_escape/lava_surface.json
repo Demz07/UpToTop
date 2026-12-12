@@ -1,0 +1,9 @@
+{
+  "image": "lava_surface.png",
+  "frame_width": 96,
+  "frame_height": 32,
+  "frame_count": 8,
+  "fps": 10,
+  "loop": true,
+  "layout": "horizontal"
+}

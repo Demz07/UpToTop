@@ -1,0 +1,9 @@
+{
+  "image": "falling_debris.png",
+  "frame_width": 32,
+  "frame_height": 32,
+  "frame_count": 6,
+  "fps": 12,
+  "loop": true,
+  "layout": "horizontal"
+}

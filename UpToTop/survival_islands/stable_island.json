@@ -1,0 +1,15 @@
+{
+  "image": "stable_island.png",
+  "frame_width": 96,
+  "frame_height": 48,
+  "frame_count": 1,
+  "fps": 0,
+  "loop": false,
+  "layout": "horizontal",
+  "collision_surface_px": {
+    "x": 6,
+    "y": 2,
+    "width": 84,
+    "fixed": true
+  }
+}

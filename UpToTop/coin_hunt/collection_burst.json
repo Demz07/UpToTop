@@ -1,0 +1,9 @@
+{
+  "image": "collection_burst.png",
+  "frame_width": 64,
+  "frame_height": 64,
+  "frame_count": 8,
+  "fps": 16,
+  "loop": false,
+  "layout": "horizontal"
+}

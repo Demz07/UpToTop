@@ -1,0 +1,9 @@
+{
+  "image": "bonus_chest.png",
+  "frame_width": 64,
+  "frame_height": 64,
+  "frame_count": 8,
+  "fps": 10,
+  "loop": false,
+  "layout": "horizontal"
+}
