@@ -94,9 +94,28 @@
       const report = function (err) { if (valid()) { message.textContent = err.message || 'Connection failed. Please try again.'; action.disabled = false; } };
       output.value = ''; input.value = ''; message.textContent = '';
       output.hidden = !host; copy.hidden = !host; copy.disabled = true; action.disabled = host; action.hidden = false;
-      title.textContent = host ? 'Invite a player' : 'Join a game';
+      const titleArt = document.getElementById('connect-title-art');
+      if (titleArt) {
+        titleArt.src = host ? 'assets/connect-invite.png' : 'assets/connect-join.png';
+        titleArt.alt = host ? 'Invite a player' : 'Join a game';
+      } else title.textContent = host ? 'Invite a player' : 'Join a game';
+      const outputLabel = document.getElementById('connect-output-label');
+      if (outputLabel) outputLabel.hidden = !host;
       instruction.textContent = host ? '1. Send this offer to one player. 2. Paste their answer below and connect.' : '1. Paste the host’s offer below. 2. Create an answer and send it back to the host.';
-      action.textContent = host ? 'Connect' : 'Create answer';
+      const actionLabel = host ? 'Connect' : 'Create answer';
+      // Keep the real buttons accessible while drawing the exact game pills.
+      if (U.TextInput && document.getElementById('connect-action-art')) {
+        action.setAttribute('aria-label', actionLabel);
+        if (!this._connectButtonDraws) {
+          this._connectButtonDraws = [
+            U.TextInput.setupButton(document.getElementById('connect-close'), 'connect-close-art', 'Danger', 'Close'),
+            U.TextInput.setupButton(copy, 'connect-copy-art', 'Mint', 'COPY CODE'),
+            U.TextInput.setupButton(action, 'connect-action-art', 'Gold', function () { return action.getAttribute('aria-label').toUpperCase(); }),
+            U.TextInput.setupButton(cancel, 'connect-cancel-art', 'Secondary', 'CANCEL')
+          ];
+        }
+        this._connectButtonDraws.forEach(function (draw) { if (draw) draw(); });
+      } else action.textContent = actionLabel;
       const closeButton = document.getElementById('connect-close');
       cancel.onclick = function () {
         if (host && self.roster.length) {
@@ -105,6 +124,15 @@
         } else self.leaveLobby();
       };
       if (closeButton) closeButton.onclick = cancel.onclick;
+      if (!this._connectEscapeBound && modal.addEventListener) {
+        modal.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && !modal.hidden) {
+            event.preventDefault(); event.stopPropagation();
+            if (cancel.onclick) cancel.onclick();
+          }
+        });
+        this._connectEscapeBound = true;
+      }
       copy.onclick = async function () {
         output.focus(); output.select();
         try { await navigator.clipboard.writeText(output.value); message.textContent = 'Copied! Send this entire code to your friend.'; }
@@ -126,7 +154,7 @@
             await peer.pc.setLocalDescription(await peer.pc.createAnswer()); message.textContent = 'Preparing answer...';
             await gather(peer.pc); if (!valid()) return;
             output.value = self.code(peer.pc.localDescription, self.userId);
-            output.hidden = false; copy.hidden = false; copy.disabled = false;
+            output.hidden = false; if (outputLabel) outputLabel.hidden = false; copy.hidden = false; copy.disabled = false;
             message.textContent = 'Send the answer to the host. Waiting for connection...'; action.hidden = true;
           } else message.textContent = 'Connecting... Keep this window open.';
         } catch (err) { report(err); }
