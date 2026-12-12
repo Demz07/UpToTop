@@ -41,6 +41,7 @@
   };
 
   Camera.prototype.shake = function (mag) {
+    if (U.Game && U.Game.save && U.Game.save.settings.screenShake === false) return;
     this.shakeMag = Math.max(this.shakeMag, mag);
     this.shakeT = 0.25;
   };

@@ -15,7 +15,7 @@
     selected: 'OrangeSlime',
     upgrades: defaultUpgrades(),
     best: {},
-    settings: { music: true, sfx: true, vibrate: true, micSensitivity: 0.5 }
+    settings: { music: true, sfx: true, vibrate: true, micSensitivity: 0.5, screenShake: true, leftHanded: false }
   };
 
   U.Game = {
@@ -41,6 +41,9 @@
 
     selectedIndex: 0,
     shopIndex: 0,
+    settingsPage: 0,
+    coinCombo: 0,
+    comboUntil: 0,
     save: null,
 
     mode: 'solo',
@@ -144,6 +147,7 @@
 
     openSettings: function (returnState) {
       this.prevState = returnState || 'MENU';
+      this.settingsPage = 0;
       this.state = 'SETTINGS';
       this.fade = 0.3;
     },
@@ -210,6 +214,29 @@
       this.persist();
       U.Audio.sfx('click');
       if (this.save.settings.vibrate && navigator.vibrate) navigator.vibrate(20);
+    },
+
+    toggleScreenShake: function () {
+      this.save.settings.screenShake = this.save.settings.screenShake === false;
+      if (!this.save.settings.screenShake && this.camera) {
+        this.camera.shakeT = 0; this.camera.shakeMag = 0; this.camera.sx = 0; this.camera.sy = 0;
+      }
+      this.persist(); U.Audio.sfx('click');
+    },
+
+    toggleLeftHanded: function () {
+      this.save.settings.leftHanded = !this.save.settings.leftHanded;
+      this.persist(); U.Audio.sfx('click');
+    },
+
+    collectCoin: function () {
+      this.coinCombo = this.raceTime <= this.comboUntil ? this.coinCombo + 1 : 1;
+      this.comboUntil = this.raceTime + 3;
+      if (this.coinCombo % 3 === 0) {
+        U.UI.showToast('COIN COMBO +2');
+        return 3;
+      }
+      return 1;
     },
 
     toggleMic: function () {
@@ -498,6 +525,8 @@
 
       this.camera.reset();
       this.raceTime = 0;
+      this.coinCombo = 0;
+      this.comboUntil = 0;
       this.countdown = isMP ? Math.max(0.05, ((opts.startAt || Date.now()) - Date.now()) / 1000) : 3.0;
       this._lastCount = 4;
       this.endTimer = 0;
@@ -890,12 +919,16 @@
           if (dx * dx + dy * dy < rad * rad) {
             pk.taken = true;
             if (pk.kind === 'coin') {
-              r.coins++;
+              r.coins += r.isPlayer ? this.collectCoin() : 1;
               U.VFX.spawn('CollectibleSparkles', pk.x, pk.y, { scale: 0.7 });
               if (r.isPlayer) U.Audio.sfx('coin');
             } else if (pk.kind === 'star') {
               r.stars++;
               r.coins += 5;
+              if (r.isPlayer && this.coinCombo > 0 && this.raceTime <= this.comboUntil) {
+                this.comboUntil += 4;
+                U.UI.showToast('COMBO TIME +4');
+              }
               U.VFX.spawn('CollectibleSparkles', pk.x, pk.y, { scale: 1.0 });
               if (r.isPlayer) U.Audio.sfx('star');
             } else if (pk.kind === 'power') {
@@ -921,6 +954,8 @@
     },
 
     respawnPlayer: function () {
+      this.coinCombo = 0;
+      this.comboUntil = 0;
       const p = this.player;
       const ls = p.lastSafe || { x: 135, y: 0 };
       p.x = U.clamp(ls.x, 20, CFG.W - 20);
