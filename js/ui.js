@@ -183,7 +183,7 @@
       ctx.fillRect(x + 9, y + 7 + down, 7, 2);
       ctx.globalAlpha = 0.55;
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(x + 18, y + 7 + down, Math.min(22, w - 36), 2);
+      if (w > 36) ctx.fillRect(x + 18, y + 7 + down, Math.min(22, w - 36), 2);
       ctx.restore();
       return down;
     },
@@ -197,14 +197,32 @@
 
     iconButton: function (id, cx, cy, name, size, fn, bgAlpha) {
       const ctx = this.ctx;
-      ctx.save();
-      ctx.globalAlpha = bgAlpha == null ? 0.5 : bgAlpha;
-      ctx.fillStyle = '#1a1338';
-      this.roundRect(cx - size / 2 - 4, cy - size / 2 - 4, size + 8, size + 8, 8);
-      ctx.fill();
-      ctx.restore();
-      this.center('UI/Icons/' + name, cx, cy, size, size);
+      if (name === 'Close') {
+        const side = size + 8;
+        const down = this.pixelButton(cx - side / 2, cy - side / 2, side, side, 'Danger', this.pressedId === id, this.hoverId === id);
+        this.center('UI/Icons/' + name, cx, cy + down, size, size);
+      } else {
+        ctx.save();
+        ctx.globalAlpha = bgAlpha == null ? 0.5 : bgAlpha;
+        ctx.fillStyle = '#1a1338';
+        this.roundRect(cx - size / 2 - 4, cy - size / 2 - 4, size + 8, size + 8, 8);
+        ctx.fill(); ctx.restore();
+        this.center('UI/Icons/' + name, cx, cy, size, size);
+      }
       if (fn) this.hit(id, cx - size / 2 - 4, cy - size / 2 - 4, size + 8, size + 8, fn);
+    },
+
+    drawPlayerName: function (ctx, name, x, y) {
+      if (y < -12 || y > CFG.H + 12) return;
+      const text = String(name || 'RACER').toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 12) || 'RACER';
+      const width = this.textWidth(text, 0.75) + 8;
+      const cx = U.clamp(Math.round(x), width / 2 + 2, CFG.W - width / 2 - 2);
+      ctx.save(); ctx.globalAlpha = 0.78; ctx.fillStyle = '#17113c';
+      ctx.fillRect(Math.round(cx - width / 2), Math.round(y - 1), width, 11);
+      ctx.restore();
+      const previous = this.ctx; this.ctx = ctx;
+      this.text(text, cx, y, 0.75, 'center');
+      this.ctx = previous;
     },
 
     toggle: function (on, cx, cy) {

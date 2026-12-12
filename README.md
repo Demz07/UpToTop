@@ -13,7 +13,9 @@ containing the game. Open the resulting HTTPS Pages URL. To play locally, run
 ## Multiplayer (up to six players)
 
 All players open the same game in a current WebRTC-capable browser and select
-a character and Multiplayer. Then:
+a character and Multiplayer. Tap the name row to edit your player name; use
+Save, Cancel, or the X to close the editor. Your name appears in the lobby and
+above your character during a multiplayer race. Then:
 
 1. The host chooses **Create** to enter the lobby. Choose **Invite**, wait for
    the offer, and send the entire code to one player using a private channel.

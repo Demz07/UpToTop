@@ -16,11 +16,21 @@
   <img id="loading-logo" src="UpToTop/UI/Logo.png" alt="" hidden>
   <div id="stage">
     <canvas id="game" width="270" height="480" aria-label="Up to Top game"></canvas>
-    <input id="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-label="Text input">
     <div id="rotate-hint" role="status" aria-live="polite">Rotate to portrait</div>
   </div>
+  <section id="name-dialog" class="connect-overlay" role="dialog" aria-modal="true" aria-labelledby="name-title" hidden>
+    <form id="name-form" class="connect-panel name-panel">
+      <button id="name-close" class="dialog-close" type="button" aria-label="Close name editor">×</button>
+      <h2 id="name-title">PLAYER NAME</h2>
+      <p>Choose the name other players will see.</p>
+      <label for="text-input">YOUR NAME</label>
+      <input id="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="12" enterkeyhint="done">
+      <div class="connect-actions"><button id="name-save" type="submit">SAVE NAME</button><button id="name-cancel" type="button">CANCEL</button></div>
+    </form>
+  </section>
   <section id="connect-dialog" class="connect-overlay" role="dialog" aria-modal="true" aria-labelledby="connect-title" hidden>
     <div class="connect-panel">
+      <button id="connect-close" class="dialog-close" type="button" aria-label="Close connection dialog">×</button>
       <h2 id="connect-title">Connect players</h2>
       <p id="connect-instruction"></p>
       <label for="connect-output">Your code (copy and send)</label>
