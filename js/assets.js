@@ -7,6 +7,9 @@
   function buildKeys() {
     const keys = [];
 
+    // Load the main-menu scenery first so it can also appear during loading.
+    U.ENV_LAYERS.forEach(function (layer) { keys.push('Environments/CloudyHills/' + layer); });
+
     // UI
     keys.push('UI/Logo', 'UI/Font/Atlas');
     U.PART_NAMES.forEach(function (n) { keys.push('UI/Parts/' + n); });
@@ -35,7 +38,7 @@
     ['Spring', 'RotatingSaw', 'Spikes', 'Fireball', 'Pendulum', 'Finish'].forEach(function (n) {
       keys.push('Tilesets/Objects/' + n);
     });
-    ['Spring', 'RotatingSaw', 'Fireball', 'Pendulum', 'Finish'].forEach(function (n) {
+    U.PLATFORM_LOOPS.concat(['Spring', 'RotatingSaw', 'Fireball', 'Pendulum', 'Finish']).forEach(function (n) {
       keys.push('Tilesets/Loops/' + n);
     });
 
@@ -79,6 +82,8 @@
       this.keys = buildKeys();
       this.total = this.keys.length;
       this.loaded = 0;
+      this.failed = [];
+      U.ENVSCALE = {};
       const self = this;
       let finished = false;
 
@@ -100,7 +105,15 @@
 
       this.keys.forEach(function (key) {
         const img = new Image();
-        img.onload = function () { self.images[key] = img; tick(); };
+        img.onload = function () {
+          self.images[key] = img;
+          // Cache these layers early rather than waiting for every asset.
+          if (key.indexOf('Environments/CloudyHills/') === 0 && key.indexOf('/Loops/') === -1) {
+            const layer = key.substring('Environments/CloudyHills/'.length);
+            if (U.ENV_LAYERS.indexOf(layer) !== -1) self.cacheEnvLayer('CloudyHills', layer, img);
+          }
+          tick();
+        };
         img.onerror = function () {
           self.failed.push(key);
           tick();
@@ -109,22 +122,26 @@
       });
     },
 
+    cacheEnvLayer: function (world, layer, img) {
+      const cv = document.createElement('canvas');
+      cv.width = U.CFG.W;
+      cv.height = U.CFG.H;
+      const c = cv.getContext('2d');
+      c.imageSmoothingEnabled = false;
+      c.drawImage(img, 0, 0, U.CFG.W, U.CFG.H);
+      if (!U.ENVSCALE[world]) U.ENVSCALE[world] = {};
+      U.ENVSCALE[world][layer] = cv;
+    },
+
     buildEnvScaled: function () {
-      U.ENVSCALE = {};
+      const self = this;
       U.BIOMES.forEach(function (b) {
-        const world = {};
         U.ENV_LAYERS.forEach(function (layer) {
-          const img = U.Assets.images['Environments/' + b.name + '/' + layer];
-          if (!img) return;
-          const cv = document.createElement('canvas');
-          cv.width = U.CFG.W;
-          cv.height = U.CFG.H;
-          const c = cv.getContext('2d');
-          c.imageSmoothingEnabled = false;
-          c.drawImage(img, 0, 0, U.CFG.W, U.CFG.H);
-          world[layer] = cv;
+          const img = self.images['Environments/' + b.name + '/' + layer];
+          if (img && !(U.ENVSCALE[b.name] && U.ENVSCALE[b.name][layer])) {
+            self.cacheEnvLayer(b.name, layer, img);
+          }
         });
-        U.ENVSCALE[b.name] = world;
       });
     }
   };

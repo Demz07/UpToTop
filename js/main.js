@@ -9,6 +9,9 @@
 
   U.time = 0;
 
+  const connectDialog = document.getElementById('connect-dialog');
+  connectDialog.addEventListener('keydown', function (event) { event.stopPropagation(); });
+
   const game = U.Game;
   game.init();
 
@@ -109,11 +112,12 @@
   }
 
   function initAudio() {
+    // A later gesture can unlock a voice context suspended by the browser.
+    if (U.Voice) U.Voice.ensureContext();
     if (audioStarted) return;
     audioStarted = true;
     U.Audio.init();
     U.Audio.resume();
-    if (U.Voice) U.Voice.ensureContext();
   }
 
   function confirm() {
@@ -221,6 +225,12 @@
 
   function onPointerMove(e) {
     const rec = pointers.get(e.pointerId);
+    if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+      const pos = toLogical(e);
+      const hit = U.UI.hitAt(pos.x, pos.y);
+      U.UI.hoverId = hit ? hit.id : null;
+      canvas.style.cursor = hit ? 'pointer' : 'default';
+    }
     if (!rec) return;
 
     if (rec.kind === 'slider') {
@@ -285,6 +295,7 @@
   canvas.addEventListener('pointermove', onPointerMove, { passive: false });
   canvas.addEventListener('pointerup', onPointerUp, { passive: false });
   canvas.addEventListener('pointercancel', onPointerCancel, { passive: false });
+  canvas.addEventListener('pointerleave', function () { U.UI.hoverId = null; canvas.style.cursor = 'default'; });
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 
@@ -333,6 +344,7 @@
     game.input.right = false;
     game.input.jump = false;
     U.UI.pressedId = null;
+    U.UI.hoverId = null;
   }
 
   window.addEventListener('blur', clearInput);
@@ -350,9 +362,9 @@
   });
 
   window.addEventListener('pagehide', function () {
+    if (U.Net && U.Net.lobby) U.Net.leaveLobby();
     if (U.RTC) U.RTC.close();
     if (U.Voice) U.Voice.detachAll();
-    if (U.Net && U.Net.lobby) U.Net.leaveLobby();
     U.Mic.disable();
     U.Audio.suspend();
   });

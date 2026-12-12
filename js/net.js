@@ -1,363 +1,231 @@
 (function (U) {
   'use strict';
 
-  const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function gather(pc) {
+    if (pc.iceGatheringState === 'complete') return Promise.resolve();
+    return new Promise(function (resolve) {
+      let timer;
+      function done() { clearTimeout(timer); pc.removeEventListener('icegatheringstatechange', changed); resolve(); }
+      function changed() { if (pc.iceGatheringState === 'complete') done(); }
+      pc.addEventListener('icegatheringstatechange', changed);
+      timer = setTimeout(done, 12000);
+      changed();
+    });
+  }
 
   U.Net = {
-    client: null,
-    ready: false,
-    busy: false,
-    userId: null,
-    playerName: '',
-    lobby: null,
-    roster: [],
-    channel: null,
-    onRoster: null,
-    onMessage: null,
-    onClosed: null,
-    onStatus: null,
-    _initPromise: null,
-    _heartbeat: null,
-    _unsub: null,
-
-    configured: function () {
-      const c = U.NET_CONFIG || {};
-      return !!(c.supabaseUrl && c.supabaseAnonKey && window.supabase);
+    ready: false, userId: null, playerName: '', lobby: null, roster: [],
+    onRoster: null, onMessage: null, onClosed: null, onStatus: null,
+    generation: 0, dialog: null, pendingId: null, other: null, nextId: 0, mesh: {},
+    configured: function () { return !!window.RTCPeerConnection; },
+    init: async function () {
+      if (!this.configured()) { this.status('BROWSER DOES NOT SUPPORT WEBRTC', true); return false; }
+      this.ready = true; this.playerName = this.getSavedName(); return true;
     },
-
-    init: function () {
-      if (this.ready) return Promise.resolve(true);
-      if (this._initPromise) return this._initPromise;
-      const self = this;
-      this._initPromise = (async function () {
-        if (!self.configured()) {
-          self._status('Supabase is not configured', true);
-          return false;
-        }
-        try {
-          self.client = window.supabase.createClient(
-            U.NET_CONFIG.supabaseUrl,
-            U.NET_CONFIG.supabaseAnonKey,
-            { auth: { persistSession: true, autoRefreshToken: true } }
-          );
-          let session = null;
-          const got = await self.client.auth.getSession();
-          if (got && got.data) session = got.data.session;
-          if (!session) {
-            const signed = await self.client.auth.signInAnonymously();
-            if (signed.error) throw signed.error;
-            session = signed.data.session;
-          }
-          if (!session || !session.user) throw new Error('No anonymous session');
-          self.userId = session.user.id;
-          self.ready = true;
-          self.playerName = self.getSavedName();
-          self._status('Online');
-          return true;
-        } catch (err) {
-          self.ready = false;
-          self._status(err && err.message ? err.message : 'Online setup failed', true);
-          return false;
-        }
-      })();
-      return this._initPromise;
-    },
-
-    _status: function (msg, error) {
-      if (this.onStatus) this.onStatus(msg, !!error);
-    },
-
+    status: function (message, error) { if (this.onStatus) this.onStatus(message, !!error); },
     getSavedName: function () {
-      let name = '';
-      try { name = localStorage.getItem('uptotop.name') || ''; } catch (e) {}
-      if (!name) name = 'RACER' + String(Math.floor(Math.random() * 90) + 10);
-      return this.cleanName(name);
+      let name = ''; try { name = localStorage.getItem('uptotop.name') || ''; } catch (e) {}
+      return this.cleanName(name || 'RACER' + (Math.floor(Math.random() * 90) + 10));
     },
-
-    cleanName: function (name) {
-      let out = String(name || '').toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 12).trim();
-      if (!out) out = 'RACER' + String(Math.floor(Math.random() * 90) + 10);
-      return out;
-    },
-
+    cleanName: function (name) { return String(name || '').toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 12).trim() || 'RACER'; },
     setName: function (name) {
       this.playerName = this.cleanName(name);
       try { localStorage.setItem('uptotop.name', this.playerName); } catch (e) {}
-      return this.playerName;
     },
-
-    _code: function () {
-      let out = '';
-      for (let i = 0; i < 5; i++) out += CODE_CHARS.charAt(Math.floor(Math.random() * CODE_CHARS.length));
-      return out;
+    _iceServers: function () { return [{ urls: 'stun:stun.l.google.com:19302' }]; },
+    player: function (id, name, character) {
+      return { user_id: id, name: this.cleanName(name), character: U.CHARS.indexOf(character) >= 0 ? character : U.CHARS[0], is_host: id === 'host' };
     },
-
-    _iceServers: function () {
-      const out = [{ urls: 'stun:stun.l.google.com:19302' }];
-      const c = U.NET_CONFIG || {};
-      if (c.turnUrls && c.turnUrls.length) {
-        out.push({
-          urls: c.turnUrls,
-          username: c.turnUsername || '',
-          credential: c.turnCredential || ''
-        });
+    me: function () { return this.player(this.userId, this.playerName, U.CHARS[U.Game.selectedIndex]); },
+    code: function (description, assignedId) {
+      return JSON.stringify({ app: 'uptotop', version: 2, player: this.me(), assignedId: assignedId, description: description });
+    },
+    parse: function (text, type) {
+      if (!text || text.length > 250000) throw new Error('Paste a valid connection code.');
+      let value; try { value = JSON.parse(text); } catch (e) { throw new Error('Invalid code. Copy the entire code and try again.'); }
+      if (!value || value.app !== 'uptotop' || value.version !== 2 || !value.player ||
+          !/^p[0-9]+$/.test(value.assignedId || '') || !value.description ||
+          value.description.type !== type || typeof value.description.sdp !== 'string') {
+        throw new Error('Wrong code. Check which code your friend sent.');
       }
-      return out;
+      return value;
     },
-
-    listLobbies: async function () {
-      if (!(await this.init())) return [];
-      const since = new Date(Date.now() - 120000).toISOString();
-      const res = await this.client
-        .from('lobbies')
-        .select('id,code,host_name,status,max_players,player_count,updated_at')
-        .eq('status', 'lobby')
-        .gt('updated_at', since)
-        .order('updated_at', { ascending: false })
-        .limit(10);
-      if (res.error) throw res.error;
-      return res.data || [];
+    listLobbies: async function () { return []; },
+    refreshRoster: async function () { return this.roster; },
+    updateRoster: function (roster) {
+      this.roster = roster;
+      if (this.onRoster) this.onRoster(roster);
+      U.RTC.ensureMesh(roster);
     },
-
-    createLobby: async function () {
-      if (!(await this.init())) throw new Error('Online setup required');
-      if (this.busy) throw new Error('Please wait');
-      this.busy = true;
-      try {
-        let lobby = null;
-        for (let attempt = 0; attempt < 6 && !lobby; attempt++) {
-          const code = this._code();
-          const ins = await this.client.from('lobbies').insert({
-            code: code,
-            host_id: this.userId,
-            host_name: this.playerName,
-            status: 'lobby',
-            max_players: (U.NET_CONFIG && U.NET_CONFIG.maxPlayers) || 6,
-            player_count: 1
-          }).select().single();
-          if (!ins.error) lobby = ins.data;
-          else if (ins.error.code !== '23505') throw ins.error;
-        }
-        if (!lobby) throw new Error('Could not create a lobby code');
-        const me = await this.client.from('lobby_players').insert({
-          lobby_id: lobby.id,
-          user_id: this.userId,
-          name: this.playerName,
-          character: U.CHARS[U.Game.selectedIndex] || U.CHARS[0],
-          is_host: true
-        });
-        if (me.error) {
-          await this.client.from('lobbies').delete().eq('id', lobby.id);
-          throw me.error;
-        }
-        this.lobby = lobby;
+    createRoom: function () {
+      if (!this.configured()) { this.status('BROWSER DOES NOT SUPPORT WEBRTC', true); return false; }
+      this.leaveLobby();
+      this.userId = 'host';
+      this.lobby = { host_id: 'host', code: 'DIRECT', status: 'lobby' };
+      this.nextId = 0;
+      this.updateRoster([this.me()]);
+      return true;
+    },
+    openSetup: function (host) {
+      if (!this.configured()) { this.status('BROWSER DOES NOT SUPPORT WEBRTC', true); return; }
+      if (host && this.lobby && this.userId === 'host') {
+        if (this.roster.length >= 6) { this.status('LOBBY FULL', true); return; }
+      } else {
+        this.leaveLobby();
+        this.userId = host ? 'host' : null;
+        this.lobby = { host_id: 'host', code: 'DIRECT', status: 'lobby' };
+        this.roster = host ? [this.me()] : [];
+        this.nextId = 0;
+      }
+      this.pendingId = host ? 'p' + (++this.nextId) : 'host';
+      this.other = null;
+      const token = ++this.generation;
+      const modal = document.getElementById('connect-dialog'); this.dialog = modal; modal.hidden = false;
+      const title = document.getElementById('connect-title');
+      const instruction = document.getElementById('connect-instruction');
+      const output = document.getElementById('connect-output');
+      const input = document.getElementById('connect-input');
+      const action = document.getElementById('connect-action');
+      const copy = document.getElementById('connect-copy');
+      const message = document.getElementById('connect-status');
+      const cancel = document.getElementById('connect-cancel');
+      const self = this, id = this.pendingId;
+      const valid = function () { return self.generation === token && self.dialog === modal; };
+      const report = function (err) { if (valid()) { message.textContent = err.message || 'Connection failed. Please try again.'; action.disabled = false; } };
+      output.value = ''; input.value = ''; message.textContent = '';
+      output.hidden = !host; copy.hidden = !host; copy.disabled = true; action.disabled = host; action.hidden = false;
+      title.textContent = host ? 'Invite a player' : 'Join a game';
+      instruction.textContent = host ? '1. Send this offer to one player. 2. Paste their answer below and connect.' : '1. Paste the host’s offer below. 2. Create an answer and send it back to the host.';
+      action.textContent = host ? 'Connect' : 'Create answer';
+      const closeButton = document.getElementById('connect-close');
+      cancel.onclick = function () {
+        if (host && self.roster.length) {
+          self.generation++; U.RTC.closePeer(id); self.pendingId = null; self.dialog.hidden = true; self.dialog = null;
+          U.Game.state = 'MP_LOBBY'; self.updateRoster(self.roster);
+        } else self.leaveLobby();
+      };
+      if (closeButton) closeButton.onclick = cancel.onclick;
+      copy.onclick = async function () {
+        output.focus(); output.select();
+        try { await navigator.clipboard.writeText(output.value); message.textContent = 'Copied! Send this entire code to your friend.'; }
+        catch (e) { message.textContent = 'Select and copy the entire code above.'; }
+      };
+      action.onclick = async function () {
+        action.disabled = true;
         try {
-          await this._subscribe(lobby.id);
-        } catch (err) {
-          this.lobby = null;
-          await this._unsubscribe();
-          await this.client.from('lobbies').delete().eq('id', lobby.id);
-          throw err;
-        }
-        await this.refreshRoster(true);
-        this._status('Lobby created');
-        return lobby;
-      } finally {
-        this.busy = false;
-      }
-    },
-
-    joinLobby: async function (code) {
-      if (!(await this.init())) throw new Error('Online setup required');
-      if (this.busy) throw new Error('Please wait');
-      this.busy = true;
+          const remote = self.parse(input.value.trim(), host ? 'answer' : 'offer');
+          if (host && (remote.assignedId !== id || remote.player.user_id !== id)) throw new Error('This answer belongs to a different invitation.');
+          if (!host && remote.player.user_id !== 'host') throw new Error('This is not a host offer.');
+          const peer = U.RTC.peers[id];
+          if (!peer) throw new Error('Connection closed. Start again.');
+          if (!host) self.userId = remote.assignedId;
+          self.other = self.player(id, remote.player.name, remote.player.character);
+          await peer.pc.setRemoteDescription(remote.description);
+          if (!valid()) return;
+          if (!host) {
+            await peer.pc.setLocalDescription(await peer.pc.createAnswer()); message.textContent = 'Preparing answer...';
+            await gather(peer.pc); if (!valid()) return;
+            output.value = self.code(peer.pc.localDescription, self.userId);
+            output.hidden = false; copy.hidden = false; copy.disabled = false;
+            message.textContent = 'Send the answer to the host. Waiting for connection...'; action.hidden = true;
+          } else message.textContent = 'Connecting... Keep this window open.';
+        } catch (err) { report(err); }
+      };
       try {
-        const clean = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
-        if (clean.length < 5) throw new Error('Enter a 5 character code');
-        const res = await this.client.from('lobbies').select('*').eq('code', clean).eq('status', 'lobby').maybeSingle();
-        if (res.error) throw res.error;
-        const lobby = res.data;
-        if (!lobby) throw new Error('Lobby not found');
-        const count = await this.client.from('lobby_players').select('*', { count: 'exact', head: true }).eq('lobby_id', lobby.id);
-        if (count.error) throw count.error;
-        if ((count.count || 0) >= (lobby.max_players || 6)) throw new Error('Lobby is full');
-        const me = await this.client.from('lobby_players').upsert({
-          lobby_id: lobby.id,
-          user_id: this.userId,
-          name: this.playerName,
-          character: U.CHARS[U.Game.selectedIndex] || U.CHARS[0],
-          is_host: lobby.host_id === this.userId ? true : false
-        }, { onConflict: 'lobby_id,user_id' });
-        if (me.error) throw me.error;
-        this.lobby = lobby;
-        try {
-          await this._subscribe(lobby.id);
-        } catch (err) {
-          this.lobby = null;
-          await this._unsubscribe();
-          await this.client.from('lobby_players').delete().eq('lobby_id', lobby.id).eq('user_id', this.userId);
-          throw err;
-        }
-        await this.refreshRoster(true);
-        this.broadcast('join', {});
-        this._status('Joined lobby');
-        return lobby;
-      } finally {
-        this.busy = false;
-      }
-    },
-
-    _subscribe: async function (lobbyId) {
-      if (this.channel) await this._unsubscribe();
-      const self = this;
-      const ch = this.client.channel('lobby:' + lobbyId, {
-        config: { broadcast: { self: false }, presence: { key: this.userId } }
-      });
-      this.channel = ch;
-      ch.on('broadcast', { event: 'msg' }, function (msg) { self._handle(msg.payload); });
-      ch.on('presence', { event: 'sync' }, function () {});
-      await new Promise(function (resolve, reject) {
-        let settled = false;
-        const timer = setTimeout(function () {
-          if (settled) return;
-          settled = true;
-          reject(new Error('Realtime connection timed out'));
-        }, 10000);
-        ch.subscribe(function (status) {
-          if (settled) return;
-          if (status === 'SUBSCRIBED') {
-            settled = true;
-            clearTimeout(timer);
-            ch.track({ name: self.playerName, character: U.CHARS[U.Game.selectedIndex] || U.CHARS[0] }).catch(function () {});
-            resolve();
-          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-            settled = true;
-            clearTimeout(timer);
-            reject(new Error('Realtime connection failed'));
-          }
-        });
-      });
-      this._heartbeat = setInterval(function () { self.heartbeat(); }, 15000);
-    },
-
-    _unsubscribe: async function () {
-      if (this._heartbeat) { clearInterval(this._heartbeat); this._heartbeat = null; }
-      if (this.channel) {
-        try { await this.channel.untrack(); } catch (e) {}
-        try { await this.channel.unsubscribe(); } catch (e) {}
-        try { await this.client.removeChannel(this.channel); } catch (e) {}
-        this.channel = null;
-      }
-    },
-
-    heartbeat: async function () {
-      if (!this.ready || !this.lobby || !this.userId) return;
-      try {
-        await this.client.from('lobby_players').update({ last_seen: new Date().toISOString() }).eq('lobby_id', this.lobby.id).eq('user_id', this.userId);
-        if (this.lobby.host_id === this.userId) {
-          await this.client.from('lobbies').update({ updated_at: new Date().toISOString() }).eq('id', this.lobby.id);
-        }
-      } catch (e) {}
-    },
-
-    refreshRoster: async function (broadcast) {
-      if (!this.lobby) return [];
-      const res = await this.client.from('lobby_players')
-        .select('lobby_id,user_id,name,character,is_host,joined_at')
-        .eq('lobby_id', this.lobby.id)
-        .order('joined_at', { ascending: true });
-      if (res.error) throw res.error;
-      this.roster = res.data || [];
-      if (this.lobby.host_id === this.userId) {
-        this.client.from('lobbies').update({
-          player_count: this.roster.length,
-          updated_at: new Date().toISOString()
-        }).eq('id', this.lobby.id).then(function () {}).catch(function () {});
-      }
-      if (this.onRoster) this.onRoster(this.roster);
-      if (broadcast && this.lobby.host_id === this.userId) this.broadcast('roster', this.roster);
-      return this.roster;
-    },
-
-    broadcast: function (type, data, to) {
-      if (!this.channel || !this.userId) return Promise.resolve();
-      const payload = { type: type, from: this.userId, to: to || null, data: data };
-      return this.channel.send({ type: 'broadcast', event: 'msg', payload: payload }).catch(function () {});
-    },
-
-    sendSignal: function (to, data) {
-      this.broadcast('signal', data, to);
-    },
-
-    _handle: function (payload) {
-      if (!payload || !payload.type || !payload.from) return;
-      if (payload.to && payload.to !== this.userId) return;
-      if (payload.type === 'signal') {
-        if (U.RTC) U.RTC.handleSignal(payload.from, payload.data);
-        return;
-      }
-      if (payload.type === 'join') {
-        if (this.lobby && this.lobby.host_id === this.userId) this.refreshRoster(true).catch(function () {});
-        return;
-      }
-      if (payload.type === 'roster') {
-        this.roster = payload.data || [];
-        if (this.onRoster) this.onRoster(this.roster);
-        return;
-      }
-      if (payload.type === 'closed') {
-        this._handleClosed();
-        return;
-      }
-      if (this.onMessage) this.onMessage(payload.type, payload.data, payload.from);
-    },
-
-    startLobby: async function (seed) {
-      if (!this.lobby || this.lobby.host_id !== this.userId) throw new Error('Only the host can start');
-      if (this.roster.length < 1) throw new Error('No players in lobby');
-      const startAt = Date.now() + 3200;
-      const upd = await this.client.from('lobbies').update({
-        status: 'starting',
-        seed: seed,
-        started_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
-      }).eq('id', this.lobby.id);
-      if (upd.error) throw upd.error;
-      this.lobby.status = 'starting';
-      this.lobby.seed = seed;
-      await this.broadcast('start', { seed: seed, startAt: startAt, roster: this.roster, hostId: this.userId });
-      return { seed: seed, startAt: startAt, roster: this.roster, hostId: this.userId };
-    },
-
-    leaveLobby: async function () {
-      if (!this.lobby) {
-        await this._unsubscribe();
-        return;
-      }
-      const lobby = this.lobby;
-      const host = lobby.host_id === this.userId;
-      try {
+        const peer = U.RTC.create(id, host);
         if (host) {
-          await this.broadcast('closed', {});
-          await this.client.from('lobbies').delete().eq('id', lobby.id);
-        } else {
-          await this.client.from('lobby_players').delete().eq('lobby_id', lobby.id).eq('user_id', this.userId);
-          this.broadcast('leave', {});
+          message.textContent = 'Preparing offer...';
+          (async function () {
+            await peer.pc.setLocalDescription(await peer.pc.createOffer()); await gather(peer.pc);
+            if (!valid()) return;
+            output.value = self.code(peer.pc.localDescription, id); copy.disabled = false; action.disabled = false;
+            message.textContent = 'Send this offer to your friend.';
+          })().catch(report);
         }
-      } catch (e) {}
-      await this._unsubscribe();
-      this.lobby = null;
-      this.roster = [];
-      if (this.onRoster) this.onRoster([]);
+      } catch (err) { report(err); }
     },
-
-    _handleClosed: function () {
-      this._unsubscribe();
-      this.lobby = null;
-      this.roster = [];
+    connected: function (id) {
+      if (!this.lobby) return;
+      if (id === this.pendingId && this.other) {
+        if (this.userId === 'host') {
+          this.updateRoster(this.roster.concat([this.other]));
+          this.sendRoster();
+        } else this.updateRoster([this.other, this.me()]);
+        if (this.dialog) this.dialog.hidden = true;
+        this.dialog = null; this.pendingId = null; this.other = null;
+        U.Game.state = 'MP_LOBBY'; U.Game.fade = 0.35;
+        this.status('CONNECTED'); if (U.UI) U.UI.showToast('PLAYER CONNECTED');
+      }
+      this.reportMesh();
+    },
+    sendRoster: function () {
+      if (this.userId !== 'host') return;
+      this.mesh = {};
+      for (let i = 0; i < this.roster.length; i++) {
+        const id = this.roster[i].user_id;
+        if (id !== 'host') U.RTC.sendTo(id, 'roster', this.roster);
+      }
+    },
+    sendSignal: function (to, data) { U.RTC.sendTo('host', 'signal', { to: to, data: data }); },
+    reportMesh: function () {
+      if (this.userId === 'host' || !this.lobby) return;
+      const ids = Object.keys(U.RTC.peers).filter(function (id) {
+        const ch = U.RTC.peers[id].control; return ch && ch.readyState === 'open';
+      });
+      U.RTC.sendTo('host', 'mesh-ready', ids);
+    },
+    connectionFailed: function () {
+      if (this.dialog) document.getElementById('connect-status').textContent = 'Connection failed. Try again or use a different network.';
+      this.status('PLAYER CONNECTION FAILED', true);
+    },
+    disconnected: function (id) {
+      if (!this.lobby) return;
+      if (id === this.pendingId && this.dialog) { this.connectionFailed(); return; }
+      if (this.userId === 'host') {
+        if (!this.roster.some(function (p) { return p.user_id === id; })) return;
+        U.RTC.closePeer(id);
+        this.updateRoster(this.roster.filter(function (p) { return p.user_id !== id; }));
+        this.sendRoster();
+        if (U.UI) U.UI.showToast('PLAYER LEFT');
+      } else if (id === 'host') { if (this.onClosed) this.onClosed(); }
+      else { U.RTC.closePeer(id); this.reportMesh(); this.status('PLAYER CONNECTION LOST', true); }
+    },
+    receive: function (from, type, data) {
+      if (!this.lobby) return;
+      if (type === 'signal' && this.userId === 'host') {
+        if (data && data.to && this.roster.some(function (p) { return p.user_id === from; }) &&
+            this.roster.some(function (p) { return p.user_id === data.to; })) U.RTC.sendTo(data.to, 'signal', { from: from, data: data.data });
+        return;
+      }
+      if (type === 'signal' && from === 'host' && data && data.from) { U.RTC.handleSignal(data.from, data.data); return; }
+      if (type === 'roster' && from === 'host' && Array.isArray(data)) { this.updateRoster(data); return; }
+      if (type === 'mesh-ready' && this.userId === 'host' && Array.isArray(data)) { this.mesh[from] = data; return; }
+      if (type === 'closed' && from === 'host') { if (this.onClosed) this.onClosed(); return; }
+      if (type === 'leave') { this.disconnected(from); return; }
+      if (this.onMessage) this.onMessage(type, data, from);
+    },
+    broadcast: function (type, data) { return Promise.resolve(U.RTC.send(type, data)); },
+    startLobby: async function (seed) {
+      if (!this.lobby || this.userId !== 'host' || this.roster.length < 2) throw new Error('Connect another player first');
+      const ids = this.roster.map(function (p) { return p.user_id; });
+      for (const id of ids) {
+        if (id === 'host') continue;
+        const ch = U.RTC.peers[id] && U.RTC.peers[id].control;
+        if (!ch || ch.readyState !== 'open' || !this.mesh[id] ||
+            ids.some(other => other !== id && this.mesh[id].indexOf(other) < 0)) throw new Error('Players still connecting');
+      }
+      const payload = { seed: seed, startAt: Date.now() + 3200, roster: this.roster, hostId: 'host' };
+      if (!(await this.broadcast('start', payload))) throw new Error('Player disconnected');
+      return payload;
+    },
+    leaveLobby: function () {
+      this.generation++;
+      if (this.lobby) U.RTC.send(this.userId === 'host' ? 'closed' : 'leave', {});
+      if (this.dialog) this.dialog.hidden = true;
+      this.dialog = null; this.lobby = null; this.roster = []; this.other = null; this.pendingId = null; this.mesh = {};
+      U.RTC.close();
       if (this.onRoster) this.onRoster([]);
-      if (this.onClosed) this.onClosed();
+      return Promise.resolve();
     }
   };
-
 })(window.UTT = window.UTT || {});

@@ -2,211 +2,143 @@
   'use strict';
 
   U.RTC = {
-    peers: {},
-    selfId: null,
-    micStream: null,
-    onState: null,
-    onControl: null,
-    onPeer: null,
-    onVoice: null,
+    peers: {}, micStream: null, onState: null, onControl: null, onPeer: null, onVoice: null,
 
+    // Existing guests use the host connection to exchange signaling messages.
     ensureMesh: function (roster) {
-      if (typeof window === 'undefined' || !window.RTCPeerConnection) return;
-      this.selfId = U.Net.userId;
-      if (!this.selfId) return;
-      const ids = [];
-      for (let i = 0; i < (roster || []).length; i++) {
-        const id = roster[i].user_id;
-        if (id && id !== this.selfId) ids.push(id);
-      }
-      const seen = {};
-      for (let i = 0; i < ids.length; i++) seen[ids[i]] = true;
-      for (const id in this.peers) {
-        if (!seen[id]) this.closePeer(id);
-      }
-      for (let i = 0; i < ids.length; i++) {
-        if (!this.peers[ids[i]]) this._createPeer(ids[i]);
-      }
+      if (!U.Net.lobby || U.Net.userId === 'host') return;
+      const ids = (roster || []).map(function (p) { return p.user_id; });
+      const self = this;
+      Object.keys(this.peers).forEach(function (id) {
+        if (id !== 'host' && ids.indexOf(id) < 0) self.closePeer(id);
+      });
+      ids.forEach(function (id) {
+        if (id === 'host' || id === U.Net.userId || self.peers[id]) return;
+        if (U.Net.userId < id) {
+          const peer = self.create(id, true);
+          self.offer(peer).catch(function () { U.Net.connectionFailed(id); });
+        }
+      });
+      U.Net.reportMesh();
     },
 
-    _createPeer: function (id) {
+    create: function (id, initiator) {
+      if (this.peers[id]) return this.peers[id];
       const self = this;
       const pc = new RTCPeerConnection({ iceServers: U.Net._iceServers() });
-      const peer = {
-        id: id,
-        pc: pc,
-        polite: this.selfId > id,
-        makingOffer: false,
-        ignoreOffer: false,
-        isSettingRemoteAnswerPending: false,
-        pendingCandidates: [],
-        control: null,
-        stateCh: null,
-        audio: null
-      };
+      const peer = { id: id, pc: pc, control: null, state: null, audio: null, pending: [], disconnectTimer: null };
       this.peers[id] = peer;
-
-      try {
-        peer.audio = pc.addTransceiver('audio', { direction: 'sendrecv' });
-        if (this.micStream) {
-          const track = this.micStream.getAudioTracks()[0];
-          if (track) peer.audio.sender.replaceTrack(track).catch(function () {});
-        }
-      } catch (e) {
-        peer.audio = null;
+      peer.audio = pc.addTransceiver('audio', { direction: 'sendrecv' });
+      if (this.micStream) {
+        const track = this.micStream.getAudioTracks()[0];
+        if (track) peer.audio.sender.replaceTrack(track).catch(function () {});
       }
-
-      if (this.selfId < id) {
-        peer.control = pc.createDataChannel('control', { ordered: true });
-        peer.stateCh = pc.createDataChannel('state', { ordered: false, maxRetransmits: 0 });
-        this._wireChannel(peer, peer.control, false);
-        this._wireChannel(peer, peer.stateCh, true);
+      if (initiator) {
+        this.wire(peer, pc.createDataChannel('control', { ordered: true }), false);
+        this.wire(peer, pc.createDataChannel('state', { ordered: false, maxRetransmits: 0 }), true);
       }
-
-      pc.ondatachannel = function (ev) {
-        if (ev.channel.label === 'control') {
-          peer.control = ev.channel;
-          self._wireChannel(peer, ev.channel, false);
-        } else if (ev.channel.label === 'state') {
-          peer.stateCh = ev.channel;
-          self._wireChannel(peer, ev.channel, true);
-        }
+      pc.ondatachannel = function (event) {
+        if (event.channel.label === 'control') self.wire(peer, event.channel, false);
+        if (event.channel.label === 'state') self.wire(peer, event.channel, true);
       };
-
-      pc.onnegotiationneeded = async function () {
-        try {
-          peer.makingOffer = true;
-          await pc.setLocalDescription();
-          self._signal(id, { description: pc.localDescription });
-        } catch (e) {
-        } finally {
-          peer.makingOffer = false;
-        }
+      pc.onicecandidate = function (event) {
+        // The host's manual connection includes candidates in the copied SDP.
+        if (id !== 'host' && U.Net.userId !== 'host' && event.candidate) U.Net.sendSignal(id, { candidate: event.candidate });
       };
-
-      pc.onicecandidate = function (ev) {
-        if (ev.candidate) self._signal(id, { candidate: ev.candidate });
-      };
-
-      pc.ontrack = function (ev) {
-        const stream = (ev.streams && ev.streams[0]) ? ev.streams[0] : new MediaStream([ev.track]);
+      pc.ontrack = function (event) {
+        const stream = event.streams[0] || new MediaStream([event.track]);
         if (U.Voice) U.Voice.attach(id, stream);
         if (self.onVoice) self.onVoice(id, stream);
       };
-
       pc.onconnectionstatechange = function () {
+        if (self.peers[id] !== peer) return;
         if (self.onPeer) self.onPeer(id, pc.connectionState);
-        if (pc.connectionState === 'failed') {
-          try { pc.restartIce(); } catch (e) {}
+        if (pc.connectionState === 'connected' && peer.disconnectTimer) {
+          clearTimeout(peer.disconnectTimer); peer.disconnectTimer = null;
         }
+        if (pc.connectionState === 'disconnected' && !peer.disconnectTimer) {
+          peer.disconnectTimer = setTimeout(function () {
+            if (self.peers[id] === peer && pc.connectionState === 'disconnected') U.Net.disconnected(id);
+          }, 10000);
+        }
+        if (pc.connectionState === 'failed') { U.Net.connectionFailed(id); U.Net.disconnected(id); }
       };
-
       return peer;
     },
 
-    _wireChannel: function (peer, ch, isState) {
-      const self = this;
-      ch.onopen = function () {
-        if (self.onPeer) self.onPeer(peer.id, 'open');
-      };
-      ch.onclose = function () {
-        if (self.onPeer) self.onPeer(peer.id, 'closed');
-      };
-      ch.onmessage = function (ev) {
-        let msg = null;
-        try { msg = JSON.parse(ev.data); } catch (e) { return; }
-        if (isState) {
-          if (self.onState) self.onState(peer.id, msg);
-        } else if (self.onControl) {
-          self.onControl(peer.id, msg);
-        }
-      };
+    offer: async function (peer) {
+      await peer.pc.setLocalDescription(await peer.pc.createOffer());
+      U.Net.sendSignal(peer.id, { description: peer.pc.localDescription });
     },
-
-    _signal: function (to, data) {
-      if (U.Net) U.Net.sendSignal(to, data);
-    },
-
-    handleSignal: async function (from, data) {
-      if (!data) return;
-      if (!this.selfId && U.Net) this.selfId = U.Net.userId;
-      let peer = this.peers[from];
-      if (!peer) peer = this._createPeer(from);
+    handleSignal: async function (id, data) {
+      if (!data || !id || id === U.Net.userId || id === 'host') return;
+      let peer = this.peers[id];
+      if (!peer && data.description && data.description.type === 'offer') peer = this.create(id, false);
+      // ICE may arrive before the offer; retain it until the offer is received.
+      if (!peer) { peer = this.create(id, false); }
       const pc = peer.pc;
       try {
         if (data.description) {
-          const desc = data.description;
-          const readyForOffer = !peer.makingOffer && (pc.signalingState === 'stable' || peer.isSettingRemoteAnswerPending);
-          const offerCollision = desc.type === 'offer' && !readyForOffer;
-          peer.ignoreOffer = !peer.polite && offerCollision;
-          if (peer.ignoreOffer) return;
-          peer.isSettingRemoteAnswerPending = desc.type === 'answer';
-          await pc.setRemoteDescription(desc);
-          peer.isSettingRemoteAnswerPending = false;
-          while (peer.pendingCandidates.length) {
-            const c = peer.pendingCandidates.shift();
-            try { await pc.addIceCandidate(c); } catch (e) {}
-          }
-          if (desc.type === 'offer') {
-            await pc.setLocalDescription();
-            this._signal(from, { description: pc.localDescription });
+          await pc.setRemoteDescription(data.description);
+          while (peer.pending.length) await pc.addIceCandidate(peer.pending.shift());
+          if (data.description.type === 'offer') {
+            await pc.setLocalDescription(await pc.createAnswer());
+            U.Net.sendSignal(id, { description: pc.localDescription });
           }
         } else if (data.candidate) {
-          if (!pc.remoteDescription || !pc.remoteDescription.type) {
-            peer.pendingCandidates.push(data.candidate);
-            return;
-          }
-          try { await pc.addIceCandidate(data.candidate); } catch (e) {}
+          if (!pc.remoteDescription) peer.pending.push(data.candidate);
+          else await pc.addIceCandidate(data.candidate);
         }
-      } catch (e) {
-      }
+      } catch (e) { U.Net.connectionFailed(id); }
     },
-
+    wire: function (peer, channel, state) {
+      const self = this;
+      if (state) peer.state = channel; else peer.control = channel;
+      channel.onopen = function () { if (!state && self.peers[peer.id] === peer) U.Net.connected(peer.id); };
+      channel.onclose = function () { if (!state && self.peers[peer.id] === peer) U.Net.disconnected(peer.id); };
+      channel.onmessage = function (event) {
+        let msg;
+        try { msg = JSON.parse(event.data); } catch (e) { return; }
+        if (state) { if (self.onState) self.onState(peer.id, msg); }
+        else if (msg && msg.type) U.Net.receive(peer.id, msg.type, msg.data);
+      };
+    },
     setMicStream: function (stream) {
       this.micStream = stream || null;
       const track = stream ? stream.getAudioTracks()[0] : null;
-      for (const id in this.peers) {
-        const peer = this.peers[id];
-        if (!peer.audio) continue;
-        try { peer.audio.sender.replaceTrack(track || null); } catch (e) {}
-      }
+      Object.keys(this.peers).forEach(function (id) {
+        const peer = U.RTC.peers[id];
+        peer.audio.sender.replaceTrack(track || null).catch(function () { if (U.UI) U.UI.showToast('MIC CONNECTION FAILED'); });
+      });
     },
-
+    sendTo: function (id, type, data) {
+      const peer = this.peers[id]; const ch = peer && peer.control;
+      if (!ch || ch.readyState !== 'open') return false;
+      try { ch.send(JSON.stringify({ type: type, data: data })); return true; } catch (e) { return false; }
+    },
     send: function (type, data) {
-      const msg = JSON.stringify({ type: type, data: data });
-      for (const id in this.peers) {
-        const ch = this.peers[id].control;
-        if (ch && ch.readyState === 'open') {
-          try { ch.send(msg); } catch (e) {}
-        }
-      }
+      const ids = Object.keys(this.peers); let ok = true;
+      for (let i = 0; i < ids.length; i++) if (!this.sendTo(ids[i], type, data)) ok = false;
+      return ok && ids.length > 0;
     },
-
     sendState: function (data) {
       const msg = JSON.stringify(data);
-      for (const id in this.peers) {
-        const ch = this.peers[id].stateCh;
-        if (ch && ch.readyState === 'open') {
-          try { ch.send(msg); } catch (e) {}
-        }
-      }
+      Object.keys(this.peers).forEach(function (id) {
+        const ch = U.RTC.peers[id].state;
+        if (ch && ch.readyState === 'open') { try { ch.send(msg); } catch (e) {} }
+      });
     },
-
     closePeer: function (id) {
-      const peer = this.peers[id];
-      if (!peer) return;
-      try { peer.pc.close(); } catch (e) {}
+      const peer = this.peers[id]; if (!peer) return;
       delete this.peers[id];
+      if (peer.disconnectTimer) clearTimeout(peer.disconnectTimer);
+      try { peer.pc.close(); } catch (e) {}
       if (U.Voice) U.Voice.detach(id);
-      if (this.onPeer) this.onPeer(id, 'closed');
     },
-
     close: function () {
-      for (const id in this.peers) this.closePeer(id);
-      this.peers = {};
-      this.selfId = null;
+      const self = this;
+      Object.keys(this.peers).forEach(function (id) { self.closePeer(id); });
       this.micStream = null;
     }
   };
-
 })(window.UTT = window.UTT || {});

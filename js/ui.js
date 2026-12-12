@@ -10,6 +10,7 @@
     ctx: null,
     hits: [],
     pressedId: null,
+    hoverId: null,
     sliderRect: null,
     playRects: null,
     toast: { msg: '', t: 0 },
@@ -135,23 +136,93 @@
       else this.text(key, cx, cy - 4, 2, 'center');
     },
 
+    // Pixel-art bevel built from rectangles, so it stays crisp at any scale.
+    pixelButton: function (x, y, w, h, variant, pressed, hovered, externalGlow) {
+      const ctx = this.ctx;
+      const colors = {
+        Primary: ['#302656', '#3154a0', '#69b3ef', '#e0f9ff'],
+        Secondary: ['#302656', '#694d9e', '#b093e0', '#f1e1ff'],
+        Gold: ['#493047', '#bb6d35', '#ffc769', '#fff4bc'],
+        Danger: ['#493047', '#b45874', '#f59db7', '#ffe5ef'],
+        Mint: ['#253e51', '#328c83', '#7bdcca', '#ddfff3'],
+        Pink: ['#493047', '#aa5797', '#f0a5d4', '#ffe8fa'],
+        Disabled: ['#393249', '#756e84', '#aaa4b5', '#dfd9e3'],
+        Card: ['#302656', '#647da5', '#94b5d7', '#ddf2ff'],
+        Selected: ['#493047', '#a87260', '#edc396', '#fff1ce']
+      };
+      const c = colors[variant] || colors.Primary;
+      const down = pressed ? 3 : 0;
+      x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+      ctx.save();
+      // A stepped capsule silhouette: rounded pixel corners with a thick
+      // dark outline, lower extrusion and a fixed highlight on the face.
+      function capsule(px, py, pw, ph) {
+        const r = Math.min(12, Math.floor(ph / 3), Math.floor(pw / 4));
+        const step = Math.max(2, Math.floor(r / 3));
+        ctx.fillRect(px + r, py, pw - r * 2, ph);
+        ctx.fillRect(px + step * 2, py + step, pw - step * 4, ph - step * 2);
+        ctx.fillRect(px + step, py + step * 2, pw - step * 2, ph - step * 4);
+        ctx.fillRect(px, py + r, pw, ph - r * 2);
+      }
+      if ((hovered || pressed) && !externalGlow) {
+        ctx.save(); ctx.globalAlpha *= 0.55; ctx.fillStyle = '#fff8c7';
+        capsule(x - 2, y - 1, w + 4, h + 3); ctx.restore();
+      }
+      ctx.fillStyle = c[0];
+      capsule(x, y + 1, w, h - 1);
+      ctx.fillStyle = c[1];
+      capsule(x + 2, y + 3, w - 4, h - 5);
+      ctx.fillStyle = c[2];
+      capsule(x + 2, y + 2 + down, w - 4, h - 9);
+      if ((hovered || pressed) && !externalGlow) {
+        ctx.save(); ctx.globalAlpha *= pressed ? 0.25 : 0.15; ctx.fillStyle = '#ffffff';
+        capsule(x + 2, y + 2 + down, w - 4, h - 9); ctx.restore();
+      }
+      ctx.fillStyle = c[3];
+      ctx.fillRect(x + 15, y + 5 + down, w - 30, 2);
+      ctx.fillRect(x + 9, y + 7 + down, 7, 2);
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = '#ffffff';
+      if (w > 36) ctx.fillRect(x + 18, y + 7 + down, Math.min(22, w - 36), 2);
+      ctx.restore();
+      return down;
+    },
+
     button: function (cx, cy, variant, labelKey, id, fn) {
       const pressed = this.pressedId === id;
-      this.center('UI/Buttons/' + variant + (pressed ? 'Pressed' : 'Normal'), cx, cy, 166, 46);
-      this.label(labelKey, cx, cy - 1);
+      const down = this.pixelButton(cx - 83, cy - 23, 166, 46, variant, pressed, this.hoverId === id);
+      this.label(labelKey, cx, cy - 2 + down);
       if (fn) this.hit(id, cx - 83, cy - 23, 166, 46, fn);
     },
 
     iconButton: function (id, cx, cy, name, size, fn, bgAlpha) {
       const ctx = this.ctx;
-      ctx.save();
-      ctx.globalAlpha = bgAlpha == null ? 0.5 : bgAlpha;
-      ctx.fillStyle = '#1a1338';
-      this.roundRect(cx - size / 2 - 4, cy - size / 2 - 4, size + 8, size + 8, 8);
-      ctx.fill();
-      ctx.restore();
-      this.center('UI/Icons/' + name, cx, cy, size, size);
+      if (name === 'Close') {
+        const side = size + 8;
+        const down = this.pixelButton(cx - side / 2, cy - side / 2, side, side, 'Danger', this.pressedId === id, this.hoverId === id);
+        this.center('UI/Icons/' + name, cx, cy + down, size, size);
+      } else {
+        ctx.save();
+        ctx.globalAlpha = bgAlpha == null ? 0.5 : bgAlpha;
+        ctx.fillStyle = '#1a1338';
+        this.roundRect(cx - size / 2 - 4, cy - size / 2 - 4, size + 8, size + 8, 8);
+        ctx.fill(); ctx.restore();
+        this.center('UI/Icons/' + name, cx, cy, size, size);
+      }
       if (fn) this.hit(id, cx - size / 2 - 4, cy - size / 2 - 4, size + 8, size + 8, fn);
+    },
+
+    drawPlayerName: function (ctx, name, x, y) {
+      if (y < -12 || y > CFG.H + 12) return;
+      const text = String(name || 'RACER').toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 12) || 'RACER';
+      const width = this.textWidth(text, 0.75) + 8;
+      const cx = U.clamp(Math.round(x), width / 2 + 2, CFG.W - width / 2 - 2);
+      ctx.save(); ctx.globalAlpha = 0.78; ctx.fillStyle = '#17113c';
+      ctx.fillRect(Math.round(cx - width / 2), Math.round(y - 1), width, 11);
+      ctx.restore();
+      const previous = this.ctx; this.ctx = ctx;
+      this.text(text, cx, y, 0.75, 'center');
+      this.ctx = previous;
     },
 
     toggle: function (on, cx, cy) {
@@ -174,29 +245,27 @@
       if (isSel) this.center('UI/Icons/Check', cx - 22, cy - 26, 16, 16);
     },
 
-    powerupCard: function (g, i, cx, cy) {
+    powerupCard: function (g, i, x, y) {
       const name = U.POWERUP_LIST[i];
       const def = U.POWERUPS[name];
       const level = g.save.upgrades[name] || 0;
       const max = U.UPGRADES[name] ? U.UPGRADES[name].max : 0;
-      const isSel = g.shopIndex === i;
-
-      this.center('UI/Parts/' + (isSel ? 'Selected' : 'Card'), cx, cy, 74, 58);
-      if (def) this.center('PowerUps/' + def.icon, cx, cy - 8, 34, 34);
-      this.text(U.POWERUP_LABEL[name] || name, cx, cy + 15, 1, 'center');
-
-      const pips = 3;
-      const startX = cx - (pips * 8 - 2) / 2;
-      for (let p = 0; p < pips; p++) {
-        const ctx = this.ctx;
-        ctx.save();
-        ctx.globalAlpha = p < level ? 1 : 0.35;
-        ctx.fillStyle = p < level ? (def ? def.color : C.yellow) : C.white;
-        this.roundRect(startX + p * 8, cy + 24, 6, 3, 1.5);
-        ctx.fill();
-        ctx.restore();
+      const selected = g.shopIndex === i;
+      const pressed = this.pressedId === 'shop_card' + i;
+      const down = this.pixelButton(x, y, 98, 42, selected ? 'Selected' : 'Card', pressed, this.hoverId === 'shop_card' + i);
+      // A one-pixel idle bob gives the selected item life without moving its hitbox.
+      const bob = selected && !pressed ? Math.floor((Math.sin((U.time || 0) * 4) + 1) / 1.1) : 0;
+      if (def) this.center('PowerUps/' + def.icon, x + 19, y + 20 + down - bob, 30, 30);
+      this.text(U.POWERUP_LABEL[name] || name, x + 37, y + 9 + down, 0.75, 'left');
+      const ctx = this.ctx;
+      ctx.save();
+      for (let p = 0; p < 3; p++) {
+        ctx.fillStyle = p < level ? '#fff0a0' : '#596187';
+        ctx.fillRect(x + 38 + p * 9, y + 25 + down, 7, 4);
+        if (p < level) { ctx.fillStyle = '#fff7c2'; ctx.fillRect(x + 39 + p * 9, y + 25 + down, 5, 1); }
       }
-      if (level >= max) this.center('UI/Icons/Check', cx + 27, cy - 20, 14, 14);
+      ctx.restore();
+      if (max && level >= max) this.center('UI/Icons/Check', x + 86, y + 29 + down, 12, 12);
     },
 
     // ---- screens -----------------------------------------------------------
@@ -212,9 +281,9 @@
       U.drawRacerPreview(ctx, sel, 135, 196, 92, U.time || 0, 'Idle');
 
       this.button(135, 260, 'Primary', 'PLAY', 'm_play', function () { U.Audio.sfx('click'); g.openCharacterSelect('solo'); });
-      this.button(135, 310, 'Secondary', 'MULTIPLAYER', 'm_mp', function () { U.Audio.sfx('click'); g.openCharacterSelect('mp'); });
+      this.button(135, 310, 'Mint', 'MULTIPLAYER', 'm_mp', function () { U.Audio.sfx('click'); g.openCharacterSelect('mp'); });
       this.button(135, 360, 'Gold', 'SHOP', 'm_shop', function () { U.Audio.sfx('click'); g.openShop(); });
-      this.button(135, 410, 'Secondary', 'RANKING', 'm_rank', function () { U.Audio.sfx('click'); g.openLeaderboard(); });
+      this.button(135, 410, 'Pink', 'RANKING', 'm_rank', function () { U.Audio.sfx('click'); g.openLeaderboard(); });
     },
 
     drawCharacterSelect: function (g) {
@@ -245,27 +314,26 @@
       this.backdrop('CloudyHills', 10);
       this.coinPill(g.save.coins);
       this.panel(135, 244);
-      this.label('SHOP', 135, 116);
+      this.label('SHOP', 135, 108);
       this.iconButton('shop_close', 236, 96, 'Close', 24, function () { U.Audio.sfx('click'); g.goMenu(); });
 
+      // Four well-spaced rows. Labels, level pips and icons fit within each card.
       for (let i = 0; i < U.POWERUP_LIST.length; i++) {
-        const cx = i % 2 === 0 ? 86 : 184;
-        const cy = 150 + Math.floor(i / 2) * 52;
-        this.powerupCard(g, i, cx, cy);
+        const x = i % 2 === 0 ? 33 : 139;
+        const y = 130 + Math.floor(i / 2) * 48;
+        this.powerupCard(g, i, x, y);
         const idx = i;
-        this.hit('shop_card' + i, cx - 37, cy - 29, 74, 58, function () { g.selectShopCard(idx); });
+        this.hit('shop_card' + i, x, y, 98, 42, function () { g.selectShopCard(idx); });
       }
 
       const hi = g.shopIndex;
       const hiName = U.POWERUP_LIST[hi];
       const hiDef = U.UPGRADES[hiName];
       const level = g.save.upgrades[hiName] || 0;
-      let detail = 'MAX LEVEL';
-      if (hiDef && level < hiDef.max) detail = 'LEVEL ' + level + '  NEXT ' + hiDef.prices[level];
-      this.text(detail, 135, 364, 1, 'center', 0.9);
-
       const maxed = !hiDef || level >= hiDef.max;
-      this.button(135, 394, maxed ? 'Disabled' : 'Gold', maxed ? 'MAX' : 'BUY', 'shop_buy', function () {
+      const detail = maxed ? 'MAX LEVEL' : 'LEVEL ' + level + '   NEXT ' + hiDef.prices[level];
+      this.text(detail, 135, 336, 1, 'center', 0.95);
+      this.button(135, 384, maxed ? 'Disabled' : 'Gold', maxed ? 'MAX' : 'BUY', 'shop_buy', function () {
         g.buyUpgrade(hi);
       });
     },
@@ -276,6 +344,28 @@
       this.dim(0.35);
       this.panel(135, 242);
       this.label('SETTINGS', 135, 110);
+      this.iconButton('set_page', 226, 109, g.settingsPage ? 'Back' : 'Next', 18, function () {
+        g.settingsPage = g.settingsPage ? 0 : 1;
+        U.Audio.sfx('click');
+      });
+      this.text(g.settingsPage ? 'BACK' : 'MORE', 226, 122, 0.65, 'center', 0.85);
+      if (g.settingsPage) {
+        const extras = [
+          { label: 'SCREEN SHAKE', y: 166, on: g.save.settings.screenShake !== false, fn: function () { g.toggleScreenShake(); } },
+          { label: 'LEFT HAND', y: 212, on: !!g.save.settings.leftHanded, fn: function () { g.toggleLeftHanded(); } }
+        ];
+        for (let i = 0; i < extras.length; i++) {
+          const r = extras[i];
+          this.center('UI/Parts/Row', 135, r.y, 206, 36);
+          this.text(r.label, 44, r.y - 5, 1, 'left');
+          this.toggle(r.on, 212, r.y);
+          this.hit('extra_' + i, 32, r.y - 18, 206, 36, r.fn);
+        }
+        this.text('LEFT HAND SWAPS', 135, 265, 1, 'center', 0.8);
+        this.text('TOUCH CONTROLS', 135, 280, 1, 'center', 0.8);
+        this.button(135, 380, 'Primary', 'BACK', 'set_back', function () { U.Audio.sfx('click'); g.closeSettings(); });
+        return;
+      }
 
       const rows = [
         { labelKey: 'MUSIC', y: 148, on: g.save.settings.music, id: 'set_music', fn: function () { g.toggleMusic(); } },
@@ -409,29 +499,13 @@
         U.Audio.sfx('click');
         g.createMPLobby();
       });
-      this.button(135, 250, 'Gold', 'JOIN CODE', 'mp_join', function () {
+      this.button(135, 250, 'Gold', 'JOIN', 'mp_join', function () {
         U.Audio.sfx('click');
-        U.TextInput.open({
-          maxLength: 5,
-          charset: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789',
-          placeholder: 'CODE',
-          onDone: function (v) { if (v) g.joinMPLobby(v); },
-          onCancel: function () {}
-        });
+        g.joinMPLobby();
       });
-
-      this.text('ACTIVE LOBBIES', 135, 282, 1, 'center', 0.7);
-      const list = g.mpLobbies.slice(0, 3);
-      for (let i = 0; i < list.length; i++) {
-        const l = list[i];
-        const y = 306 + i * 34;
-        this.center('UI/Parts/Row', 135, y, 206, 30);
-        this.text(l.code, 42, y - 5, 1, 'left');
-        this.text(String(l.host_name || 'HOST').slice(0, 8), 88, y - 5, 1, 'left');
-        this.text((l.player_count || 1) + '/' + (l.max_players || 6), 228, y - 5, 1, 'right');
-        this.hit('mp_lobby' + i, 32, y - 15, 206, 30, function () { g.joinListedLobby(i); });
-      }
-      if (!list.length) this.text(g.mpBusy ? 'LOADING...' : 'NO OPEN LOBBIES', 135, 318, 1, 'center', 0.55);
+      this.text('UP TO 6 PLAYERS', 135, 301, 1, 'center', 0.8);
+      this.text('EXCHANGE CODES TO CONNECT', 135, 323, 1, 'center', 0.6);
+      this.text('NO SERVER OR ACCOUNT NEEDED', 135, 344, 1, 'center', 0.55);
       this.text(g.mpStatus, 135, 392, 1, 'center', 0.5);
     },
 
@@ -448,7 +522,7 @@
       this.label('LOBBY', 135, 106);
       this.iconButton('mp_leave', 236, 96, 'Close', 24, function () { U.Audio.sfx('click'); g.leaveMultiplayer(true); });
 
-      this.text('CODE ' + code, 111, 134, 2, 'center');
+      this.text('DIRECT GAME', 111, 134, 1, 'center');
       this.voiceButton(g, 228, 134);
 
       for (let i = 0; i < roster.length && i < 6; i++) {
@@ -474,7 +548,15 @@
       }
 
       if (isHost) {
-        this.button(135, 386, 'Gold', 'START', 'mp_start', function () {
+        this.center('UI/Buttons/PrimaryNormal', 78, 386, 104, 42);
+        this.text(roster.length < 6 ? 'INVITE' : 'FULL', 78, 381, 1, 'center');
+        this.hit('mp_invite', 26, 365, 104, 42, function () {
+          U.Audio.sfx('click');
+          if (roster.length < 6) U.Net.openSetup(true); else U.UI.showToast('LOBBY FULL');
+        });
+        this.center('UI/Buttons/GoldNormal', 192, 386, 104, 42);
+        this.text('START', 192, 381, 1, 'center');
+        this.hit('mp_start', 140, 365, 104, 42, function () {
           U.Audio.sfx('click');
           g.startMPLobby();
         });
@@ -703,9 +785,10 @@
 
     _drawTouchControls: function () {
       const ctx = this.ctx;
-      const left = { x: 12, y: 414, w: 58, h: 56 };
-      const right = { x: 74, y: 414, w: 58, h: 56 };
-      const jump = { x: 200, y: 406, w: 64, h: 64 };
+      const mirrored = !!(U.Game && U.Game.save && U.Game.save.settings.leftHanded);
+      const left = { x: mirrored ? 138 : 12, y: 414, w: 58, h: 56 };
+      const right = { x: mirrored ? 200 : 74, y: 414, w: 58, h: 56 };
+      const jump = { x: mirrored ? 6 : 200, y: 406, w: 64, h: 64 };
       this.playRects = { left: left, right: right, jump: jump };
 
       function pad(rect) {
@@ -723,21 +806,22 @@
       }
       pad.call(this, left);
       pad.call(this, right);
-      this.center('UI/Icons/Back', 41, 442, 28, 28);
-      this.center('UI/Icons/Next', 103, 442, 28, 28);
+      this.center('UI/Icons/Back', left.x + left.w / 2, 442, 28, 28);
+      this.center('UI/Icons/Next', right.x + right.w / 2, 442, 28, 28);
 
       // Jump button (up chevron)
+      const jumpX = jump.x + jump.w / 2;
       ctx.save();
       ctx.globalAlpha = 0.45;
       ctx.fillStyle = '#120d2b';
       ctx.beginPath();
-      ctx.arc(232, 438, 32, 0, Math.PI * 2);
+      ctx.arc(jumpX, 438, 32, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 0.8;
       ctx.strokeStyle = '#fffdf1';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(232, 438, 32, 0, Math.PI * 2);
+      ctx.arc(jumpX, 438, 32, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
       ctx.save();
@@ -745,9 +829,9 @@
       ctx.lineWidth = 3;
       ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(222, 444);
-      ctx.lineTo(232, 432);
-      ctx.lineTo(242, 444);
+      ctx.moveTo(jumpX - 10, 444);
+      ctx.lineTo(jumpX, 432);
+      ctx.lineTo(jumpX + 10, 444);
       ctx.stroke();
       ctx.restore();
     },

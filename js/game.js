@@ -15,7 +15,7 @@
     selected: 'OrangeSlime',
     upgrades: defaultUpgrades(),
     best: {},
-    settings: { music: true, sfx: true, vibrate: true, micSensitivity: 0.5 }
+    settings: { music: true, sfx: true, vibrate: true, micSensitivity: 0.5, screenShake: true, leftHanded: false }
   };
 
   U.Game = {
@@ -41,6 +41,9 @@
 
     selectedIndex: 0,
     shopIndex: 0,
+    settingsPage: 0,
+    coinCombo: 0,
+    comboUntil: 0,
     save: null,
 
     mode: 'solo',
@@ -69,6 +72,9 @@
       if (U.RTC) {
         U.RTC.onState = function (id, msg) { self.onRemoteState(id, msg); };
         U.RTC.onControl = function (id, msg) { self.onRemoteControl(id, msg); };
+        U.RTC.onPeer = function (id, state) {
+          if (state === 'failed') U.UI.showToast('PLAYER CONNECTION FAILED');
+        };
       }
       this.state = 'LOADING';
     },
@@ -141,6 +147,7 @@
 
     openSettings: function (returnState) {
       this.prevState = returnState || 'MENU';
+      this.settingsPage = 0;
       this.state = 'SETTINGS';
       this.fade = 0.3;
     },
@@ -209,6 +216,29 @@
       if (this.save.settings.vibrate && navigator.vibrate) navigator.vibrate(20);
     },
 
+    toggleScreenShake: function () {
+      this.save.settings.screenShake = this.save.settings.screenShake === false;
+      if (!this.save.settings.screenShake && this.camera) {
+        this.camera.shakeT = 0; this.camera.shakeMag = 0; this.camera.sx = 0; this.camera.sy = 0;
+      }
+      this.persist(); U.Audio.sfx('click');
+    },
+
+    toggleLeftHanded: function () {
+      this.save.settings.leftHanded = !this.save.settings.leftHanded;
+      this.persist(); U.Audio.sfx('click');
+    },
+
+    collectCoin: function () {
+      this.coinCombo = this.raceTime <= this.comboUntil ? this.coinCombo + 1 : 1;
+      this.comboUntil = this.raceTime + 3;
+      if (this.coinCombo % 3 === 0) {
+        U.UI.showToast('COIN COMBO +2');
+        return 3;
+      }
+      return 1;
+    },
+
     toggleMic: function () {
       if (this.mode === 'mp') {
         this.toggleMPVoice();
@@ -260,11 +290,10 @@
       this.mpLobbies = [];
       const ok = await U.Net.init();
       if (!ok) {
-        this.mpStatus = 'SUPABASE SETUP REQUIRED';
+        this.mpStatus = 'WEBRTC UNAVAILABLE';
         return;
       }
-      this.mpStatus = 'ONLINE';
-      this.refreshMPLobbies();
+      this.mpStatus = 'DIRECT CONNECTION';
     },
 
     refreshMPLobbies: async function () {
@@ -285,50 +314,20 @@
       U.UI.showToast('NAME SAVED');
     },
 
-    createMPLobby: async function () {
-      if (!U.Net || !U.Net.configured()) {
-        U.UI.showToast('ONLINE SETUP REQUIRED');
-        return;
-      }
-      if (this.mpBusy) return;
-      this.mpBusy = true;
-      try {
-        await U.Net.createLobby();
-        this.state = 'MP_LOBBY';
-        this.mpRoster = U.Net.roster.slice();
-        this.fade = 0.35;
-      } catch (e) {
-        U.UI.showToast(String(e.message || 'CREATE FAILED').toUpperCase());
-      } finally {
-        this.mpBusy = false;
-      }
+    createMPLobby: function () {
+      if (!U.Net.createRoom()) return;
+      this.mode = 'mp';
+      this.state = 'MP_LOBBY';
+      this.mpRoster = U.Net.roster.slice();
+      this.fade = 0.35;
     },
 
-    joinMPLobby: async function (code) {
-      if (!U.Net || !U.Net.configured()) {
-        U.UI.showToast('ONLINE SETUP REQUIRED');
-        return;
-      }
-      if (this.mpBusy) return;
-      this.mpBusy = true;
-      try {
-        await U.Net.joinLobby(code);
-        this.state = 'MP_LOBBY';
-        this.mpRoster = U.Net.roster.slice();
-        this.fade = 0.35;
-      } catch (e) {
-        U.UI.showToast(String(e.message || 'JOIN FAILED').toUpperCase());
-      } finally {
-        this.mpBusy = false;
-      }
-    },
-
-    joinListedLobby: function (i) {
-      const lobby = this.mpLobbies[i];
-      if (lobby) this.joinMPLobby(lobby.code);
+    joinMPLobby: function () {
+      U.Net.openSetup(false);
     },
 
     startMPLobby: async function () {
+      if (this.state !== 'MP_LOBBY') return;
       if (!U.Net.lobby || U.Net.lobby.host_id !== U.Net.userId) {
         U.UI.showToast('ONLY THE HOST CAN START');
         return;
@@ -364,7 +363,10 @@
     },
 
     onMPMessage: function (type, data, from) {
+      if ((type === 'start' || type === 'results') &&
+          (!U.Net.lobby || from !== U.Net.lobby.host_id)) return;
       if (type === 'start') {
+        if (this.state !== 'MP_LOBBY' && this.state !== 'MP_RESULTS') return;
         this.startMultiplayerRace(data);
       } else if (type === 'stun') {
         const seconds = Number(data && data.seconds) || 2;
@@ -392,7 +394,7 @@
     onMPClosed: function () {
       this.leaveMultiplayer(false);
       this.state = 'MENU';
-      U.UI.showToast('HOST LEFT');
+      U.UI.showToast('PLAYER DISCONNECTED');
     },
 
     onRemoteState: function (id, msg) {
@@ -431,10 +433,10 @@
     },
 
     leaveMultiplayer: function (goMenu) {
+      if (U.Net) U.Net.leaveLobby();
       if (U.RTC) U.RTC.close();
       if (U.Voice) U.Voice.detachAll();
       if (U.Mic && U.Mic.voice) U.Mic.disable();
-      if (U.Net && U.Net.lobby) U.Net.leaveLobby();
       this.mode = 'solo';
       this.mp = null;
       this.mpRoster = [];
@@ -455,7 +457,7 @@
     },
 
     startMultiplayerRace: function (payload) {
-      if (!payload || !payload.seed) return;
+      if (!payload || !Number.isFinite(payload.seed)) return;
       this.mode = 'mp';
       this.mp = {
         code: U.Net.lobby ? U.Net.lobby.code : '',
@@ -491,6 +493,10 @@
 
       const player = new U.Racer(chosen, lanes[selfIdx] || 135);
       player.isPlayer = true;
+      if (isMP) {
+        const own = roster.find(function (p) { return p.user_id === U.Net.userId; });
+        player.name = own ? own.name : U.Net.playerName;
+      }
       this.player = player;
       this.opponents = [];
       this.racers = [player];
@@ -506,7 +512,7 @@
         }
         this.mpRoster = roster;
         U.RTC.ensureMesh(roster);
-        U.RTC.setMicStream(U.Mic.getStream());
+        U.RTC.setMicStream(U.Mic.voice && U.Mic.enabled ? U.Mic.getStream() : null);
       } else {
         const others = U.CHARS.filter(function (c) { return c !== chosen; });
         const aiLanes = [50, 95, 180, 222, 250];
@@ -523,6 +529,8 @@
 
       this.camera.reset();
       this.raceTime = 0;
+      this.coinCombo = 0;
+      this.comboUntil = 0;
       this.countdown = isMP ? Math.max(0.05, ((opts.startAt || Date.now()) - Date.now()) / 1000) : 3.0;
       this._lastCount = 4;
       this.endTimer = 0;
@@ -915,12 +923,16 @@
           if (dx * dx + dy * dy < rad * rad) {
             pk.taken = true;
             if (pk.kind === 'coin') {
-              r.coins++;
+              r.coins += r.isPlayer ? this.collectCoin() : 1;
               U.VFX.spawn('CollectibleSparkles', pk.x, pk.y, { scale: 0.7 });
               if (r.isPlayer) U.Audio.sfx('coin');
             } else if (pk.kind === 'star') {
               r.stars++;
               r.coins += 5;
+              if (r.isPlayer && this.coinCombo > 0 && this.raceTime <= this.comboUntil) {
+                this.comboUntil += 4;
+                U.UI.showToast('COMBO TIME +4');
+              }
               U.VFX.spawn('CollectibleSparkles', pk.x, pk.y, { scale: 1.0 });
               if (r.isPlayer) U.Audio.sfx('star');
             } else if (pk.kind === 'power') {
@@ -946,6 +958,8 @@
     },
 
     respawnPlayer: function () {
+      this.coinCombo = 0;
+      this.comboUntil = 0;
       const p = this.player;
       const ls = p.lastSafe || { x: 135, y: 0 };
       p.x = U.clamp(ls.x, 20, CFG.W - 20);
@@ -1013,23 +1027,51 @@
 
     // ---- render ------------------------------------------------------------
     renderLoading: function (ctx) {
-      ctx.fillStyle = '#171549';
-      ctx.fillRect(0, 0, CFG.W, CFG.H);
+      const time = U.time || 0;
       ctx.save();
-      ctx.fillStyle = '#ffdc45';
-      ctx.font = 'bold 26px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('UP TO TOP', 135, 196);
-      ctx.fillStyle = '#281f50';
-      ctx.fillRect(45, 250, 180, 12);
-      ctx.fillStyle = '#60e371';
-      ctx.fillRect(45, 250, Math.round(180 * this.loadingProgress), 12);
-      ctx.strokeStyle = '#fffdf1';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(45, 250, 180, 12);
+      ctx.fillStyle = '#91d5e4';
+      ctx.fillRect(0, 0, CFG.W, CFG.H);
+
+      // Use exactly the same parallax renderer and speed as the main menu.
+      // Until its sky has decoded, retain a simple animated fallback.
+      if (U.ENVSCALE && U.ENVSCALE.CloudyHills && U.ENVSCALE.CloudyHills.Sky && U.UI) {
+        const previous = U.UI.ctx;
+        U.UI.ctx = ctx;
+        U.UI.backdrop('CloudyHills', 12);
+        U.UI.ctx = previous;
+      } else {
+        ctx.fillStyle = '#c9eef0';
+        for (let i = 0; i < 6; i++) {
+          const x = Math.floor(((i * 83 + time * (8 + (i % 2) * 4)) % 360) - 45);
+          const y = 35 + (i % 3) * 92;
+          ctx.fillRect(x, y + 8, 40, 8);
+          ctx.fillRect(x + 8, y + 3, 24, 11);
+          ctx.fillRect(x + 14, y, 12, 6);
+        }
+      }
+      // The title floats while loading, even if the logo image is still loading.
+      const bob = Math.round(Math.sin(time * 3) * 4);
+      const earlyLogo = typeof document !== 'undefined' && document.getElementById('loading-logo');
+      const logo = earlyLogo && earlyLogo.complete && earlyLogo.naturalWidth ? earlyLogo : (U.Assets && U.Assets.images['UI/Logo']);
+      if (logo) ctx.drawImage(logo, 21, 125 + bob, 228, 44);
+      else {
+        ctx.fillStyle = '#302656';
+        ctx.font = 'bold 26px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('UP TO TOP', 135, 158 + bob);
+      }
+      ctx.fillStyle = '#302656';
+      ctx.fillRect(36, 273, 198, 45);
+      ctx.fillStyle = '#8d80b4';
+      ctx.fillRect(39, 276, 192, 39);
+      ctx.fillStyle = '#302656';
+      ctx.fillRect(48, 286, 174, 12);
+      ctx.fillStyle = '#a7e3bd';
+      ctx.fillRect(50, 288, Math.round(170 * U.clamp(this.loadingProgress, 0, 1)), 8);
       ctx.fillStyle = '#fffdf1';
-      ctx.font = '10px monospace';
-      ctx.fillText('LOADING ' + Math.round(this.loadingProgress * 100) + '%', 135, 286);
+      ctx.font = 'bold 9px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('LOADING ' + Math.round(this.loadingProgress * 100) + '%', 135, 310);
       ctx.restore();
     },
 
@@ -1062,6 +1104,12 @@
 
       const arr = this.racers.slice().sort(function (a, b) { return a.y - b.y; });
       for (let i = 0; i < arr.length; i++) arr[i].draw(ctx, cam.y);
+      if (this.mode === 'mp') {
+        for (let i = 0; i < arr.length; i++) {
+          const r = arr[i];
+          if (r.name) U.UI.drawPlayerName(ctx, r.name, r.x, r.y - cam.y - 64);
+        }
+      }
 
       U.VFX.draw(ctx, cam.y);
       ctx.restore();
