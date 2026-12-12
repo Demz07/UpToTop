@@ -530,7 +530,7 @@ test('name editor buttons reuse the game pixel renderer and react to hover and p
   for (const id of ['text-input', 'name-dialog', 'name-form', 'name-cancel', 'name-save', 'name-close']) els[id] = element();
   for (const id of ['name-close-art', 'name-save-art', 'name-cancel-art']) {
     const close = id === 'name-close-art';
-    els[id] = { width: close ? 32 : 166, height: close ? 32 : 46, getContext: () => ({ clearRect() {} }) };
+    els[id] = { width: close ? 38 : 172, height: close ? 38 : 52, getContext: () => ({ clearRect() {} }) };
   }
   const context = { window: {}, document: { getElementById: id => els[id] }, setTimeout };
   const U = load('js/textinput.js', context);
@@ -541,8 +541,9 @@ test('name editor buttons reuse the game pixel renderer and react to hover and p
   assert.equal(draws.length, 3);
   assert.deepEqual(draws.map(args => args[4]), ['Danger', 'Gold', 'Secondary']);
   els['name-save'].handlers.pointerenter({ pointerType: 'mouse' });
-  assert.equal(draws.at(-1)[6], false);
-  assert.equal(draws.at(-1)[7], true, 'modal uses CSS shape glow instead of the clipped canvas glow');
+  assert.equal(draws.at(-1)[6], true, 'modal uses the same hover state as the main menu');
+  assert.equal(draws.at(-1)[0], 3, 'padding keeps the pixel glow inside the canvas');
+  assert.equal(draws.at(-1)[2], 166, 'the button itself stays the same size as the menu');
   els['name-save'].handlers.pointerdown();
   assert.equal(draws.at(-1)[5], true);
   els['name-save'].handlers.pointerup();

@@ -50,9 +50,10 @@
         const previous = U.UI.ctx;
         U.UI.ctx = ctx;
         try {
-          const down = U.UI.pixelButton(0, 0, canvas.width, canvas.height, variant, pressed, false, true);
-          if (label === 'Close') U.UI.center('UI/Icons/Close', 16, 16 + down, 24, 24);
-          else U.UI.text(label, 83, 11 + down, 2, 'center');
+          // Leave room around the sprite so the same subtle menu glow is not clipped.
+          const down = U.UI.pixelButton(3, 3, canvas.width - 6, canvas.height - 6, variant, pressed, hovered);
+          if (label === 'Close') U.UI.center('UI/Icons/Close', 19, 19 + down, 24, 24);
+          else U.UI.text(label, 86, 14 + down, 2, 'center');
         } finally { U.UI.ctx = previous; }
       }
       button.addEventListener('pointerenter', function (event) { if (event.pointerType !== 'touch') { hovered = true; draw(); } });

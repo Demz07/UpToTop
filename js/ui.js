@@ -137,7 +137,7 @@
     },
 
     // Pixel-art bevel built from rectangles, so it stays crisp at any scale.
-    pixelButton: function (x, y, w, h, variant, pressed, hovered, externalGlow) {
+    pixelButton: function (x, y, w, h, variant, pressed, hovered) {
       const ctx = this.ctx;
       const colors = {
         Primary: ['#302656', '#3154a0', '#69b3ef', '#e0f9ff'],
@@ -164,7 +164,7 @@
         ctx.fillRect(px + step, py + step * 2, pw - step * 2, ph - step * 4);
         ctx.fillRect(px, py + r, pw, ph - r * 2);
       }
-      if ((hovered || pressed) && !externalGlow) {
+      if (hovered || pressed) {
         ctx.save(); ctx.globalAlpha *= 0.55; ctx.fillStyle = '#fff8c7';
         capsule(x - 2, y - 1, w + 4, h + 3); ctx.restore();
       }
@@ -174,7 +174,7 @@
       capsule(x + 2, y + 3, w - 4, h - 5);
       ctx.fillStyle = c[2];
       capsule(x + 2, y + 2 + down, w - 4, h - 9);
-      if ((hovered || pressed) && !externalGlow) {
+      if (hovered || pressed) {
         ctx.save(); ctx.globalAlpha *= pressed ? 0.25 : 0.15; ctx.fillStyle = '#ffffff';
         capsule(x + 2, y + 2 + down, w - 4, h - 9); ctx.restore();
       }
