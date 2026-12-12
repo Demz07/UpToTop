@@ -241,3 +241,106 @@ test('host creates a lobby first and only the host can start from it', async () 
   U.Game.onMPMessage('start', { seed: 1 }, 'host');
   assert.equal(starts, 1, 'a repeated start must not restart a race in progress');
 });
+
+test('platform strips are included in the asset preload list', () => {
+  const sources = [];
+  class Image { set src(value) { sources.push(value); } }
+  const context = { window: {}, Image, console, Math, Uint8Array };
+  load('js/config.js', context);
+  const U = load('js/assets.js', context);
+  U.Assets.load();
+  for (const material of U.PLATFORM_LOOPS) {
+    assert.ok(sources.includes(`UpToTop/Tilesets/Loops/${material}.png`), material);
+  }
+});
+
+test('platforms are composed without gaps, including partial tiles and missing assets', () => {
+  const canvases = [];
+  const context = { window: {}, console, Math, Uint8Array,
+    document: { createElement: () => {
+      const calls = [];
+      const canvas = { calls, getContext: () => ({ drawImage: (...args) => calls.push(args) }) };
+      canvases.push(canvas); return canvas;
+    } } };
+  const U = load('js/config.js', context);
+  U.Assets = { images: {} };
+  U.drawStrip = () => assert.fail('missing strips should use the static fallback');
+  load('js/platforms.js', context);
+  for (const name of ['Left', 'Repeat', 'Right']) U.Assets.images['Tilesets/Modular/Grass/' + name] = { name };
+  const calls = [];
+  const ctx = { globalAlpha: 1, save() {}, restore() {}, drawImage: (...args) => calls.push(args), fillRect: (...args) => calls.push(args) };
+  U.Platforms._drawPlatform(ctx, { mat: 'Grass', type: 'normal', w: 176 }, 20, 0, 10);
+  assert.equal(canvases.length, 1);
+  assert.equal(canvases[0].width, 176);
+  assert.deepEqual(canvases[0].calls.map(call => call[0].name), ['Left', 'Repeat', 'Repeat', 'Repeat', 'Repeat', 'Right']);
+  const lastRepeat = canvases[0].calls[4];
+  assert.equal(lastRepeat[3], 16); // crop the last repeat to the remaining width
+  assert.equal(lastRepeat[5], 128);
+  assert.equal(canvases[0].calls[5][1], 144); // right cap starts at the exact end
+  assert.equal(calls.length, 1, 'the screen receives a single seamless image');
+  U.Platforms._drawPlatform(ctx, { mat: 'Grass', type: 'normal', w: 176 }, 20, 1, 10);
+  assert.equal(canvases.length, 1, 'composed platforms are cached');
+  const before = calls.length;
+  U.Platforms._drawPlatform(ctx, { mat: 'Moving', type: 'moving', tiles: 3, w: 96 }, 20, 1, 10);
+  assert.equal(calls.length, before + 1, 'a missing strip and tiles produce a visible fallback');
+  assert.equal(calls.at(-1)[2], 96);
+});
+
+test('loaded moving strips animate; unbroken crumbling platforms stay visible', () => {
+  const context = { window: {}, console, Math, Uint8Array,
+    document: { createElement: () => ({ getContext: () => ({ drawImage() {} }) }) } };
+  const U = load('js/config.js', context);
+  U.Assets = { images: {} };
+  const strips = [];
+  U.drawStrip = (...args) => strips.push(args);
+  load('js/platforms.js', context);
+  const ctx = { globalAlpha: 1, save() {}, restore() {}, drawImage() {}, fillRect() {} };
+  U.Assets.images['Tilesets/Loops/Moving'] = {};
+  U.Platforms._drawPlatform(ctx, { mat: 'Moving', type: 'moving', w: 96 }, 0, 1, 0);
+  assert.equal(strips.length, 1);
+  U.Assets.images['Tilesets/Loops/Crumbling'] = {};
+  U.Platforms._drawPlatform(ctx, { mat: 'Crumbling', type: 'crumbling', w: 96 }, 0, 1, 0);
+  assert.equal(strips.length, 1);
+  U.Platforms._drawPlatform(ctx, { mat: 'Crumbling', type: 'crumbling', w: 96, breaking: true, breakT: 0.35 }, 0, 1, 0);
+  assert.equal(strips.length, 2);
+  assert.equal(strips[1][2], 4);
+});
+
+test('shop cards and purchase button have separate hit areas and preserve actions', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  U.Assets = { images: {} };
+  load('js/ui.js', context);
+  const UI = U.UI;
+  UI.ctx = { globalAlpha: 1, save() {}, restore() {}, fillRect() {} };
+  UI.backdrop = UI.coinPill = UI.panel = UI.label = UI.iconButton = UI.center = UI.text = function () {};
+  const g = { save: { coins: 500, upgrades: {} }, shopIndex: 0,
+    selectShopCard(i) { this.shopIndex = i; }, buyUpgrade(i) { this.bought = i; } };
+  UI.drawShop(g);
+  const cards = UI.hits.filter(hit => hit.id.startsWith('shop_card'));
+  assert.equal(cards.length, 7);
+  for (let i = 0; i < cards.length; i++) {
+    const a = cards[i];
+    for (const b of cards.slice(i + 1)) {
+      assert.ok(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y, 'shop cards overlap');
+    }
+  }
+  const buy = UI.hits.find(hit => hit.id === 'shop_buy');
+  assert.ok(cards.every(card => card.y + card.h < buy.y));
+  cards[3].fn(); assert.equal(g.shopIndex, 3);
+  // Re-render after selecting, as the game loop does before another click.
+  UI.hits.length = 0; UI.drawShop(g);
+  UI.hits.find(hit => hit.id === 'shop_buy').fn();
+  assert.equal(g.bought, 3);
+});
+
+test('procedural pixel buttons draw a raised face and depress when pressed', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  load('js/ui.js', context);
+  const draws = [];
+  U.UI.ctx = { globalAlpha: 1, save() {}, restore() {}, fillRect: (...args) => draws.push(args) };
+  assert.equal(U.UI.pixelButton(10, 20, 98, 42, 'Gold', false, true), 0);
+  assert.ok(draws.length >= 6);
+  assert.equal(U.UI.pixelButton(10, 20, 98, 42, 'Gold', true, true), 3);
+});

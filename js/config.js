@@ -221,7 +221,7 @@
       return { fw: 96, fh: 96, count: 12, fps: 20, loop: !!U.VFX_LOOP[n] };
     }
     if (key.indexOf('Tilesets/Loops/') === 0) {
-      const n = key.substring(14);
+      const n = key.substring('Tilesets/Loops/'.length);
       if (U.PLATFORM_LOOPS.indexOf(n) !== -1) return { fw: 96, fh: 48, count: 8, fps: 12, loop: n !== 'Crumbling' && n !== 'Breakable' };
       return { fw: 64, fh: 64, count: 16, fps: 16, loop: true };
     }
