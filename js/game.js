@@ -48,6 +48,8 @@
 
     mode: 'solo',
     charSelectMode: 'solo',
+    soloVariant: 'race',
+    mini: null,
     mp: null,
     mpRoster: [],
     mpLobbies: [],
@@ -513,7 +515,7 @@
         this.mpRoster = roster;
         U.RTC.ensureMesh(roster);
         U.RTC.setMicStream(U.Mic.voice && U.Mic.enabled ? U.Mic.getStream() : null);
-      } else {
+      } else if (this.soloVariant === 'race' || !this.soloVariant) {
         const others = U.CHARS.filter(function (c) { return c !== chosen; });
         const aiLanes = [50, 95, 180, 222, 250];
         const baseSkills = [0.6, 0.55, 0.68, 0.73, 0.5];
@@ -527,6 +529,8 @@
         }
       }
 
+      this.mini = null;
+      if (!isMP && this.soloVariant && this.soloVariant !== 'race') U.MiniModes.start(this);
       this.camera.reset();
       this.raceTime = 0;
       this.coinCombo = 0;
@@ -676,7 +680,7 @@
     toVictory: function () {
       const name = U.CHARS[this.selectedIndex];
       const t = this.player.finishTime || this.raceTime;
-      if (!this.save.best[name] || t < this.save.best[name]) this.save.best[name] = t;
+      if (!this.mini && (!this.save.best[name] || t < this.save.best[name])) this.save.best[name] = t;
       this.grantReward();
       this.state = 'VICTORY';
       this.fade = 0.5;
@@ -787,6 +791,8 @@
       this.raceTime += dt;
       U.Platforms.update(dt);
       this.camera.update(dt, this.player);
+
+      if (this.mini) { U.MiniModes.update(this, dt, micHit); return; }
 
       if (this.mode === 'mp') {
         for (let i = 0; i < this.racers.length; i++) {
@@ -922,7 +928,12 @@
           const rad = pk.radius + 15;
           if (dx * dx + dy * dy < rad * rad) {
             pk.taken = true;
-            if (pk.kind === 'coin') {
+            if (pk.kind === 'special' || pk.kind === 'chest') {
+              r.coins += pk.kind === 'chest' ? 3 : 1;
+              pk.openedAt = this.raceTime;
+              if (this.mini) this.mini.effects.push({ x: pk.x, y: pk.y, at: this.raceTime });
+              U.Audio.sfx('coin');
+            } else if (pk.kind === 'coin') {
               r.coins += r.isPlayer ? this.collectCoin() : 1;
               U.VFX.spawn('CollectibleSparkles', pk.x, pk.y, { scale: 0.7 });
               if (r.isPlayer) U.Audio.sfx('coin');
@@ -1095,8 +1106,10 @@
           a = 1 - t;
         }
       }
-      U.Env.draw(ctx, U.BIOMES[idx].name, d, a);
-      U.Env.drawSkyDecor(ctx, U.BIOMES[idx].name, d, U.time || 0);
+      if (!this.mini || !U.MiniModes.drawBackground(ctx, this)) {
+        U.Env.draw(ctx, U.BIOMES[idx].name, d, a);
+        U.Env.drawSkyDecor(ctx, U.BIOMES[idx].name, d, U.time || 0);
+      }
 
       ctx.save();
       ctx.translate(Math.round(cam.sx), Math.round(cam.sy));
@@ -1112,6 +1125,7 @@
       }
 
       U.VFX.draw(ctx, cam.y);
+      if (this.mini) U.MiniModes.drawWorld(ctx, this, cam.y, U.time || 0);
       ctx.restore();
     },
 
@@ -1126,6 +1140,7 @@
       switch (this.state) {
         case 'MENU': U.UI.drawMainMenu(this); break;
         case 'CHARACTER_SELECT': U.UI.drawCharacterSelect(this); break;
+        case 'MODE_SELECT': U.UI.drawModeSelect(this); break;
         case 'SHOP': U.UI.drawShop(this); break;
         case 'SETTINGS': U.UI.drawSettings(this); break;
         case 'LEADERBOARD': U.UI.drawLeaderboard(this); break;
@@ -1147,6 +1162,7 @@
         default: break;
       }
 
+      if (this.mini && (this.state === 'PLAYING' || this.state === 'COUNTDOWN')) U.MiniModes.drawHUD(U.UI, this);
       U.UI.drawToast();
 
       if (this.fade > 0) {

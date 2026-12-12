@@ -306,8 +306,23 @@
       this.text(isMP ? 'MULTIPLAYER LOBBY' : 'ALL CHARACTERS FREE', 135, 330, 1, 'center', 0.75);
       this.button(135, 362, 'Primary', isMP ? 'NEXT' : 'SELECT', 's_select', function () {
         U.Audio.sfx('click');
-        if (isMP) g.openMPHome(); else g.startRace();
+        if (isMP) g.openMPHome(); else g.state = 'MODE_SELECT';
       });
+    },
+
+    drawModeSelect: function (g) {
+      this.backdrop('CloudyHills', 10);
+      this.panel(135, 244);
+      this.text('CHOOSE A MODE', 135, 106, 1.4, 'center');
+      this.iconButton('mode_close', 236, 96, 'Close', 24, function () { U.Audio.sfx('click'); g.openCharacterSelect('solo'); });
+      const choices = [ ['race', 'Primary'], ['lava', 'Danger'], ['coins', 'Gold'], ['survival', 'Mint'] ];
+      for (let i = 0; i < choices.length; i++) {
+        const kind = choices[i][0], info = U.MiniModes.modes[kind], y = 165 + i * 70;
+        this.button(135, y, g.soloVariant === kind ? 'Selected' : choices[i][1], info.title, 'mode_' + kind, function () {
+          U.Audio.sfx('click'); g.soloVariant = kind; g.startRace();
+        });
+        this.text(info.description, 135, y + 26, 0.7, 'center');
+      }
     },
 
     drawShop: function (g) {
@@ -676,6 +691,7 @@
       }
 
       // Rank
+      if (!g.mini) {
       const rank = g.playerRank();
       const racerCount = g.mode === 'mp' && g.mp ? g.mp.roster.length : U.CHARS.length;
       ctx.save();
@@ -686,6 +702,8 @@
       ctx.restore();
       this.text(rank + '/' + racerCount, 11, 48, 2, 'left');
       if (g.mode === 'mp' && g.mp) this.text(g.mp.code, 135, 48, 1, 'center', 0.45);
+
+      }
 
       // Height track
       const ratio = g.climbRatio();

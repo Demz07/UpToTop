@@ -41,6 +41,15 @@ that differ substantially can cause the countdown to start at different times.
 
 ## Gameplay and options
 
+After choosing a character in Play, choose a solo mode. The original race is
+still available. In **Lava Escape**, reach the top before the lava catches you.
+In **Coin Hunt**, collect 15 coins in 60 seconds; treasure chests count as three.
+In **Survival**, keep climbing for 45 seconds: islands crack on contact, vanish,
+and reappear after a short delay. Falling ends Lava Escape and Survival; Coin
+Hunt respawns you. Pause and retry work in all solo modes. Tap a mode, or use
+left/right arrows and Enter to choose it with a keyboard.
+
+
 Collect coins within three seconds of one another: every third coin in a streak
 awards two extra coins. A star picked up during a streak adds four seconds to
 the combo timer. Falling and respawning ends the streak. This works in

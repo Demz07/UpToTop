@@ -204,6 +204,21 @@
   // Strip metadata for any animated asset path.
   U.stripInfo = function (key) {
     if (!key) return null;
+    const extra = {
+      'lava_escape/lava_surface': [96, 32, 8, 10, true],
+      'lava_escape/lava_bubbles': [32, 32, 8, 12, false],
+      'lava_escape/heat_warning': [48, 48, 6, 8, true],
+      'coin_hunt/special_coin': [48, 48, 12, 12, true],
+      'coin_hunt/bonus_chest': [64, 64, 8, 10, false],
+      'coin_hunt/collection_burst': [64, 64, 8, 16, false],
+      'coin_hunt/timer': [32, 32, 8, 8, true],
+      'coin_hunt/timer_warning': [32, 32, 8, 8, true],
+      'survival_islands/stable_island': [96, 48, 1, 0, false],
+      'survival_islands/cracking_island': [96, 48, 8, 10, false],
+      'survival_islands/disappearing_island': [96, 48, 8, 10, false],
+      'survival_islands/falling_debris': [32, 32, 6, 12, true]
+    }[key];
+    if (extra) return { fw: extra[0], fh: extra[1], count: extra[2], fps: extra[3], loop: extra[4] };
     if (key.indexOf('Animations/') === 0) {
       const clip = key.substring(key.lastIndexOf('/') + 1);
       const c = U.CLIPS[clip] || U.CLIPS.Idle;

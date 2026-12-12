@@ -65,6 +65,14 @@
       Object.keys(names).forEach(function (n) { keys.push('Environments/' + b.name + '/Loops/' + n); });
     });
 
+    // Additional solo game-mode art.
+    ['lava_escape/lava_surface', 'lava_escape/lava_bubbles', 'lava_escape/heat_warning',
+      'lava_escape/distant_volcanoes', 'lava_escape/smoky_clouds', 'lava_escape/glowing_rocks',
+      'coin_hunt/special_coin', 'coin_hunt/bonus_chest', 'coin_hunt/collection_burst',
+      'coin_hunt/timer', 'coin_hunt/timer_warning', 'survival_islands/stable_island',
+      'survival_islands/cracking_island', 'survival_islands/disappearing_island',
+      'survival_islands/falling_debris'].forEach(function (key) { keys.push(key); });
+
     // Deduplicate
     const seen = {};
     return keys.filter(function (k) { if (seen[k]) return false; seen[k] = true; return true; });
