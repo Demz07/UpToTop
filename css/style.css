@@ -188,3 +188,11 @@ html,body{
 #name-dialog button:focus-visible{outline:3px solid #fff5aa;outline-offset:3px;}
 #name-dialog button:active{transform:none;}
 #name-dialog #name-cancel{background:transparent;box-shadow:none;}
+
+/* Glow follows the transparent pixel silhouette, not the rectangular hitbox. */
+#name-dialog button:hover,
+#name-dialog button:active,
+#name-dialog button:focus-visible{
+  outline:none;
+  filter:brightness(1.12) drop-shadow(0 0 5px #fff3a6) drop-shadow(0 0 2px #fffdf1);
+}

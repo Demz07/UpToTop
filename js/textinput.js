@@ -50,7 +50,7 @@
         const previous = U.UI.ctx;
         U.UI.ctx = ctx;
         try {
-          const down = U.UI.pixelButton(0, 0, canvas.width, canvas.height, variant, pressed, hovered);
+          const down = U.UI.pixelButton(0, 0, canvas.width, canvas.height, variant, pressed, false, true);
           if (label === 'Close') U.UI.center('UI/Icons/Close', 16, 16 + down, 24, 24);
           else U.UI.text(label, 83, 11 + down, 2, 'center');
         } finally { U.UI.ctx = previous; }
