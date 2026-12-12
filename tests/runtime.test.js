@@ -498,3 +498,28 @@ test('multiplayer nameplates clamp to screen and close buttons receive hover fee
   assert.ok(draws.length > 12, '3D highlight is drawn for hover');
   assert.ok(U.UI.hits.some(h => h.id === 'close'));
 });
+
+test('loading scenery is prioritized, cached early, and uses the same menu scroller', () => {
+  const images = [];
+  class Image {
+    constructor() { images.push(this); }
+    set src(value) { this.path = value; }
+  }
+  const context = { window: {}, Image, console, Math, Uint8Array,
+    document: { createElement: () => ({ getContext: () => ({ drawImage() {} }) }), getElementById: () => null } };
+  const U = load('js/config.js', context);
+  load('js/assets.js', context);
+  U.Assets.load();
+  assert.equal(images[0].path, 'UpToTop/Environments/CloudyHills/Sky.png');
+  images[0].onload();
+  assert.ok(U.ENVSCALE.CloudyHills.Sky, 'sky is cached before the full asset load completes');
+  load('js/game.js', context);
+  let got;
+  const previous = {};
+  U.UI = { ctx: previous, backdrop: (world, speed) => { got = { world, speed }; } };
+  const ctx = { save() {}, restore() {}, fillRect() {}, fillText() {}, drawImage() {} };
+  U.Game.renderLoading(ctx);
+  assert.equal(got.world, 'CloudyHills');
+  assert.equal(got.speed, 12);
+  assert.equal(U.UI.ctx, previous);
+});

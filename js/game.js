@@ -1032,20 +1032,22 @@
       ctx.fillStyle = '#91d5e4';
       ctx.fillRect(0, 0, CFG.W, CFG.H);
 
-      // A scrolling, repeating pixel-cloud sky, drawn without waiting for assets.
-      ctx.fillStyle = '#c9eef0';
-      for (let i = 0; i < 6; i++) {
-        const x = Math.floor(((i * 83 + time * (8 + (i % 2) * 4)) % 360) - 45);
-        const y = 35 + (i % 3) * 92;
-        ctx.fillRect(x, y + 8, 40, 8);
-        ctx.fillRect(x + 8, y + 3, 24, 11);
-        ctx.fillRect(x + 14, y, 12, 6);
-      }
-      ctx.fillStyle = '#78bdd4';
-      for (let i = 0; i < 14; i++) {
-        const x = (i * 53 + 17) % CFG.W;
-        const y = Math.floor((i * 61 + time * 18) % CFG.H);
-        ctx.fillRect(x, y, 2, 2);
+      // Use exactly the same parallax renderer and speed as the main menu.
+      // Until its sky has decoded, retain a simple animated fallback.
+      if (U.ENVSCALE && U.ENVSCALE.CloudyHills && U.ENVSCALE.CloudyHills.Sky && U.UI) {
+        const previous = U.UI.ctx;
+        U.UI.ctx = ctx;
+        U.UI.backdrop('CloudyHills', 12);
+        U.UI.ctx = previous;
+      } else {
+        ctx.fillStyle = '#c9eef0';
+        for (let i = 0; i < 6; i++) {
+          const x = Math.floor(((i * 83 + time * (8 + (i % 2) * 4)) % 360) - 45);
+          const y = 35 + (i % 3) * 92;
+          ctx.fillRect(x, y + 8, 40, 8);
+          ctx.fillRect(x + 8, y + 3, 24, 11);
+          ctx.fillRect(x + 14, y, 12, 6);
+        }
       }
       // The title floats while loading, even if the logo image is still loading.
       const bob = Math.round(Math.sin(time * 3) * 4);
