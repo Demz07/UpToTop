@@ -1,0 +1,243 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+
+function load(file, context) {
+  vm.runInNewContext(fs.readFileSync(file, 'utf8'), context, { filename: file });
+  return context.window.UTT;
+}
+
+test('late microphone permission is stopped after leaving', async () => {
+  let resolveMic;
+  let stopped = false;
+  class AudioContext {
+    resume() { return Promise.resolve(); }
+    close() { return Promise.resolve(); }
+  }
+  const context = {
+    window: { AudioContext },
+    navigator: { mediaDevices: { getUserMedia: () => new Promise(r => { resolveMic = r; }) } },
+    Uint8Array, Promise
+  };
+  const U = load('js/microphone.js', context);
+  const request = U.Mic.enable({ voice: true });
+  await new Promise(resolve => setImmediate(resolve));
+  U.Mic.disable();
+  resolveMic({ getTracks: () => [{ stop() { stopped = true; } }] });
+  assert.equal(await request, false);
+  assert.equal(stopped, true);
+  assert.equal(U.Mic.enabled, false);
+  assert.equal(U.Mic.status, 'off');
+});
+
+test('all script and stylesheet paths in the Pages entry point exist', () => {
+  const html = fs.readFileSync('index.html', 'utf8');
+  const paths = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]);
+  assert.ok(paths.length > 0);
+  for (const path of paths) assert.ok(fs.existsSync(path), `missing ${path}`);
+});
+
+test('all game image paths exist with the exact case used on Pages', () => {
+  const sources = [];
+  class Image { set src(value) { sources.push(value); } }
+  const context = { window: {}, Image, console, Math, Uint8Array };
+  load('js/config.js', context);
+  const U = load('js/assets.js', context);
+  U.Assets.load();
+  assert.ok(sources.length > 0);
+  assert.deepEqual(sources.filter(path => !fs.existsSync(path)), []);
+});
+
+test('two simulated browsers exchange codes, connect, start, and leave', async () => {
+  const pcs = [];
+  class Channel {
+    constructor(label) { this.label = label; this.readyState = 'connecting'; }
+    send(value) { if (this.other && this.other.onmessage) this.other.onmessage({ data: value }); }
+  }
+  class PeerConnection {
+    constructor() { this.iceGatheringState = 'complete'; this.channels = []; pcs.push(this); }
+    addTransceiver() { return { sender: { replaceTrack: async () => {} } }; }
+    createDataChannel(label) { const c = new Channel(label); this.channels.push(c); return c; }
+    async createOffer() { return { type: 'offer', sdp: 'offer-sdp' }; }
+    async createAnswer() { return { type: 'answer', sdp: 'answer-sdp' }; }
+    async setLocalDescription(desc) { this.localDescription = desc; }
+    async setRemoteDescription(desc) { this.remoteDescription = desc; }
+    close() { this.closed = true; }
+  }
+  function browser(name) {
+    const elements = {};
+    for (const id of ['connect-dialog','connect-title','connect-instruction','connect-output','connect-input','connect-action','connect-copy','connect-status','connect-cancel']) {
+      elements[id] = { hidden: false, value: '', textContent: '', focus() {}, select() {} };
+    }
+    const context = { window: { RTCPeerConnection: PeerConnection }, RTCPeerConnection: PeerConnection,
+      document: { getElementById: id => elements[id] }, navigator: {},
+      localStorage: { getItem: () => name, setItem() {} }, Promise, Math, Date, setTimeout, clearTimeout, console };
+    const U = load('js/net.js', context);
+    load('js/rtc.js', context);
+    U.CHARS = ['Slime']; U.Game = { selectedIndex: 0, state: 'MP_HOME' };
+    U.UI = { showToast() {} }; U.Voice = { detach() {} };
+    return { U, elements };
+  }
+  const host = browser('HOST'); const guest = browser('GUEST');
+  await host.U.Net.init(); await guest.U.Net.init();
+  host.U.Net.openSetup(true);
+  await new Promise(resolve => setImmediate(resolve));
+  const offer = host.elements['connect-output'].value;
+  assert.ok(offer.includes('offer-sdp'));
+  guest.U.Net.openSetup(false);
+  guest.elements['connect-input'].value = offer;
+  await guest.elements['connect-action'].onclick();
+  const answer = guest.elements['connect-output'].value;
+  assert.ok(answer.includes('answer-sdp'));
+  host.elements['connect-input'].value = answer;
+  await host.elements['connect-action'].onclick();
+  for (const local of pcs[0].channels) {
+    const remote = new Channel(local.label);
+    local.other = remote; remote.other = local;
+    pcs[1].ondatachannel({ channel: remote });
+    local.readyState = remote.readyState = 'open';
+    // Both endpoints are opened before either sends game messages.
+    if (remote.onopen) remote.onopen();
+    if (local.onopen) local.onopen();
+  }
+  assert.equal(host.U.Game.state, 'MP_LOBBY');
+  assert.equal(guest.U.Game.state, 'MP_LOBBY');
+  assert.equal(host.U.Net.roster.length, 2);
+  let started;
+  guest.U.Net.onMessage = (type, data, from) => { if (type === 'start') started = { data, from }; };
+  await host.U.Net.startLobby(42);
+  assert.equal(started.data.seed, 42);
+  assert.equal(started.from, 'host');
+  let closed = false;
+  guest.U.Net.onClosed = () => { closed = true; };
+  await host.U.Net.leaveLobby();
+  assert.equal(closed, true);
+});
+
+test('microphone track is attached only when explicitly supplied and can be muted', async () => {
+  let sentTrack;
+  const track = { enabled: true };
+  const stream = { getAudioTracks: () => [track] };
+  class PC {
+    addTransceiver() { return { sender: { replaceTrack: async t => { sentTrack = t; } } }; }
+    createDataChannel() { return {}; }
+    close() {}
+  }
+  const context = { window: { RTCPeerConnection: PC }, RTCPeerConnection: PC, Promise, setTimeout, clearTimeout };
+  const U = load('js/rtc.js', context);
+  U.Net = { _iceServers: () => [], remoteId: () => 'guest' };
+  U.RTC.create(true);
+  assert.equal(sentTrack, undefined);
+  U.RTC.setMicStream(stream);
+  assert.equal(sentTrack, track);
+  U.Mic = { getStream: () => stream };
+  load('js/voice.js', context);
+  U.Voice.setMuted(true);
+  assert.equal(track.enabled, false);
+  U.Voice.setMuted(false);
+  assert.equal(track.enabled, true);
+  U.RTC.setMicStream(null);
+  assert.equal(sentTrack, null);
+});
+
+test('six simulated players join sequentially, form a mesh, and receive the race start', async () => {
+  let next = 0;
+  const sessions = new Map();
+  class Channel {
+    constructor(label) { this.label = label; this.readyState = 'connecting'; }
+    send(value) { const other = this.other; queueMicrotask(() => { if (other && other.onmessage) other.onmessage({ data: value }); }); }
+  }
+  class PC {
+    constructor() { this.id = String(++next); sessions.set(this.id, this); this.iceGatheringState = 'complete'; this.channels = []; }
+    addTransceiver() { return { sender: { replaceTrack: async () => {} } }; }
+    createDataChannel(label) { const ch = new Channel(label); this.channels.push(ch); return ch; }
+    async createOffer() { return { type: 'offer', sdp: this.id }; }
+    async createAnswer() { return { type: 'answer', sdp: this.id }; }
+    async setLocalDescription(d) { this.localDescription = d; }
+    async setRemoteDescription(d) {
+      this.remoteDescription = d;
+      if (d.type === 'answer') {
+        const offerer = this, answerer = sessions.get(d.sdp);
+        setImmediate(() => {
+          for (const ch of offerer.channels) {
+            const remote = new Channel(ch.label); remote.other = ch; ch.other = remote;
+            answerer.ondatachannel({ channel: remote });
+            ch.readyState = remote.readyState = 'open';
+            if (remote.onopen) remote.onopen();
+            if (ch.onopen) ch.onopen();
+          }
+        });
+      }
+    }
+    async addIceCandidate() {}
+    close() {}
+  }
+  function browser(name) {
+    const elements = {};
+    for (const id of ['connect-dialog','connect-title','connect-instruction','connect-output','connect-input','connect-action','connect-copy','connect-status','connect-cancel'])
+      elements[id] = { value: '', textContent: '', focus() {}, select() {} };
+    const context = { window: { RTCPeerConnection: PC }, RTCPeerConnection: PC,
+      document: { getElementById: id => elements[id] }, navigator: {},
+      localStorage: { getItem: () => name, setItem() {} }, Promise, Math, Date, setTimeout, clearTimeout, console };
+    const U = load('js/net.js', context); load('js/rtc.js', context);
+    U.CHARS = ['Slime']; U.Game = { selectedIndex: 0, state: 'MP_HOME' };
+    U.UI = { showToast() {} }; U.Voice = { detach() {} };
+    return { U, elements };
+  }
+  async function waitUntil(predicate) {
+    for (let i = 0; i < 300; i++) {
+      if (predicate()) return;
+      await new Promise(resolve => setImmediate(resolve));
+    }
+    assert.fail('Timed out waiting for simulated peer connections');
+  }
+  const players = Array.from({ length: 6 }, (_, i) => browser('PLAYER' + i));
+  for (const player of players) await player.U.Net.init();
+  const host = players[0];
+  for (let i = 1; i < players.length; i++) {
+    const guest = players[i];
+    host.U.Net.openSetup(true);
+    await waitUntil(() => host.elements['connect-output'].value.length > 0);
+    guest.U.Net.openSetup(false);
+    guest.elements['connect-input'].value = host.elements['connect-output'].value;
+    await guest.elements['connect-action'].onclick();
+    host.elements['connect-input'].value = guest.elements['connect-output'].value;
+    await host.elements['connect-action'].onclick();
+    await waitUntil(() => host.U.Net.roster.length === i + 1 && players.slice(0, i + 1).every(p => p.U.Net.roster.length === i + 1));
+    await waitUntil(() => players.slice(0, i + 1).every(p => Object.values(p.U.RTC.peers).filter(peer => peer.control && peer.control.readyState === 'open').length === i));
+  }
+  await waitUntil(() => host.U.Net.roster.slice(1).every(p => (host.U.Net.mesh[p.user_id] || []).length === 5));
+  let starts = 0;
+  for (const guest of players.slice(1)) guest.U.Net.onMessage = type => { if (type === 'start') starts++; };
+  await host.U.Net.startLobby(13);
+  await waitUntil(() => starts === 5);
+  for (const player of players) assert.equal(Object.keys(player.U.RTC.peers).length, 5);
+  for (const player of players) player.U.Net.leaveLobby();
+});
+
+test('host creates a lobby first and only the host can start from it', async () => {
+  const context = { window: { RTCPeerConnection: function () {} }, Promise, Math, Date, setTimeout, clearTimeout,
+    localStorage: { getItem: () => 'HOST', setItem() {} } };
+  const U = load('js/config.js', context);
+  load('js/net.js', context);
+  U.RTC = { close() {}, send() { return false; }, ensureMesh() {} };
+  U.UI = { showToast() {}, toast: { t: 0 } };
+  load('js/game.js', context);
+  await U.Net.init();
+  U.Game.createMPLobby();
+  assert.equal(U.Game.state, 'MP_LOBBY');
+  assert.equal(U.Net.roster.length, 1);
+  assert.equal(U.Net.userId, 'host');
+  let starts = 0;
+  U.Game.startMultiplayerRace = () => { starts++; };
+  await U.Game.startMPLobby();
+  assert.equal(starts, 0, 'one player cannot start a multiplayer race');
+  U.Game.onMPMessage('start', { seed: 1 }, 'guest');
+  assert.equal(starts, 0, 'a guest cannot start the race');
+  U.Game.onMPMessage('start', { seed: 1 }, 'host');
+  assert.equal(starts, 1, 'the host can start while guests are in the lobby');
+  U.Game.state = 'PLAYING';
+  U.Game.onMPMessage('start', { seed: 1 }, 'host');
+  assert.equal(starts, 1, 'a repeated start must not restart a race in progress');
+});

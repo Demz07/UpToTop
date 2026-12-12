@@ -409,29 +409,13 @@
         U.Audio.sfx('click');
         g.createMPLobby();
       });
-      this.button(135, 250, 'Gold', 'JOIN CODE', 'mp_join', function () {
+      this.button(135, 250, 'Gold', 'JOIN', 'mp_join', function () {
         U.Audio.sfx('click');
-        U.TextInput.open({
-          maxLength: 5,
-          charset: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789',
-          placeholder: 'CODE',
-          onDone: function (v) { if (v) g.joinMPLobby(v); },
-          onCancel: function () {}
-        });
+        g.joinMPLobby();
       });
-
-      this.text('ACTIVE LOBBIES', 135, 282, 1, 'center', 0.7);
-      const list = g.mpLobbies.slice(0, 3);
-      for (let i = 0; i < list.length; i++) {
-        const l = list[i];
-        const y = 306 + i * 34;
-        this.center('UI/Parts/Row', 135, y, 206, 30);
-        this.text(l.code, 42, y - 5, 1, 'left');
-        this.text(String(l.host_name || 'HOST').slice(0, 8), 88, y - 5, 1, 'left');
-        this.text((l.player_count || 1) + '/' + (l.max_players || 6), 228, y - 5, 1, 'right');
-        this.hit('mp_lobby' + i, 32, y - 15, 206, 30, function () { g.joinListedLobby(i); });
-      }
-      if (!list.length) this.text(g.mpBusy ? 'LOADING...' : 'NO OPEN LOBBIES', 135, 318, 1, 'center', 0.55);
+      this.text('UP TO 6 PLAYERS', 135, 301, 1, 'center', 0.8);
+      this.text('EXCHANGE CODES TO CONNECT', 135, 323, 1, 'center', 0.6);
+      this.text('NO SERVER OR ACCOUNT NEEDED', 135, 344, 1, 'center', 0.55);
       this.text(g.mpStatus, 135, 392, 1, 'center', 0.5);
     },
 
@@ -448,7 +432,7 @@
       this.label('LOBBY', 135, 106);
       this.iconButton('mp_leave', 236, 96, 'Close', 24, function () { U.Audio.sfx('click'); g.leaveMultiplayer(true); });
 
-      this.text('CODE ' + code, 111, 134, 2, 'center');
+      this.text('DIRECT GAME', 111, 134, 1, 'center');
       this.voiceButton(g, 228, 134);
 
       for (let i = 0; i < roster.length && i < 6; i++) {
@@ -474,7 +458,15 @@
       }
 
       if (isHost) {
-        this.button(135, 386, 'Gold', 'START', 'mp_start', function () {
+        this.center('UI/Buttons/PrimaryNormal', 78, 386, 104, 42);
+        this.text(roster.length < 6 ? 'INVITE' : 'FULL', 78, 381, 1, 'center');
+        this.hit('mp_invite', 26, 365, 104, 42, function () {
+          U.Audio.sfx('click');
+          if (roster.length < 6) U.Net.openSetup(true); else U.UI.showToast('LOBBY FULL');
+        });
+        this.center('UI/Buttons/GoldNormal', 192, 386, 104, 42);
+        this.text('START', 192, 381, 1, 'center');
+        this.hit('mp_start', 140, 365, 104, 42, function () {
           U.Audio.sfx('click');
           g.startMPLobby();
         });

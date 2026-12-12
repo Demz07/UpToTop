@@ -9,6 +9,9 @@
 
   U.time = 0;
 
+  const connectDialog = document.getElementById('connect-dialog');
+  connectDialog.addEventListener('keydown', function (event) { event.stopPropagation(); });
+
   const game = U.Game;
   game.init();
 
@@ -109,11 +112,12 @@
   }
 
   function initAudio() {
+    // A later gesture can unlock a voice context suspended by the browser.
+    if (U.Voice) U.Voice.ensureContext();
     if (audioStarted) return;
     audioStarted = true;
     U.Audio.init();
     U.Audio.resume();
-    if (U.Voice) U.Voice.ensureContext();
   }
 
   function confirm() {
@@ -350,9 +354,9 @@
   });
 
   window.addEventListener('pagehide', function () {
+    if (U.Net && U.Net.lobby) U.Net.leaveLobby();
     if (U.RTC) U.RTC.close();
     if (U.Voice) U.Voice.detachAll();
-    if (U.Net && U.Net.lobby) U.Net.leaveLobby();
     U.Mic.disable();
     U.Audio.suspend();
   });

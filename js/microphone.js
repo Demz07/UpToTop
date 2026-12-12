@@ -1,5 +1,5 @@
 /* Up to Top - optional microphone voice boost.
- * Audio is analysed locally only. Nothing is recorded, stored or transmitted.
+ * Solo boost is analysed locally; multiplayer voice sends audio to lobby peers.
  * getUserMedia requires a secure context (https:// or localhost).
  */
 (function (U) {
@@ -21,6 +21,7 @@
     buf: null,
     source: null,
     voice: false,
+    _requestId: 0,
 
     setSensitivity: function (s) {
       this.sensitivity = U.clamp(s, 0, 1);
@@ -40,6 +41,7 @@
 
       this.status = 'requesting';
       this.voice = voice;
+      const requestId = ++this._requestId;
 
       // Create the AudioContext synchronously inside the user gesture so the
       // browser allows it to start. getUserMedia is requested afterwards.
@@ -54,14 +56,19 @@
       const unlocked = this.ctx.resume ? this.ctx.resume().catch(function () {}) : Promise.resolve();
 
       return unlocked.then(function () {
+        if (requestId !== self._requestId) return null;
         return navigator.mediaDevices.getUserMedia({
           audio: voice
             ? { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
             : { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
         });
       }).then(function (stream) {
+        if (!stream) return false;
+        if (requestId !== self._requestId || !self.ctx) {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          return false;
+        }
         self.stream = stream;
-        if (!self.ctx || !self.stream) return false;
         self.source = self.ctx.createMediaStreamSource(self.stream);
         self.analyser = self.ctx.createAnalyser();
         self.analyser.fftSize = 1024;
@@ -72,6 +79,7 @@
         self.status = 'on';
         return true;
       }).catch(function (err) {
+        if (requestId !== self._requestId) return false;
         if (err && err.name === 'NotAllowedError') self.status = 'denied';
         else if (err && err.name === 'NotFoundError') self.status = 'error';
         else self.status = 'error';
@@ -86,6 +94,7 @@
     },
 
     disable: function () {
+      this._requestId++;
       this._release();
       this.enabled = false;
       this.voice = false;
