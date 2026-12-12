@@ -34,10 +34,10 @@
       <h2 id="connect-title"><img id="connect-title-art" src="assets/connect-join.png" alt="Join a game"></h2>
       <p id="connect-instruction"></p>
       <label id="connect-output-label" for="connect-output"><img src="assets/connect-your-code.png" alt="Your code (copy and send)"></label>
-      <textarea id="connect-output" readonly spellcheck="false" aria-label="Your connection code"></textarea>
+      <input id="connect-output" type="text" readonly spellcheck="false" aria-label="Your room code">
       <button id="connect-copy" class="connect-pixel-button" type="button" aria-label="Copy my code"><canvas id="connect-copy-art" width="172" height="52" aria-hidden="true"></canvas></button>
-      <label for="connect-input"><img src="assets/connect-friend-code.png" alt="Friend’s code (paste here)"></label>
-      <textarea id="connect-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Friend's connection code"></textarea>
+      <label for="connect-input"><img src="assets/connect-friend-code.png" alt="Room code"></label>
+      <input id="connect-input" type="text" spellcheck="false" autocapitalize="characters" autocomplete="off" maxlength="6" aria-label="Room code">
       <p id="connect-status" role="status" aria-live="polite"></p>
       <div class="connect-actions"><button id="connect-action" class="connect-pixel-button" type="button" aria-label="Connect"><canvas id="connect-action-art" width="172" height="52" aria-hidden="true"></canvas></button><button id="connect-cancel" class="connect-pixel-button" type="button" aria-label="Cancel"><canvas id="connect-cancel-art" width="172" height="52" aria-hidden="true"></canvas></button></div>
     </div>
@@ -57,8 +57,10 @@
   <script src="js/platforms.js"></script>
   <script src="js/player.js"></script>
   <script src="js/opponents.js"></script>
+  <script src="js/vendor/peerjs.min.js"></script>
   <script src="js/net.js"></script>
   <script src="js/rtc.js"></script>
+  <script src="js/room.js"></script>
   <script src="js/remote.js"></script>
   <script src="js/minigames.js"></script>
   <script src="js/ui.js"></script>

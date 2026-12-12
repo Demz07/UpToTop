@@ -17,27 +17,20 @@ a character and Multiplayer. Tap the name row to edit your player name; use
 Save, Cancel, or the X to close the editor. Your name appears in the lobby and
 above your character during a multiplayer race. Then:
 
-1. The host chooses **Create** to enter the lobby. Choose **Invite**, wait for
-   the offer, and send the entire code to one player using a private channel.
-2. That player chooses **Join**, pastes the offer, chooses **Create answer**,
-   and copies the entire answer back to the host.
-3. The host pastes the answer and chooses **Connect**. Keep both pages open.
-   When connected, the player joins the host in the lobby. To add players, the host
-   selects **Invite** and repeats the exchange separately with each new player.
-   The other peer connections are set up automatically through the host. Once
-   everyone is connected, players wait in the lobby until the host presses **Start**.
+1. The host chooses **Create**, then shares the six-character room code shown
+   in the lobby (or taps **Invite** to copy it).
+2. Each friend chooses **Join**, enters that code and joins the lobby.
+3. Everyone waits in the lobby until the host presses **Start**. Up to six
+   players can join the same room; the host must stay connected.
 
-The codes can be long; use the copy button or select and copy the full text.
-Do not share them publicly: they contain connection information that can include
-network addresses. A fresh exchange is needed after leaving or disconnecting.
-Up to six players are supported. There is no lobby list or automatic matchmaking.
-The host must stay connected; if a peer link fails, try leaving and rejoining.
-
-Game data and voice travel directly between browsers using WebRTC. The game uses
-Google's public STUN service to discover network routes, but no Supabase,
-account, signaling server, or game backend. Because there is no TURN relay,
-some restrictive networks cannot connect; try another network. Device clocks
-that differ substantially can cause the countdown to start at different times.
+The game uses the free public PeerJS Cloud service to introduce players, and
+Google's public STUN service to discover network routes. PeerJS sees room IDs,
+network addresses and connection metadata. Gameplay and opt-in voice use direct
+WebRTC connections, not Supabase or an account. The room code is an invitation,
+not a password: share it only with trusted players. If the signaling service is
+unavailable, rooms cannot be created or joined. Without a TURN relay, some
+restrictive networks cannot connect; try another network. Device clocks that
+differ substantially can cause the countdown to start at different times.
 
 ## Gameplay and options
 
