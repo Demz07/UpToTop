@@ -5,6 +5,15 @@
   // Keep pressure high without making the opening jump unavoidable.
   const LAVA_SPEED = 48; // world pixels per second (previously 26)
   const VENTS = [{ x: 203, y: 62 }, { x: 51, y: 193 }, { x: 176, y: 342 }];
+  // Complete clouds only: the original layer also contains clouds cut off at
+  // its edges, which made an obvious seam when the whole layer was scrolled.
+  const CLOUDS = [
+    { sx: 39, sy: 100, sw: 130, sh: 55, x: 24, y: 25, speed: 5 },
+    { sx: 125, sy: 245, sw: 130, sh: 65, x: 170, y: 105, speed: 7 },
+    { sx: 18, sy: 330, sw: 125, sh: 60, x: 70, y: 195, speed: 4 },
+    { sx: 39, sy: 100, sw: 130, sh: 55, x: 190, y: 280, speed: 6 },
+    { sx: 125, sy: 245, sw: 130, sh: 65, x: 10, y: 365, speed: 5 }
+  ];
   function wrap(n, size) { return ((n % size) + size) % size; }
 
   // Overlay individual animated eruptions on each vent in the static art.
@@ -126,17 +135,23 @@
         const img = U.Assets.images['lava_escape/' + name];
         if (!img) return;
         const offset = Math.round(wrap((-g.camera.y + 200) * [0.12, 0.3, 0.55][i], CFG.H));
-        // Clouds drift independently of the camera; rocks pulse with heat.
-        const dx = i === 1 ? Math.round(wrap(time * 5, CFG.W)) : 0;
+        // Individual complete clouds drift through the screen, never across
+        // the hard seam of the original 270px background image.
         ctx.save();
         if (i === 2) ctx.globalAlpha = 0.78 + 0.22 * (0.5 + 0.5 * Math.sin(time * 2));
-        for (let row = -1; row <= 0; row++) {
-          const top = offset + row * CFG.H;
-          if (i === 1) {
-            ctx.drawImage(img, dx, top, CFG.W, CFG.H);
-            ctx.drawImage(img, dx - CFG.W, top, CFG.W, CFG.H);
-          } else ctx.drawImage(img, 0, top, CFG.W, CFG.H);
-          if (i === 0) drawEruptions(ctx, top, time);
+        if (i === 1) {
+          CLOUDS.forEach(function (cloud) {
+            // Wrap only after the entire cloud has left the viewport.
+            const x = Math.round(wrap(cloud.x + time * cloud.speed + cloud.sw, CFG.W + cloud.sw) - cloud.sw);
+            const y = Math.round(wrap(offset + cloud.y + cloud.sh, CFG.H + cloud.sh) - cloud.sh);
+            ctx.drawImage(img, cloud.sx, cloud.sy, cloud.sw, cloud.sh, x, y, cloud.sw, cloud.sh);
+          });
+        } else {
+          for (let row = -1; row <= 0; row++) {
+            const top = offset + row * CFG.H;
+            ctx.drawImage(img, 0, top, CFG.W, CFG.H);
+            if (i === 0) drawEruptions(ctx, top, time);
+          }
         }
         ctx.restore();
       });

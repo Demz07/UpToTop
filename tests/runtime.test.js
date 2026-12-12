@@ -657,3 +657,26 @@ test('lava scenery animates all three volcano vents and clouds at a fixed camera
   assert.notDeepEqual(first.images.filter(i => i[0] === 'clouds'), later.images.filter(i => i[0] === 'clouds'));
   assert.deepEqual(render(1), later, 'animation is deterministic and remains still while paused');
 });
+
+test('lava clouds use complete sprite regions and wrap only outside the screen', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  load('js/minigames.js', context);
+  U.Assets = { images: { 'lava_escape/smoky_clouds': {} } };
+  function clouds(time) {
+    const draws = [];
+    const ctx = { globalAlpha: 1, save() {}, restore() {}, fillRect() {},
+      drawImage(...args) { draws.push(args); } };
+    U.MiniModes.drawBackground(ctx, { mini: { kind: 'lava' }, camera: { y: -432 }, raceTime: time });
+    return draws;
+  }
+  const before = clouds(49.1), after = clouds(49.3);
+  assert.equal(before.length, 5);
+  assert.ok(before.every(d => d.length === 9), 'draw individual cloud regions, not the cut-off full layer');
+  assert.deepEqual(before.map(d => d.slice(1, 5)), [
+    [39, 100, 130, 55], [125, 245, 130, 65], [18, 330, 125, 60],
+    [39, 100, 130, 55], [125, 245, 130, 65]
+  ]);
+  assert.ok(before[0][5] >= 269, 'cloud exits at the right edge');
+  assert.ok(after[0][5] + after[0][7] <= 2, 'cloud re-enters beyond the left edge');
+});
