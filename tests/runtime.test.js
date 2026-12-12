@@ -720,3 +720,59 @@ test('connection modal uses shared pixel buttons and keeps join states accessibl
   assert.equal(prevented, true);
   assert.equal(els['connect-dialog'].hidden, true);
 });
+
+test('room host allocates a short code, accepts a guest and serializes signaling', async () => {
+  class Peer {
+    constructor(id) { this.id = id; this.handlers = {}; Peer.instances.push(this); }
+    on(name, fn) { this.handlers[name] = fn; }
+    emit(name, value) { if (this.handlers[name]) this.handlers[name](value); }
+    destroy() { this.destroyed = true; }
+  }
+  Peer.instances = [];
+  const context = { window: { RTCPeerConnection: function () {}, Peer, crypto: { getRandomValues(a) { a.fill(Peer.instances.length); } } },
+    document: { getElementById: () => null }, localStorage: { getItem() {}, setItem() {} },
+    console, Math, Uint8Array, Promise, setTimeout, clearTimeout };
+  const U = load('js/net.js', context);
+  U.CHARS = ['Slime']; U.Game = { selectedIndex: 0, state: 'MP_LOBBY' };
+  const sent = [];
+  U.RTC = { peers: {}, close() {}, closePeer() {}, ensureMesh() {}, send() { return true; }, sendTo() { return true; },
+    create(id) { return { id }; }, offer() { return Promise.resolve(); }, handleSignal() {} };
+  U.UI = { showToast() {} };
+  load('js/room.js', context);
+  U.Net.playerName = 'HOST';
+  assert.equal(U.Net.createRoom(), true);
+  Peer.instances[0].emit('error', { type: 'unavailable-id' });
+  assert.equal(Peer.instances.length, 2, 'colliding room code is retried');
+  Peer.instances[1].emit('open');
+  assert.match(U.Net.lobby.code, /^[A-HJ-NP-Z2-9]{6}$/);
+  const link = { open: true, handlers: {}, on(n, f) { this.handlers[n] = f; }, send(value) { sent.push(value); }, close() {} };
+  Peer.instances[1].emit('connection', link);
+  link.handlers.data({ type: 'hello', name: 'GUEST', character: 'Slime' });
+  assert.equal(sent[0].type, 'welcome');
+  assert.equal(sent[0].id, 'p1');
+  await assert.rejects(U.Net.startLobby(1), /still connecting/);
+  U.Net.sendSignal('p1', { description: { toJSON() { return { type: 'offer', sdp: 'test-sdp' }; } } });
+  assert.equal(sent[1].data.description.sdp, 'test-sdp');
+  U.Net.connected('p1');
+  assert.equal(U.Net.roster.length, 2);
+  assert.equal(U.Net.roster[1].name, 'GUEST');
+  U.Net.leaveLobby();
+  assert.equal(Peer.instances[1].destroyed, true);
+});
+
+test('incoming room offers bind microphone to the negotiated audio transceiver', async () => {
+  const context = { window: {}, console, Promise, setTimeout, clearTimeout };
+  const U = load('js/rtc.js', context);
+  U.Room = {}; U.Net = { userId: 'p1', sendSignal() {}, connectionFailed() { assert.fail('signaling failed'); } };
+  const track = { kind: 'audio' }; let replaced;
+  const audio = { mid: '0', direction: 'recvonly', receiver: { track }, sender: { async replaceTrack(t) { replaced = t; } } };
+  const pc = { localDescription: { type: 'answer', sdp: 'answer' },
+    async setRemoteDescription(d) { this.remoteDescription = d; }, getTransceivers() { return [audio]; },
+    async createAnswer() { return this.localDescription; }, async setLocalDescription() {} };
+  U.RTC.peers.host = { pc, pending: [], audio: {} };
+  U.RTC.micStream = { getAudioTracks: () => [track] };
+  await U.RTC.handleSignal('host', { description: { type: 'offer', sdp: 'offer' } });
+  assert.equal(audio.direction, 'sendrecv');
+  assert.equal(U.RTC.peers.host.audio, audio);
+  assert.equal(replaced, track);
+});

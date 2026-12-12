@@ -42,8 +42,7 @@
         if (event.channel.label === 'state') self.wire(peer, event.channel, true);
       };
       pc.onicecandidate = function (event) {
-        // The host's manual connection includes candidates in the copied SDP.
-        if (id !== 'host' && U.Net.userId !== 'host' && event.candidate) U.Net.sendSignal(id, { candidate: event.candidate });
+        if (event.candidate && (U.Room || (id !== 'host' && U.Net.userId !== 'host'))) U.Net.sendSignal(id, { candidate: event.candidate });
       };
       pc.ontrack = function (event) {
         const stream = event.streams[0] || new MediaStream([event.track]);
@@ -71,7 +70,7 @@
       U.Net.sendSignal(peer.id, { description: peer.pc.localDescription });
     },
     handleSignal: async function (id, data) {
-      if (!data || !id || id === U.Net.userId || id === 'host') return;
+      if (!data || !id || id === U.Net.userId || (id === 'host' && !U.Room)) return;
       let peer = this.peers[id];
       if (!peer && data.description && data.description.type === 'offer') peer = this.create(id, false);
       // ICE may arrive before the offer; retain it until the offer is received.
@@ -80,6 +79,17 @@
       try {
         if (data.description) {
           await pc.setRemoteDescription(data.description);
+          if (data.description.type === 'offer' && pc.getTransceivers) {
+            // Answer on the audio transceiver created for the remote offer. A
+            // separately pre-created transceiver may not be associated with it.
+            const audio = pc.getTransceivers().find(function (t) { return t.mid !== null && t.receiver && t.receiver.track && t.receiver.track.kind === 'audio'; });
+            if (audio) {
+              audio.direction = 'sendrecv';
+              peer.audio = audio;
+              const track = U.RTC.micStream && U.RTC.micStream.getAudioTracks()[0];
+              if (track) await audio.sender.replaceTrack(track);
+            }
+          }
           while (peer.pending.length) await pc.addIceCandidate(peer.pending.shift());
           if (data.description.type === 'offer') {
             await pc.setLocalDescription(await pc.createAnswer());

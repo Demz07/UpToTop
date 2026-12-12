@@ -43,6 +43,6 @@ for filename, text in {
     'connect-invite.png': 'INVITE A PLAYER',
     'connect-join.png': 'JOIN A GAME',
     'connect-your-code.png': 'YOUR CODE',
-    'connect-friend-code.png': 'FRIEND CODE',
+    'connect-friend-code.png': 'ROOM CODE',
 }.items():
     write_label(filename, text)

@@ -295,7 +295,7 @@
         this.mpStatus = 'WEBRTC UNAVAILABLE';
         return;
       }
-      this.mpStatus = 'DIRECT CONNECTION';
+      this.mpStatus = 'READY TO PLAY';
     },
 
     refreshMPLobbies: async function () {
