@@ -40,7 +40,5 @@ for filename, text in {
     'name-title.png': 'PLAYER NAME',
     'name-hint.png': 'CHOOSE YOUR NAME',
     'name-label.png': 'YOUR NAME',
-    'name-save.png': 'SAVE',
-    'name-cancel.png': 'CANCEL',
 }.items():
     write_label(filename, text)

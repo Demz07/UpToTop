@@ -169,3 +169,22 @@ html,body{
   #name-dialog .name-panel{padding:26px 18px 22px;}
   #name-dialog .connect-actions{gap:8px;}
 }
+
+/* These real HTML buttons display the same canvas-rendered pills as the game. */
+#name-dialog .connect-actions button,
+#name-dialog .dialog-close{
+  padding:0;margin:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none;filter:none;
+  transform:none;transition:none;
+}
+#name-dialog .connect-actions button{min-height:46px;}
+#name-dialog .dialog-close{width:40px;height:40px;}
+#name-dialog button canvas{
+  display:block;width:100%;height:auto;
+  image-rendering:pixelated;image-rendering:crisp-edges;
+  pointer-events:none;
+}
+#name-dialog button:hover{filter:none;}
+#name-dialog button:focus-visible{outline:3px solid #fff5aa;outline-offset:3px;}
+#name-dialog button:active{transform:none;}
+#name-dialog #name-cancel{background:transparent;box-shadow:none;}
