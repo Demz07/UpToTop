@@ -523,3 +523,27 @@ test('loading scenery is prioritized, cached early, and uses the same menu scrol
   assert.equal(got.speed, 12);
   assert.equal(U.UI.ctx, previous);
 });
+
+test('name editor buttons reuse the game pixel renderer and react to hover and press', () => {
+  function element() { return { hidden: true, value: '', handlers: {}, addEventListener(type, fn) { this.handlers[type] = fn; }, focus() {}, blur() {}, setSelectionRange() {} }; }
+  const els = {};
+  for (const id of ['text-input', 'name-dialog', 'name-form', 'name-cancel', 'name-save', 'name-close']) els[id] = element();
+  for (const id of ['name-close-art', 'name-save-art', 'name-cancel-art']) {
+    const close = id === 'name-close-art';
+    els[id] = { width: close ? 32 : 166, height: close ? 32 : 46, getContext: () => ({ clearRect() {} }) };
+  }
+  const context = { window: {}, document: { getElementById: id => els[id] }, setTimeout };
+  const U = load('js/textinput.js', context);
+  const draws = [];
+  U.Assets = { images: {} };
+  U.UI = { ctx: null, pixelButton: (...args) => { draws.push(args); return args[5] ? 3 : 0; }, center() {}, text() {} };
+  U.TextInput.open({});
+  assert.equal(draws.length, 3);
+  assert.deepEqual(draws.map(args => args[4]), ['Danger', 'Gold', 'Secondary']);
+  els['name-save'].handlers.pointerenter({ pointerType: 'mouse' });
+  assert.equal(draws.at(-1)[6], true);
+  els['name-save'].handlers.pointerdown();
+  assert.equal(draws.at(-1)[5], true);
+  els['name-save'].handlers.pointerup();
+  assert.equal(draws.at(-1)[5], false);
+});
