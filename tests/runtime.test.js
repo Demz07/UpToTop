@@ -388,3 +388,72 @@ test('loading title animates while main menu uses scrolling scenery', () => {
   assert.equal(backdrop.name, 'CloudyHills');
   assert.equal(backdrop.speed, 12);
 });
+
+test('coin combos award bonuses for streaks and expire correctly', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  U.UI = { showToast() {} };
+  load('js/game.js', context);
+  U.Game.raceTime = 1;
+  assert.equal(U.Game.collectCoin(), 1);
+  U.Game.raceTime = 2; assert.equal(U.Game.collectCoin(), 1);
+  U.Game.raceTime = 4; assert.equal(U.Game.collectCoin(), 3);
+  U.Game.raceTime = 8; assert.equal(U.Game.collectCoin(), 1);
+  assert.equal(U.Game.coinCombo, 1);
+});
+
+test('accessibility options persist, disable shake, and mirror touch hitboxes', () => {
+  let saved = '';
+  const context = { window: {}, console, Math, Uint8Array,
+    localStorage: { getItem: () => '{"settings":{"music":false}}', setItem: (key, value) => { saved = value; } } };
+  const U = load('js/config.js', context);
+  load('js/game.js', context); load('js/camera.js', context); load('js/ui.js', context);
+  U.Audio = { sfx() {} };
+  U.Game.loadSave();
+  assert.equal(U.Game.save.settings.screenShake, true);
+  assert.equal(U.Game.save.settings.leftHanded, false);
+  U.Game.camera = new U.Camera();
+  U.Game.toggleScreenShake();
+  U.Game.camera.shake(10);
+  assert.equal(U.Game.camera.shakeT, 0);
+  U.Game.toggleLeftHanded();
+  assert.equal(JSON.parse(saved).settings.leftHanded, true);
+  const noop = () => {};
+  U.UI.ctx = { save: noop, restore: noop, fill: noop, stroke: noop, beginPath: noop, arc: noop, moveTo: noop, lineTo: noop };
+  U.UI.roundRect = noop; U.UI.center = noop;
+  U.UI._drawTouchControls();
+  assert.ok(U.UI.playRects.jump.x < U.UI.playRects.left.x);
+  assert.ok(U.UI.playRects.left.x < U.UI.playRects.right.x);
+  U.Game.toggleLeftHanded();
+  U.UI._drawTouchControls();
+  assert.ok(U.UI.playRects.jump.x > U.UI.playRects.right.x);
+});
+
+test('button hover and press add a visible highlight without animating idle buttons', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context); load('js/ui.js', context);
+  let draws = [];
+  U.UI.ctx = { globalAlpha: 1, save() {}, restore() {}, fillRect: (...args) => draws.push(args) };
+  U.UI.pixelButton(10, 20, 98, 42, 'Pink', false, false);
+  const idle = draws.length;
+  draws = []; U.UI.pixelButton(10, 20, 98, 42, 'Pink', false, true);
+  assert.ok(draws.length > idle);
+  draws = []; U.UI.pixelButton(10, 20, 98, 42, 'Pink', true, false);
+  assert.ok(draws.length > idle);
+});
+
+test('a star extends an active coin streak but does not revive an expired streak', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context); load('js/game.js', context);
+  U.UI = { showToast() {} }; U.VFX = { spawn() {} }; U.Audio = { sfx() {} };
+  const player = { x: 10, y: 22, effects: {}, coins: 0, stars: 0, isPlayer: true };
+  U.Game.racers = [player]; U.Game.raceTime = 2; U.Game.coinCombo = 1; U.Game.comboUntil = 4;
+  U.Platforms = { pickups: [{ kind: 'star', x: 10, y: 0, radius: 17 }] };
+  U.Game.updatePickups();
+  assert.equal(U.Game.comboUntil, 8);
+  assert.equal(player.coins, 5);
+  U.Game.raceTime = 9;
+  U.Platforms.pickups = [{ kind: 'star', x: 10, y: 0, radius: 17 }];
+  U.Game.updatePickups();
+  assert.equal(U.Game.comboUntil, 8);
+});

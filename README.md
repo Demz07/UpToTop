@@ -37,6 +37,17 @@ account, signaling server, or game backend. Because there is no TURN relay,
 some restrictive networks cannot connect; try another network. Device clocks
 that differ substantially can cause the countdown to start at different times.
 
+## Gameplay and options
+
+Collect coins within three seconds of one another: every third coin in a streak
+awards two extra coins. A star picked up during a streak adds four seconds to
+the combo timer. Falling and respawning ends the streak. This works in
+solo and multiplayer, and affects your own coin rewards, not other players.
+
+In Settings, tap the arrow beside the title for more options. **Screen Shake**
+can be turned off, and **Left Hand** moves jump to the left and movement to the
+right on touchscreens. These choices are saved on your device.
+
 ## Microphone and privacy
 
 Microphone access requires HTTPS or localhost, a supported browser, and the

@@ -10,6 +10,7 @@
     ctx: null,
     hits: [],
     pressedId: null,
+    hoverId: null,
     sliderRect: null,
     playRects: null,
     toast: { msg: '', t: 0 },
@@ -136,13 +137,15 @@
     },
 
     // Pixel-art bevel built from rectangles, so it stays crisp at any scale.
-    pixelButton: function (x, y, w, h, variant, pressed) {
+    pixelButton: function (x, y, w, h, variant, pressed, hovered) {
       const ctx = this.ctx;
       const colors = {
-        Primary: ['#302656', '#5e79aa', '#91b8df', '#dbf4ff'],
-        Secondary: ['#302656', '#736392', '#b2a0d1', '#eee1ff'],
-        Gold: ['#493047', '#aa735e', '#f0bd8d', '#fff0ca'],
-        Danger: ['#493047', '#a3647b', '#e9aabe', '#ffe5e9'],
+        Primary: ['#302656', '#3154a0', '#69b3ef', '#e0f9ff'],
+        Secondary: ['#302656', '#694d9e', '#b093e0', '#f1e1ff'],
+        Gold: ['#493047', '#bb6d35', '#ffc769', '#fff4bc'],
+        Danger: ['#493047', '#b45874', '#f59db7', '#ffe5ef'],
+        Mint: ['#253e51', '#328c83', '#7bdcca', '#ddfff3'],
+        Pink: ['#493047', '#aa5797', '#f0a5d4', '#ffe8fa'],
         Disabled: ['#393249', '#756e84', '#aaa4b5', '#dfd9e3'],
         Card: ['#302656', '#647da5', '#94b5d7', '#ddf2ff'],
         Selected: ['#493047', '#a87260', '#edc396', '#fff1ce']
@@ -161,12 +164,20 @@
         ctx.fillRect(px + step, py + step * 2, pw - step * 2, ph - step * 4);
         ctx.fillRect(px, py + r, pw, ph - r * 2);
       }
+      if (hovered || pressed) {
+        ctx.save(); ctx.globalAlpha *= 0.55; ctx.fillStyle = '#fff8c7';
+        capsule(x - 2, y - 1, w + 4, h + 3); ctx.restore();
+      }
       ctx.fillStyle = c[0];
       capsule(x, y + 1, w, h - 1);
       ctx.fillStyle = c[1];
       capsule(x + 2, y + 3, w - 4, h - 5);
       ctx.fillStyle = c[2];
       capsule(x + 2, y + 2 + down, w - 4, h - 9);
+      if (hovered || pressed) {
+        ctx.save(); ctx.globalAlpha *= pressed ? 0.25 : 0.15; ctx.fillStyle = '#ffffff';
+        capsule(x + 2, y + 2 + down, w - 4, h - 9); ctx.restore();
+      }
       ctx.fillStyle = c[3];
       ctx.fillRect(x + 15, y + 5 + down, w - 30, 2);
       ctx.fillRect(x + 9, y + 7 + down, 7, 2);
@@ -179,7 +190,7 @@
 
     button: function (cx, cy, variant, labelKey, id, fn) {
       const pressed = this.pressedId === id;
-      const down = this.pixelButton(cx - 83, cy - 23, 166, 46, variant, pressed);
+      const down = this.pixelButton(cx - 83, cy - 23, 166, 46, variant, pressed, this.hoverId === id);
       this.label(labelKey, cx, cy - 2 + down);
       if (fn) this.hit(id, cx - 83, cy - 23, 166, 46, fn);
     },
@@ -223,7 +234,7 @@
       const max = U.UPGRADES[name] ? U.UPGRADES[name].max : 0;
       const selected = g.shopIndex === i;
       const pressed = this.pressedId === 'shop_card' + i;
-      const down = this.pixelButton(x, y, 98, 42, selected ? 'Selected' : 'Card', pressed);
+      const down = this.pixelButton(x, y, 98, 42, selected ? 'Selected' : 'Card', pressed, this.hoverId === 'shop_card' + i);
       // A one-pixel idle bob gives the selected item life without moving its hitbox.
       const bob = selected && !pressed ? Math.floor((Math.sin((U.time || 0) * 4) + 1) / 1.1) : 0;
       if (def) this.center('PowerUps/' + def.icon, x + 19, y + 20 + down - bob, 30, 30);
@@ -252,9 +263,9 @@
       U.drawRacerPreview(ctx, sel, 135, 196, 92, U.time || 0, 'Idle');
 
       this.button(135, 260, 'Primary', 'PLAY', 'm_play', function () { U.Audio.sfx('click'); g.openCharacterSelect('solo'); });
-      this.button(135, 310, 'Secondary', 'MULTIPLAYER', 'm_mp', function () { U.Audio.sfx('click'); g.openCharacterSelect('mp'); });
+      this.button(135, 310, 'Mint', 'MULTIPLAYER', 'm_mp', function () { U.Audio.sfx('click'); g.openCharacterSelect('mp'); });
       this.button(135, 360, 'Gold', 'SHOP', 'm_shop', function () { U.Audio.sfx('click'); g.openShop(); });
-      this.button(135, 410, 'Secondary', 'RANKING', 'm_rank', function () { U.Audio.sfx('click'); g.openLeaderboard(); });
+      this.button(135, 410, 'Pink', 'RANKING', 'm_rank', function () { U.Audio.sfx('click'); g.openLeaderboard(); });
     },
 
     drawCharacterSelect: function (g) {
@@ -315,6 +326,28 @@
       this.dim(0.35);
       this.panel(135, 242);
       this.label('SETTINGS', 135, 110);
+      this.iconButton('set_page', 226, 109, g.settingsPage ? 'Back' : 'Next', 18, function () {
+        g.settingsPage = g.settingsPage ? 0 : 1;
+        U.Audio.sfx('click');
+      });
+      this.text(g.settingsPage ? 'BACK' : 'MORE', 226, 122, 0.65, 'center', 0.85);
+      if (g.settingsPage) {
+        const extras = [
+          { label: 'SCREEN SHAKE', y: 166, on: g.save.settings.screenShake !== false, fn: function () { g.toggleScreenShake(); } },
+          { label: 'LEFT HAND', y: 212, on: !!g.save.settings.leftHanded, fn: function () { g.toggleLeftHanded(); } }
+        ];
+        for (let i = 0; i < extras.length; i++) {
+          const r = extras[i];
+          this.center('UI/Parts/Row', 135, r.y, 206, 36);
+          this.text(r.label, 44, r.y - 5, 1, 'left');
+          this.toggle(r.on, 212, r.y);
+          this.hit('extra_' + i, 32, r.y - 18, 206, 36, r.fn);
+        }
+        this.text('LEFT HAND SWAPS', 135, 265, 1, 'center', 0.8);
+        this.text('TOUCH CONTROLS', 135, 280, 1, 'center', 0.8);
+        this.button(135, 380, 'Primary', 'BACK', 'set_back', function () { U.Audio.sfx('click'); g.closeSettings(); });
+        return;
+      }
 
       const rows = [
         { labelKey: 'MUSIC', y: 148, on: g.save.settings.music, id: 'set_music', fn: function () { g.toggleMusic(); } },
@@ -734,9 +767,10 @@
 
     _drawTouchControls: function () {
       const ctx = this.ctx;
-      const left = { x: 12, y: 414, w: 58, h: 56 };
-      const right = { x: 74, y: 414, w: 58, h: 56 };
-      const jump = { x: 200, y: 406, w: 64, h: 64 };
+      const mirrored = !!(U.Game && U.Game.save && U.Game.save.settings.leftHanded);
+      const left = { x: mirrored ? 138 : 12, y: 414, w: 58, h: 56 };
+      const right = { x: mirrored ? 200 : 74, y: 414, w: 58, h: 56 };
+      const jump = { x: mirrored ? 6 : 200, y: 406, w: 64, h: 64 };
       this.playRects = { left: left, right: right, jump: jump };
 
       function pad(rect) {
@@ -754,21 +788,22 @@
       }
       pad.call(this, left);
       pad.call(this, right);
-      this.center('UI/Icons/Back', 41, 442, 28, 28);
-      this.center('UI/Icons/Next', 103, 442, 28, 28);
+      this.center('UI/Icons/Back', left.x + left.w / 2, 442, 28, 28);
+      this.center('UI/Icons/Next', right.x + right.w / 2, 442, 28, 28);
 
       // Jump button (up chevron)
+      const jumpX = jump.x + jump.w / 2;
       ctx.save();
       ctx.globalAlpha = 0.45;
       ctx.fillStyle = '#120d2b';
       ctx.beginPath();
-      ctx.arc(232, 438, 32, 0, Math.PI * 2);
+      ctx.arc(jumpX, 438, 32, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 0.8;
       ctx.strokeStyle = '#fffdf1';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(232, 438, 32, 0, Math.PI * 2);
+      ctx.arc(jumpX, 438, 32, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
       ctx.save();
@@ -776,9 +811,9 @@
       ctx.lineWidth = 3;
       ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(222, 444);
-      ctx.lineTo(232, 432);
-      ctx.lineTo(242, 444);
+      ctx.moveTo(jumpX - 10, 444);
+      ctx.lineTo(jumpX, 432);
+      ctx.lineTo(jumpX + 10, 444);
       ctx.stroke();
       ctx.restore();
     },
