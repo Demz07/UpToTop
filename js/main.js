@@ -125,8 +125,9 @@
       case 'MENU': U.Audio.sfx('click'); game.openCharacterSelect('solo'); break;
       case 'CHARACTER_SELECT':
         U.Audio.sfx('click');
-        if (game.charSelectMode === 'mp') game.openMPHome(); else game.startRace();
+        if (game.charSelectMode === 'mp') game.openMPHome(); else game.state = 'MODE_SELECT';
         break;
+      case 'MODE_SELECT': game.startRace(); break;
       case 'MP_HOME': U.Audio.sfx('click'); game.createMPLobby(); break;
       case 'MP_LOBBY':
         if (U.Net.lobby && U.Net.lobby.host_id === U.Net.userId) { U.Audio.sfx('click'); game.startMPLobby(); }
@@ -156,6 +157,7 @@
       case 'MP_LOBBY':
       case 'MP_RESULTS':
       case 'CHARACTER_SELECT':
+      case 'MODE_SELECT':
       case 'SHOP':
       case 'LEADERBOARD':
         U.Audio.sfx('click');
@@ -308,6 +310,12 @@
     initAudio();
     const k = e.key;
 
+    if (game.state === 'MODE_SELECT' && (isMoveLeft(k) || isMoveRight(k) || k === 'ArrowDown')) {
+      const modes = ['race', 'lava', 'coins', 'survival'];
+      const delta = isMoveLeft(k) ? -1 : 1;
+      game.soloVariant = modes[(modes.indexOf(game.soloVariant) + delta + modes.length) % modes.length];
+      e.preventDefault(); return;
+    }
     if (isMoveLeft(k)) { keyLeft = true; refreshMovement(); e.preventDefault(); return; }
     if (isMoveRight(k)) { keyRight = true; refreshMovement(); e.preventDefault(); return; }
 

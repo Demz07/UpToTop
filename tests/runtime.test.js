@@ -549,3 +549,50 @@ test('name editor buttons reuse the game pixel renderer and react to hover and p
   els['name-save'].handlers.pointerup();
   assert.equal(draws.at(-1)[5], false);
 });
+
+test('mini mode manifests match sprite metadata and all mode assets load', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  for (const dir of ['lava_escape', 'coin_hunt', 'survival_islands']) {
+    for (const name of fs.readdirSync('UpToTop/' + dir).filter(n => n.endsWith('.json'))) {
+      const meta = JSON.parse(fs.readFileSync('UpToTop/' + dir + '/' + name));
+      const key = dir + '/' + name.slice(0, -5);
+      const info = U.stripInfo(key);
+      if (meta.frame_count === 1 && dir === 'lava_escape') continue;
+      assert.ok(info, key);
+      assert.deepEqual([info.fw, info.fh, info.count, info.fps, info.loop],
+        [meta.frame_width, meta.frame_height, meta.frame_count, meta.fps, meta.loop], key);
+    }
+  }
+});
+
+test('solo modes create distinct levels, detect outcomes, and restore island collision', () => {
+  const context = { window: {}, console, Math, Uint8Array };
+  const U = load('js/config.js', context);
+  load('js/platforms.js', context);
+  load('js/minigames.js', context);
+  U.VFX = { update() {}, spawn() {} };
+  U.Audio = { sfx() {} };
+  function game(kind) {
+    U.Platforms.generate(42);
+    const g = { soloVariant: kind, raceTime: 0, input: {}, camera: { y: -300 },
+      player: { x: 135, y: 0, coins: 0, update() {}, setAnim() {} },
+      checkHazards() {}, updatePickups() {}, checkFalls() {}, toVictory() { this.state = 'VICTORY'; },
+      toDefeat() { this.state = 'DEFEAT'; } };
+    U.MiniModes.start(g);
+    return g;
+  }
+  let g = game('coins');
+  assert.ok(U.Platforms.pickups.some(p => p.kind === 'chest'));
+  g.player.coins = 15; U.MiniModes.update(g, 0.1, false);
+  assert.equal(g.state, 'VICTORY');
+  g = game('lava'); g.raceTime = 8; U.MiniModes.update(g, 0.1, false);
+  assert.equal(g.state, 'DEFEAT');
+  g = game('survival');
+  const island = U.Platforms.list[0];
+  assert.equal(island.w, 84);
+  g.raceTime = 1.2; U.MiniModes.update(g, 0.1, false); assert.equal(U.Platforms.isSolid(island), true);
+  g.raceTime = 1.4; U.MiniModes.update(g, 0.1, false); assert.equal(U.Platforms.isSolid(island), false);
+  g.raceTime = 4.6; U.MiniModes.update(g, 0.1, false); assert.equal(U.Platforms.isSolid(island), true);
+  g.raceTime = 45; U.MiniModes.update(g, 0.1, false); assert.equal(g.state, 'VICTORY');
+});

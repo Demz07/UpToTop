@@ -284,6 +284,13 @@
     },
 
     _drawPlatform: function (ctx, p, sy, time, x) {
+      if (p.island) {
+        const age = p.collapseAt == null ? -1 : U.Game.raceTime - p.collapseAt;
+        const key = age < 0 ? 'stable_island' : age < 0.8 ? 'cracking_island' : 'disappearing_island';
+        const frame = age < 0 ? 0 : age < 0.8 ? Math.min(7, Math.floor(age * 10)) : Math.min(7, Math.floor((age - 0.8) * 10));
+        U.drawStrip(ctx, 'survival_islands/' + key, frame, x - 6, sy + 5, 96, 48, 1);
+        return;
+      }
       const mat = p.mat;
       let alpha = p.type === 'disappearing' ? Math.max(0.15, p.alpha) : 1;
       if (p.breaking) alpha *= U.clamp(p.breakT / 0.5, 0, 1);
@@ -382,7 +389,9 @@
       if (sy < -40 || sy > CFG.H + 40) return;
       const bob = Math.sin(time * 2.4 + pk.phase) * 3;
       let key, size;
-      if (pk.kind === 'coin') { key = 'Collectibles/Loops/Coin'; size = 28; }
+      if (pk.kind === 'special') { key = 'coin_hunt/special_coin'; size = 32; }
+      else if (pk.kind === 'chest') { U.drawStrip(ctx, 'coin_hunt/bonus_chest', 0, pk.x - 24, sy - 24, 48, 48, 1); return; }
+      else if (pk.kind === 'coin') { key = 'Collectibles/Loops/Coin'; size = 28; }
       else if (pk.kind === 'star') { key = 'Collectibles/Loops/Star'; size = 30; }
       else {
         const def = U.POWERUPS[pk.power];
